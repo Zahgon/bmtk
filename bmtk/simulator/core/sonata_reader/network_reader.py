@@ -31,7 +31,7 @@ class SonataNodes(NodesReader):
 
     @property
     def adaptor(self):
-        return self._adaptor
+        pass
 
     def n_nodes(self):
         return len(self._node_pop)
@@ -130,16 +130,13 @@ class SonataNodes(NodesReader):
         return self._node_pop.get_node_id(node_id)
 
     def __getitem__(self, item):
-        for base_node in self._node_pop[item]:
-            snode = self._prop_adaptors[base_node.group_id].get_node(base_node)
-            yield snode
+        pass
 
     def __iter__(self):
-        return self
+        pass
 
     def filter(self, filter_conditons):
-        for node in self._node_pop.filter(**filter_conditons):
-            yield node
+        pass
 
     def get_nodes(self):
         for node_group in self._node_pop.groups:
@@ -168,11 +165,11 @@ class SonataEdges(EdgesReader):
 
     @property
     def source_nodes(self):
-        return self._edge_pop.source_population
+        pass
 
     @property
     def target_nodes(self):
-        return self._edge_pop.target_population
+        pass
 
     def initialize(self, network):
         self._adaptor_cls.preprocess_edge_types(network, self._edge_pop)

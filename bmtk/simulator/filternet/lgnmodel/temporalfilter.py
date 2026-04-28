@@ -96,7 +96,7 @@ class TemporalFilterCosineBump(TemporalFilter):
         assert len(self.t_support) == len(self.kernel_data)
         
     def __call__(self, t):
-        return self.interpolation_function(t)
+        pass
         
     def get_default_t_grid(self):
         return np.arange(self.nkt)*.001

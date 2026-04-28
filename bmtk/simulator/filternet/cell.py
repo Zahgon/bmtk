@@ -16,19 +16,19 @@ class Cell(object):
 
     @property
     def lgn_cell_obj(self):
-        return self._lgn_cell_obj
+        pass
 
     @property
     def population(self):
-        return self._population
+        pass
 
     @property
     def default_jitter(self):
-        return self._jitter
+        pass
 
     @default_jitter.setter
     def default_jitter(self, val):
-        self._default_jitter = val
+        pass
 
     def build(self):
         cell_loaders = self._node.model_processing
@@ -51,13 +51,10 @@ class Cell(object):
             return default
 
     def __getitem__(self, item):
-        return self._node[item]
+        pass
 
     def __contains__(self, item):
-        return item in self._node
+        pass
 
     def __getattr__(self, name):
-        if name in self.__dict__:
-            return self.__dict__[name]
-        else:
-            return getattr(self._node, name)
+        pass

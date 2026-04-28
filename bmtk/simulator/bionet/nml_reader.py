@@ -76,7 +76,7 @@ class NMLTree(object):
             self._section_maps[sec_name][nml_element.id] = nml_element
 
     def __getitem__(self, section_name):
-        return self._section_maps[section_name]
+        pass
 
 
 class NMLElement(object):

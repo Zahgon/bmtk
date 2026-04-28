@@ -60,7 +60,7 @@ class DenseNetwork(Network):
         self._nnodes = len(self._nodes)
 
     def edges_table(self):
-        return self.__edges_tables
+        pass
 
     def _save_nodes(self, nodes_file_name, mode='w', compression='gzip'):
         if not self._nodes_built:
@@ -122,39 +122,13 @@ class DenseNetwork(Network):
         barrier()
 
     def nodes_iter(self, node_ids=None):
-        if node_ids is not None:
-            return [n for n in self._nodes if n.node_id in node_ids]
-        else:
-            return self._nodes
+        pass
 
     # def _process_nodepool(self, nodepool):
     #     return nodepool
 
     def import_nodes(self, nodes_file_name, node_types_file_name, population=None):
-        sonata_file = sonata.File(data_files=nodes_file_name, data_type_files=node_types_file_name)
-        if sonata_file.nodes is None:
-            raise Exception('nodes file {} does not have any nodes.'.format(nodes_file_name))
-
-        populations = sonata_file.nodes.populations
-        if len(populations) == 1:
-            node_pop = populations[0]
-        elif population is None:
-            raise Exception('The nodes file {} contains multiple populations.'.format(nodes_file_name) +
-                            'Please specify population parameter.')
-        else:
-            for pop in populations:
-                if pop.name == population:
-                    node_pop = pop
-                    break
-            else:
-                raise Exception('Nodes file {} does not contain population {}.'.format(nodes_file_name, population))
-
-        for node_type_props in node_pop.node_types_table:
-            self._add_node_type(node_type_props)
-
-        for node in node_pop:
-            self._node_id_gen.remove_id(node.node_id)
-            self._nodes.append(Node(node.node_id, node.group_props, node.node_type_properties))
+        pass
 
     def _add_edges(self, connection_map, i):
         """
@@ -217,7 +191,7 @@ class DenseNetwork(Network):
         self.__edges_tables.append(edges_table)
 
     def _get_edge_group_id(self, params_hash):
-        return int(params_hash)  # pragma: no cover
+        pass
 
     def _save_gap_junctions(self, gj_file_name, compression='gzip', **opts):
         source_ids = []
@@ -401,13 +375,11 @@ class DenseNetwork(Network):
 
     @property
     def nnodes(self):
-        if not self.nodes_built:
-            return 0
-        return self._nnodes
+        pass
 
     @property
     def nedges(self):
-        return self._nedges
+        pass
 
 
 def add_hdf5_attrs(hdf5_handle):

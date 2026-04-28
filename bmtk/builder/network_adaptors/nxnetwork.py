@@ -47,30 +47,15 @@ class NxNetwork(Network):  # pragma: no cover
         self.net.clear()
 
     def _nodes_iter(self, nids=None):
-        if nids is not None:
-            return ((nid, d)
-                    for nid, d in self.__nodes
-                    if nid in nids)
-        else:
-            return self.__nodes
+        pass
 
     def _edges_iter(self, nids=None, rank=0):
-        if nids is None or len(nids) == 0:
-            for e in self.net.edges(data=True):
-                yield (e[0], e[1], e[2]['nsyns'], e[2]['edge_type_id'])
-
-        elif rank == 0:
-            for e in self.net.out_edges(nids, data=True):
-                yield (e[0], e[1], e[2]['nsyns'], e[2]['edge_type_id'])
-
-        else:
-            for e in self.net.in_edges(nids, data=True):
-                yield (e[0], e[1], e[2]['nsyns'], e[2]['edge_type_id'])
+        pass
 
     @property
     def nnodes(self):
-        return nx.number_of_nodes(self.net)
+        pass
 
     @property
     def nedges(self):
-        return nx.number_of_edges(self.net)
+        pass

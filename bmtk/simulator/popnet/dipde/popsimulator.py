@@ -77,19 +77,19 @@ class PopSimulator(Simulator):
 
     @property
     def rates_file(self):
-        return self._rates_file
+        pass
 
     @rates_file.setter
     def rates_file(self, value):
-        self._rates_file = value
+        pass
 
     @property
     def populations(self):
-        return self.__population_list
+        pass
 
     @property
     def connections(self):
-        return self.__connection_list
+        pass
 
     def add_rates_nwb(self, network, nwb_file, trial, force=False):
         """Creates external population firing rates from an NWB file.
@@ -105,23 +105,7 @@ class PopSimulator(Simulator):
         :param trial: trial id in NWB file
         :param force: will overwrite existing firing rates
         """
-        existing_rates = self._rates[network]  # TODO: validate network exists
-        # Get all unset, external populations in a network.
-        network_pops = self._graph.get_populations(network)
-        selected_pops = []
-        for pop in network_pops:
-            if pop.is_internal:
-                continue
-            elif not force and pop.pop_id in existing_rates:
-                self.io.log_info('Firing rate for {}/{} has already been set, skipping.'.format(network, pop.pop_id))
-            else:
-                selected_pops.append(pop)
-
-        if selected_pops:
-            # assign firing rates from NWB file
-            # TODO:
-            rates_dict = poputils.get_firing_rate_from_nwb(selected_pops, nwb_file, trial)
-            self._rates[network].update(rates_dict)
+        pass
 
     def add_rate_hz(self, network, pop_id, rate, force=False):
         """Set the firing rate of an external population.
@@ -134,24 +118,14 @@ class PopSimulator(Simulator):
         :param rate: firing rate in Hz.
         :param force: will overwrite existing firing rates
         """
-        self.__add_rates_validator(network, pop_id, force)
-        self._rates[network][pop_id] = rate
+        pass
 
     def __add_rates_validator(self, network, pop_id, force):
-        if network not in self._graph.networks:
-            raise Exception('No network {} found in PopGraph.'.format(network))
-
-        pop = self._graph.get_population(network, pop_id)
-        if pop is None:
-            raise Exception('No population with id {} found in {}.'.format(pop_id, network))
-        if pop.is_internal:
-            raise Exception('Population {} in {} is not an external population.'.format(pop_id, network))
-        if not force and pop_id in self._rates[network]:
-            raise Exception('The firing rate for {}/{} already set and force=False.'.format(network, pop_id))
+        pass
 
     def _get_rate(self, network, pop):
         """Gets the firing rate for a given population"""
-        return self._rates[network][pop.pop_id]
+        pass
 
     def build_populations(self):
         """Build dipde Population objects from graph nodes.
@@ -160,16 +134,7 @@ class PopSimulator(Simulator):
         set in the graph. Otherwise it attempts to calulate the firing rate from the call to add_rate_hz, add_rates_NWB,
         etc. (which should be called first).
         """
-        for network in self._graph.networks:
-            for pop in self._graph.get_populations(network):
-                if pop.is_internal:
-                    dipde_pop = self.__create_internal_pop(pop)
-
-                else:
-                    dipde_pop = self.__create_external_pop(pop, self._get_rate(network, pop))
-
-                self.__population_list.append(dipde_pop)
-                self.__population_table[network][pop.pop_id] = dipde_pop
+        pass
 
     def set_logging(self, log_file):
         # TODO: move this out of the function, put in io class
@@ -190,25 +155,11 @@ class PopSimulator(Simulator):
 
         :param network_name: name of external network with External Populations to connect to internal pops.
         """
-        for edge in self._graph.get_edges(network_name):
-            # Get source and target populations
-            src = edge.source
-            source_pop = self.__population_table[src.network][src.pop_id]
-            trg = edge.target
-            target_pop = self.__population_table[trg.network][trg.pop_id]
-
-            # build a connection.
-            self.__connection_list.append(self.__create_connection(source_pop, target_pop, edge))
+        pass
 
     def set_recurrent_connections(self):
         """Initialize internal connections."""
-        for network in self._graph.internal_networks():
-            for edge in self._graph.get_edges(network):
-                src = edge.source
-                source_pop = self.__population_table[src.network][src.pop_id]
-                trg = edge.target
-                target_pop = self.__population_table[trg.network][trg.pop_id]
-                self.__connection_list.append(self.__create_connection(source_pop, target_pop, edge))
+        pass
 
     def run(self, tstop=None):
         # TODO: Check if cells/connections need to be rebuilt.
@@ -230,15 +181,13 @@ class PopSimulator(Simulator):
     def __create_internal_pop(self, params):
         # TODO: use getter methods directly in case arguments are not stored in dynamics params
         # pop = InternalPopulation(**params.dynamics_params)
-        pop = InternalPopulation(**params.model_params)
-        return pop
+        pass
 
     def __create_external_pop(self, params, rates):
-        pop = ExternalPopulation(rates, record=False)
-        return pop
+        pass
 
     def __create_connection(self, source, target, params):
-        return Connection(source, target, nsyn=params.nsyns, delays=params.delay, weights=params.weight)
+        pass
 
     def __record_rates(self):
         with open(self._rates_file, 'w') as f:

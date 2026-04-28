@@ -41,19 +41,19 @@ class ColumnProperty(object):
 
     @property
     def dtype(self):
-        return self._dtype
+        pass
 
     @property
     def dimension(self):
-        return self._dim
+        pass
 
     @property
     def nrows(self):
-        return self._nrows
+        pass
 
     @property
     def attributes(self):
-        return self._attrs
+        pass
 
     @classmethod
     def from_h5(cls, hf_obj, name=None):
@@ -91,13 +91,10 @@ class ColumnProperty(object):
             raise Exception('Unable to convert pandas object {} to a property or list of properties.'.format(pd_obj))
 
     def __hash__(self):
-        return hash(self._name)
+        pass
 
     def __repr__(self):
-        return '{}'.format(self.name, self.dtype)
+        pass
 
     def __eq__(self, other):
-        if isinstance(other, ColumnProperty):
-            return self._name == other._name
-        else:
-            return self._name == other
+        pass

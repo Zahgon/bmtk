@@ -85,22 +85,22 @@ class NetworkBuilder(object):
     @property
     def nodes_built(self):
         """Returns True if nodes has been instantiated for this network."""
-        return self.adaptor.nodes_built
+        pass
 
     @property
     def edges_built(self):
         """Returns True if the connectivity matrix has been instantiated for this network."""
-        return self.adaptor.edges_built
+        pass
 
     @property
     def nnodes(self):
         """Returns the number of nodes for this network."""
-        return self.adaptor.nnodes
+        pass
 
     @property
     def nedges(self):
         """Returns the total number of edges for this network."""
-        return self.adaptor.nedges
+        pass
 
     def add_nodes(self, N=1, **properties):
         """Used to add nodes (eg cells) to a network. User should specify the number of Nodes (N) and can use any
@@ -349,10 +349,7 @@ class NetworkBuilder(object):
         :param nodes_file_name:
         :param node_types_file_name:
         """
-        self.adaptor.import_nodes(
-            nodes_file_name=nodes_file_name,
-            node_types_file_name=node_types_file_name
-        )
+        pass
 
     def clear(self):
         """Resets the network removing the nodes and edges created."""
@@ -360,7 +357,7 @@ class NetworkBuilder(object):
 
     def __getattr__(self, item):
         """Catch-all for adaptor attributes"""
-        return getattr(self.adaptor, item)
+        pass
 
 
 class BioNetBuilder(NetworkBuilder):

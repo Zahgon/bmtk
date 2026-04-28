@@ -5,24 +5,7 @@ import numpy.fft as npft
 
 
 def makeFitStruct_GLM(dtsim, kbasprs, nkt, flag_exp):
-    gg = {}
-    gg['k'] = []
-    gg['dc'] = 0
-    gg['kt'] = np.zeros((nkt,1))
-    gg['ktbas'] = []
-    gg['kbasprs'] = kbasprs
-    gg['dt'] = dtsim
-    
-    nkt = nkt
-    if flag_exp==0:    
-        ktbas = makeBasis_StimKernel(kbasprs,nkt)
-    else:
-        ktbas = makeBasis_StimKernel_exp(kbasprs,nkt)
-    
-    gg['ktbas'] = ktbas
-    gg['k'] = gg['ktbas']*gg['kt']
-    
-    return gg
+    pass
 
 
 def makeBasis_StimKernel(kbasprs, nkt):
@@ -82,16 +65,7 @@ def makeBasis_StimKernel(kbasprs, nkt):
 
 
 def makeBasis_StimKernel_exp(kbasprs,nkt):
-    ks = kbasprs['ks']
-    b = kbasprs['b']
-    x0 = np.arange(0,nkt)
-    kbasis = np.zeros((nkt,len(ks)))
-    for ii in range(len(ks)):
-        kbasis[:,ii] = invnl(-ks[ii]*x0)  # (1.0/ks[ii])*
-    
-    kbasis = np.flipud(kbasis)     
-    # kbasis = normalizecols(kbasis)
-    return kbasis  
+    pass
 
 
 def nlin(x):
@@ -123,13 +97,4 @@ def normalizecols(A):
     
 def sameconv(A,B):
     
-    am = np.size(A)
-    bm = np.size(B)
-    nn = am+bm-1
-    
-    q = npft.fft(A,nn)*npft.fft(np.flipud(B),nn)
-    p = q
-    G = npft.ifft(p)
-    G = G[range(am)]
-    
-    return G
+    pass

@@ -58,11 +58,11 @@ class Cell(object):
 
     @property
     def node(self):
-        return self._node
+        pass
 
     @property
     def hobj(self):
-        return self._hobj
+        pass
 
     @property
     def gid(self):
@@ -74,19 +74,19 @@ class Cell(object):
 
     @property
     def group_id(self):
-        return self._node.group_id
+        pass
 
     @property
     def network_name(self):
-        return self._node.network
+        pass
 
     @property
     def netcons(self):
-        return self._netcons
+        pass
 
     @property
     def soma_position(self):
-        return self._pos_soma
+        pass
 
     def set_soma_position(self):
         positions = self._node.position
@@ -98,12 +98,10 @@ class Cell(object):
         self.prng = np.random.RandomState(self.gid)  # generate random stream based on gid
 
     def scale_weights(self, factor):
-        for nc in self.netcons:
-            weight = nc.weight[0]
-            nc.weight[0] = weight*factor
+        pass
 
     def get_connection_info(self):
-        return []
+        pass
 
     def set_syn_connections(self, edge_prop, src_node, stim=None):
         raise NotImplementedError
@@ -112,7 +110,7 @@ class Cell(object):
         raise NotImplementedError
 
     def __contains__(self, node_prop):
-        return node_prop in self._node
+        pass
     
     def __getitem__(self, node_prop):
-        return self._node[node_prop]
+        pass

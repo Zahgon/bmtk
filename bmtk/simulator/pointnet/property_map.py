@@ -82,27 +82,27 @@ def node_id(self, node):
 
 
 def model_type(self, node):
-    return self._parse_model_template(node['model_template'])
+    pass
 
 
 def model_type_batched(self, node_type_id):
-    return self._parse_model_template(self.node_types_table[node_type_id]['model_template'])
+    pass
 
 
 def model_params(self, node):
-    return {}
+    pass
 
 
 def model_params_batched(self, node_type_id):
-    return self.node_types_table[node_type_id]['dynamics_params']
+    pass
 
 
 def types_dynamics_params(self, node):
-    return node['dynamics_params']
+    pass
 
 
 def group_dynamics_params(self, node):
-    return node.dynamics_params
+    pass
 
 
 class EdgePropertyMap(object):
@@ -116,13 +116,11 @@ class EdgePropertyMap(object):
 
 
     def synaptic_model(self, edge):
-        return edge['model_template']
+        pass
 
 
     def synpatic_params(self, edge):
-        params_dict = {'weight': self.syn_weight(edge), 'delay': edge['delay']}
-        params_dict.update(edge['dynamics_params'])
-        return params_dict
+        pass
 
     @classmethod
     def build_map(cls, edge_group, biograph):
@@ -189,20 +187,7 @@ def syn_weight(self, edge):
 
 
 def weight_function(self, edge):
-    weight_fnc_name = edge['weight_function']
-    src_node = self._graph.get_node(self._source_population, edge.source_node_id)
-    trg_node = self._graph.get_node(self._target_population, edge.target_node_id)
-
-    if weight_fnc_name is None:
-        weight_fnc = py_modules.synaptic_weight('default_weight_fnc')
-        return weight_fnc(edge, src_node, trg_node)# *self.nsyns(edge)
-
-    elif py_modules.has_synaptic_weight(weight_fnc_name):
-        weight_fnc = py_modules.synaptic_weight(weight_fnc_name)
-        return weight_fnc(edge, src_node, trg_node)
-
-    else:
-        io.log_exception('weight_function {} is not defined.'.format(weight_fnc_name))
+    pass
 
 
 def nsyns(self, edge):
@@ -210,4 +195,4 @@ def nsyns(self, edge):
 
 
 def no_syns(self, edge):
-    return 1
+    pass

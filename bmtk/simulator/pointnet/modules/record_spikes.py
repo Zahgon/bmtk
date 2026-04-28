@@ -43,43 +43,19 @@ except Exception as e:
 
 
 def create_spike_detector_nest2(label):
-    return nest.Create(
-        "spike_detector", 1,
-        {
-            'label': label,
-            'withtime': True,
-            'withgid': True,
-            'to_file': True
-        }
-    )
+    pass
 
 
 def create_spike_detector_nest3(label):
-    return nest.Create(
-        "spike_recorder", 1,
-        {
-            'label': label,
-            'record_to': 'ascii'
-        }
-    )
+    pass
 
 
 def read_spikes_file_nest2(spike_trains_writer, gid_map, label):
-    for gdf_path in glob.glob(label + '*.gdf'):
-        with open(gdf_path, 'r') as csv_file:
-            csv_reader = csv.reader(csv_file, delimiter='\t')
-            for r in csv_reader:
-                p = gid_map.get_pool_id(int(r[0]))
-                spike_trains_writer.add_spike(node_id=p.node_id, timestamp=float(r[1]), population=p.population)
+    pass
 
 
 def read_spikes_file_nest3(spike_trains_writer, gid_map, label):
-    for dat_path in glob.glob(label + '*.dat'):
-        report_df = pd.read_csv(dat_path, index_col=False, sep='\t', comment='#')
-        for nest_id, spikes_grp in report_df.groupby('sender'):
-            gid = gid_map.get_pool_id(nest_id)
-            timestamps = spikes_grp['time_ms'].values
-            spike_trains_writer.add_spikes(node_ids=gid.node_id, timestamps=timestamps, population=gid.population)
+    pass
 
 
 if nest_version[0] >= 3:

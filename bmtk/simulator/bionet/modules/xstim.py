@@ -46,10 +46,7 @@ class XStimMod(SimulatorMod):
             self._electrode.set_transfer_resistance(gid, cell.seg_coords, rho=self._resistance)
 
         def set_pointers():
-            for gid in self._local_gids:
-                cell = sim.net.get_cell_gid(gid)
-                # cell = sim.net.get_local_cell(gid)
-                cell.set_ptr2e_extracellular()
+            pass
 
         self._fih = sim.h.FInitializeHandler(0, set_pointers)
 

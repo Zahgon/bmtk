@@ -48,7 +48,7 @@ N_HOSTS = int(pc.nhost())
 
 
 def first_element(lst):
-    return lst[0]
+    pass
 
 
 transforms_table = {

@@ -13,19 +13,19 @@ class SonataBaseEdge(object):
 
     @property
     def source_node_id(self):
-        return self._edge.source_node_id
+        pass
 
     @property
     def source_population(self):
-        return self._edge.source_population
+        pass
 
     @property
     def target_node_id(self):
-        return self._edge.target_node_id
+        pass
 
     @property
     def target_population(self):
-        return self._edge.target_population
+        pass
 
     @property
     def dynamics_params(self):
@@ -33,34 +33,31 @@ class SonataBaseEdge(object):
 
     @property
     def delay(self):
-        return self._edge['delay']
+        pass
 
     @property
     def weight_function(self):
-        return self._prop_adaptor.weight_function(self._edge)
+        pass
 
     @property
     def preselected_targets(self):
-        return self._prop_adaptor.preselected_targets
+        pass
 
     @property
     def target_sections(self):
-        return self._edge['target_sections']
+        pass
 
     @property
     def target_distance(self):
-        return self._edge['distance_range']
+        pass
 
     @property
     def is_gap_junction(self):
-        try:
-            return self._edge['is_gap_junction']
-        except:
-            return False
+        pass
 
     @property
     def edge_type_id(self):
-        return self._edge.edge_type_id
+        pass
 
     @property
     def nsyns(self):
@@ -68,13 +65,13 @@ class SonataBaseEdge(object):
 
     @property
     def model_template(self):
-        return self._edge['model_template']
+        pass
 
     def syn_weight(self, src_node, trg_node):
         return self._prop_adaptor.syn_weight(self, src_node=src_node, trg_node=trg_node)
 
     def __getitem__(self, item):
-        return self._edge[item]
+        pass
 
 
 class EdgeAdaptor(object):
@@ -84,7 +81,7 @@ class EdgeAdaptor(object):
 
     @property
     def batch_process(self):
-        return False
+        pass
 
     @batch_process.setter
     def batch_process(self, flag):
@@ -186,11 +183,11 @@ class EdgeAdaptor(object):
 
 
 def ret_none_function(self, edge):
-    return None
+    pass
 
 
 def weight_function(self, edge):
-    return edge['weight_function']
+    pass
 
 
 def syn_weight(self, edge, src_node, trg_node):
@@ -198,17 +195,7 @@ def syn_weight(self, edge, src_node, trg_node):
 
 
 def syn_weight_function(self, edge, src_node, trg_node):
-    weight_fnc_name = edge.weight_function
-    if weight_fnc_name is None:
-        weight_fnc = self._func_caches.py_modules.synaptic_weight('default_weight_fnc')
-        return weight_fnc(edge, src_node, trg_node)
-
-    elif self._func_caches.py_modules.has_synaptic_weight(weight_fnc_name):
-        weight_fnc = self._func_caches.py_modules.synaptic_weight(weight_fnc_name)
-        return weight_fnc(edge, src_node, trg_node)
-
-    else:
-        self._network.io.log_exception('weight_function {} is not defined.'.format(weight_fnc_name))
+    pass
 
 
 def nsyns(self, edge):
@@ -216,12 +203,12 @@ def nsyns(self, edge):
 
 
 def no_nsyns(self, edge):
-    return 1
+    pass
 
 
 def types_dynamics_params(self, node):
-    return node['dynamics_params']
+    pass
 
 
 def group_dynamics_params(self, node):
-    return node.dynamics_params
+    pass

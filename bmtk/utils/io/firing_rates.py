@@ -9,7 +9,7 @@ class RatesInput(object):
 
     @property
     def populations(self):
-        return [self._node_population]
+        pass
 
     def get_rate(self, gid):
         return self._rates_dict[gid]

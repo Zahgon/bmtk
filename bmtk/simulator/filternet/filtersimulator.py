@@ -29,7 +29,7 @@ class FilterSimulator(Simulator):
 
     @property
     def io(self):
-        return self._io
+        pass
 
     @property
     def dt(self):

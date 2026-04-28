@@ -116,12 +116,4 @@ def iclamp_waveform_factory(conf):
     Supports json config in conf as well as string pointer to a file.
     :rtype: BaseWaveformType
     """
-    iclamp_waveform_conf = conf["iclamp"]
-
-    shape_key = iclamp_waveform_conf["shape"].lower()
-
-    if shape_key not in shape_classes:
-        io.log_warning('iclamp waveform shape not known')  # throw error?
-
-    Constructor = shape_classes[shape_key]
-    return Constructor(iclamp_waveform_conf)
+    pass

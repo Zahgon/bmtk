@@ -19,15 +19,15 @@ class NodePopulation(object):
 
     @property
     def internal_nodes_only(self):
-        return self._has_internal_nodes and not self._has_virtual_nodes
+        pass
 
     @property
     def virtual_nodes_only(self):
-        return self._has_virtual_nodes and not self._has_internal_nodes
+        pass
 
     @property
     def mixed_nodes(self):
-        return self._has_internal_nodes and self._has_virtual_nodes
+        pass
 
     def initialize(self, network):
         raise NotImplementedError()

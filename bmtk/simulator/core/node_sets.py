@@ -27,7 +27,7 @@ class NodeSet(object):
         return self._network.get_node_populations()
 
     def populations(self):
-        return self._populations
+        pass
 
     def population_names(self):
         return [p.name for p in self._populations]

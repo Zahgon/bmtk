@@ -11,15 +11,15 @@ class NodesReader(object):
 
     @property
     def internal_nodes_only(self):
-        return self._has_internal_nodes and not self._has_virtual_nodes
+        pass
 
     @property
     def virtual_nodes_only(self):
-        return self._has_virtual_nodes and not self._has_internal_nodes
+        pass
 
     @property
     def mixed_nodes(self):
-        return self._has_internal_nodes and self._has_virtual_nodes
+        pass
 
     def initialize(self, network):
         raise NotImplementedError()
@@ -40,15 +40,15 @@ class EdgesReader(object):
 
     @property
     def recurrent_connections(self):
-        return self._connection_type == self.recurrent
+        pass
 
     @property
     def virtual_connections(self):
-        return self._connection_type == self.virtual
+        pass
 
     @property
     def mixed_connections(self):
-        return self._connection_type == self.mixed
+        pass
 
     @property
     def source_nodes(self):

@@ -26,24 +26,15 @@ from bmtk.simulator.bionet.pyfunction_cache import add_weight_function
 
 
 def default_weight_fnc(edge_props, src_props, trg_props):
-    return edge_props['syn_weight']
+    pass
 
 
 def wmax(edge_props, src_props, trg_props):
-    return edge_props["syn_weight"]
+    pass
 
 
 def gaussianLL(edge_props, src_props, trg_props):
-    src_tuning = src_props['tuning_angle']
-    tar_tuning = trg_props['tuning_angle']
-
-    w0 = edge_props["syn_weight"]
-    sigma = edge_props["weight_sigma"]
-
-    delta_tuning = abs(abs(abs(180.0 - abs(float(tar_tuning) - float(src_tuning)) % 360.0) - 90.0) - 90.0)
-    weight = w0 * math.exp(-(delta_tuning / sigma) ** 2)
-
-    return weight
+    pass
 
 
 add_weight_function(wmax, 'wmax', overwrite=False)

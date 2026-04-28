@@ -62,7 +62,7 @@ class FileRoot(object):
 
     @property
     def root_name(self):
-        return self._root_name
+        pass
 
     @property
     def population_names(self):
@@ -70,15 +70,15 @@ class FileRoot(object):
 
     @property
     def populations(self):
-        return [self[name] for name in self.population_names]
+        pass
 
     @property
     def types_table(self):
-        return self._types_table
+        pass
 
     @types_table.setter
     def types_table(self, types_table):
-        self._types_table = types_table
+        pass
 
     def _build_types_table(self):
         raise NotImplementedError
@@ -112,19 +112,10 @@ class FileRoot(object):
 
     def __contains__(self, population_name):
         # TODO: Add condition if user passes in io.Population object
-        return population_name in self.population_names
+        pass
 
     def __getitem__(self, population_name):
-        if population_name not in self:
-            raise Exception('{} does not contain a population with name {}.'.format(self.root_name, population_name))
-
-        if population_name in self._populations_cache:
-            return self._populations_cache[population_name]
-        else:
-            h5_grp = self._populations_groups[population_name]
-            pop_obj = self._build_population(population_name, h5_grp)
-            self._populations_cache[population_name] = pop_obj
-            return pop_obj
+        pass
 
 
 class NodesRoot(FileRoot):
@@ -141,11 +132,11 @@ class NodesRoot(FileRoot):
 
     @property
     def has_gids(self):
-        return self._has_gids
+        pass
 
     @property
     def node_types_table(self):
-        return self.types_table
+        pass
 
     def set_gid_table(self, gid_table, force=False):
         """Adds a map from a gids <--> (node_id, population) based on specification.
@@ -180,60 +171,7 @@ class NodesRoot(FileRoot):
         :param gids: rule/list of gids to use
         :param force: set to true to overwrite existing gid map (default False).
         """
-
-        # TODO: This is very inefficent, fix (although not a priority as this function should be called sparingly)
-        # TODO: Allow users to pass in a list/function to determine gids
-        # TODO: We should use an enumerated lookup table for population ds instead of storing strings
-        # TODO: Move this to a utils function rather than a File
-        if self.has_gids and not force:
-            raise Exception('Nodes already have a gid table. Use force=True to overwrite existing gids.')
-
-        dir_name = os.path.dirname(os.path.abspath(file_name))
-        if not os.path.exists(dir_name):
-            os.makedirs(dir_name)
-
-        with h5py.File(file_name, 'w') as h5:
-            # TODO: should we use mode 'x', or give an option to overwrite existing files
-            n_nodes = 0
-            ascii_len = 0  # store max population name for h5 fixed length strings
-            # Find population names and the total size of every population
-            for node_pop in self.populations:
-                n_nodes += len(node_pop)
-                name_nchars = len(node_pop.name)
-                ascii_len = ascii_len if ascii_len >= name_nchars else name_nchars
-
-            # node_id and gid datasets should just be unsigned integers
-            h5.create_dataset(name='gid', shape=(n_nodes,), dtype=np.uint64)
-            h5.create_dataset(name='node_id', shape=(n_nodes,), dtype=np.uint64)
-            # TODO: determine population precisions from num of populations
-            h5.create_dataset(name='population', shape=(n_nodes,), dtype=np.uint16)
-
-            # Create a lookup table for pop-name
-            pop_name_list = [pname for pname in self.population_names]
-            if utils.using_py3:
-                dt = h5py.special_dtype(vlen=str)  # python 3
-            else:
-                dt = h5py.special_dtype(vlen=unicode)  # python 2
-            h5.create_dataset(name='population_names', shape=(len(pop_name_list),), dtype=dt)
-            # No clue why but just passing in the data during create_dataset doesn't work h5py
-            for i, n in enumerate(pop_name_list):
-                h5['population_names'][i] = n
-
-            # write each (gid, node_id, population)
-            indx = 0
-            for node_pop in self.populations:
-                # TODO: Block write if special gid generator isn't being used
-                # TODO: Block write populations at least
-                pop_name = node_pop.name # encode('ascii', 'ignore')
-                pop_id = pop_name_list.index(pop_name)
-                for node in node_pop:
-                    h5['node_id'][indx] = node.node_id
-                    h5['population'][indx] = pop_id
-                    h5['gid'][indx] = indx
-                    indx += 1
-
-            # pass gid table to current nodes
-            self.set_gid_table(h5)
+        pass
 
     def _build_types_table(self):
         self.types_table = NodeTypesTable()
@@ -241,15 +179,11 @@ class NodesRoot(FileRoot):
             self.types_table.add_table(csvhandle)
 
     def _build_population(self, pop_name, pop_group):
-        return NodePopulation(pop_name, pop_group, self.node_types_table)
+        pass
 
     def __getitem__(self, population_name):
         # If their is a gids map then we must pass it into the population
-        pop_obj = super(NodesRoot, self).__getitem__(population_name)
-        if self.has_gids and (not pop_obj.has_gids) and (population_name in self._gid_table_groupby):
-            pop_obj.add_gids(self._gid_table_groupby[population_name])
-
-        return pop_obj
+        pass
 
 
 class EdgesRoot(FileRoot):
@@ -259,7 +193,7 @@ class EdgesRoot(FileRoot):
 
     @property
     def edge_types_table(self):
-        return self.types_table
+        pass
 
     def get_populations(self, name=None, source=None, target=None):
         """Find all populations with matching criteria, either using the population name (which will return a list
@@ -298,4 +232,4 @@ class EdgesRoot(FileRoot):
             self.edge_types_table.add_table(csvhandle)
 
     def _build_population(self, pop_name, pop_group):
-        return EdgePopulation(pop_name, pop_group, self.edge_types_table)
+        pass

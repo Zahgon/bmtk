@@ -126,20 +126,11 @@ class SonataConfig(dict):
 
     @property
     def validator(self):
-        if self._validator is None:
-            from jsonschema import Draft4Validator
-
-            json_schema = os.path.join(os.path.dirname(__file__), 'config_schema.json')
-            with open(json_schema, 'r') as f:
-                config_schema = json.load(f)
-                self._validator = Draft4Validator(schema=config_schema)
-
-        return self._validator
+        pass
 
     @validator.setter
     def validator(self, v):
-        assert(hasattr(v, 'validate'))
-        self._validator = v
+        pass
 
     def validate(self):
         self.validator.validate(self)
@@ -265,7 +256,7 @@ class ConfigParser(object):
 
     @property
     def usr_vars(self):
-        return self._usr_vars
+        pass
 
     def parse(self, cfg_obj):
         """Builds and validates a configuration json dictionary object. Best to directly use from_json when possible.

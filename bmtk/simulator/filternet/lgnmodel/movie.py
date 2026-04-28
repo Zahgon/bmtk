@@ -36,31 +36,10 @@ class Movie(object):
 
     @property
     def ranges(self):
-        return self.t_range, self.row_range, self.col_range
+        pass
 
     def imshow_summary(self, ax=None, show=True, xlabel=None):
-        import matplotlib.pyplot as plt
-
-        if ax is None:
-            _, ax = plt.subplots(1,1)
-        
-        t_vals = self.t_range.copy()
-        y_vals = self.data.mean(axis=2).mean(axis=1)
-        ax.plot(t_vals, y_vals)
-        ax.set_ylim(y_vals.min()-np.abs(y_vals.min())*.05, y_vals.max()+np.abs(y_vals.max())*.05)
-        
-        if self.y_dir == 'up':
-            ax.invert_yaxis()
-        
-        if not xlabel is None:
-            ax.set_xlabel(xlabel)
-            
-        ax.set_ylabel('Average frame intensity')
-        
-        if show:
-            plt.show()
-            
-        return ax, (t_vals, y_vals)
+        pass
     
     def imshow(self, t, show=True, vmin=-1, vmax=1, cmap=None):
         import matplotlib.pyplot as plt
@@ -127,21 +106,10 @@ class Movie(object):
             plt.show()
 
     def __add__(self, other):
-        assert self.labels == other.labels
-        assert self.units == other.units
-        assert self.frame_rate == other.frame_rate
-        np.testing.assert_almost_equal(self.col_range, other.col_range)
-        np.testing.assert_almost_equal(self.row_range, other.row_range)
-        
-        new_data = np.empty((len(self.t_range)+len(other.t_range)-1, len(self.row_range), len(self.col_range)))
-        new_data[:len(self.t_range), :, :] = self.data[:, :, :]
-        new_data[len(self.t_range):, :, :] = other.data[1:, :, :]
-        
-        return Movie(new_data, row_range=self.row_range.copy(), col_range=self.col_range.copy(), labels=self.labels,
-                     units=self.units, frame_rate=self.frame_rate)
+        pass
 
     def __getitem__(self, *args):
-        return self.data.__getitem__(*args)
+        pass
 
     @staticmethod
     def normalize_matrix(m_data, domain=None):
@@ -214,21 +182,14 @@ class FullFieldMovie(Movie):
         
     @property
     def frame_rate(self):
-        return self._frame_rate
+        pass
     
     @property
     def data(self):
         return self
     
     def __getitem__(self, *args):
-        t_inds, x_inds, y_inds = args[0]
-        assert (len(x_inds) == len(y_inds)) and (len(y_inds) == len(t_inds))
-        
-        # Convert frame indices to times:
-        t_vals = (1./self.frame_rate)*t_inds
-        
-        # Evaluate and return:
-        return self.f(t_vals)
+        pass
     
     def full(self, t_min=0.0, t_max=None):
         # Compute t_range

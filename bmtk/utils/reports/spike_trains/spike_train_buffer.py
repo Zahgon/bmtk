@@ -33,15 +33,15 @@ from .spike_trains_api import SpikeTrainsAPI
 
 
 def _spikes_filter1(p, t, time_window, populations):
-    return p in populations and time_window[0] <= t <= time_window[1]
+    pass
 
 
 def _spikes_filter2(p, t, populations):
-    return p in populations
+    pass
 
 
 def _spikes_filter3(p, t, time_window):
-    return time_window[0] <= t <= time_window[1]
+    pass
 
 
 def _create_filter(populations, time_window):
@@ -129,7 +129,7 @@ class STMemoryBuffer(SpikeTrainsAPI):
 
     @property
     def populations(self):
-        return list(self._pops.keys())
+        pass
 
     def node_ids(self, population=None):
         population = population if population is not None else self._default_population
@@ -141,7 +141,7 @@ class STMemoryBuffer(SpikeTrainsAPI):
         return self._units
 
     def set_units(self, v, population=None):
-        self._units = v
+        pass
 
     def n_spikes(self, population=None):
         population = population if population is not None else self._default_population
@@ -334,7 +334,7 @@ class STMPIBuffer(STMemoryBuffer):
 
     @property
     def populations(self):
-        return self.get_populations(on_rank='all')
+        pass
 
     def get_populations(self, on_rank='all'):
         local_pops = list(super(STMPIBuffer, self).populations)
@@ -496,13 +496,13 @@ class STCSVBuffer(SpikeTrainsAPI):
 
     @property
     def populations(self):
-        return list(self._pop_metadata.keys())
+        pass
 
     def units(self, population=None):
         return self._units
 
     def set_units(self, u, population=None):
-        self._units = u
+        pass
 
     def node_ids(self, population=None):
         population = population if population is not None else self._default_population
@@ -517,7 +517,7 @@ class STCSVBuffer(SpikeTrainsAPI):
         return self._pop_metadata[population]['n_spikes']
 
     def time_range(self, populations=None):
-        return None  # TODO: keep track of largest and smallest values
+        pass
         # return np.min(self._timestamps), np.max(self._timestamps)
 
     def get_times(self, node_id, population=None, time_window=None, **kwargs):
@@ -654,7 +654,7 @@ class STCSVMPIBuffer(STCSVBuffer):
 
     @property
     def populations(self):
-        return self.get_populations(on_rank='all')
+        pass
 
     def get_populations(self, on_rank='all'):
         if on_rank == 'local':

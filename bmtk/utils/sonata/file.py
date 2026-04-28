@@ -79,7 +79,7 @@ class File(object):
 
     @property
     def has_nodes(self):
-        return self._has_nodes
+        pass
 
     @property
     def edges(self):
@@ -87,7 +87,7 @@ class File(object):
 
     @property
     def has_edges(self):
-        return self._has_edges
+        pass
 
     @property
     def version(self):

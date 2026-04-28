@@ -58,75 +58,38 @@ class EdgeTypesTableMemory(object):
     @property
     def n_syns(self):
         """Number of synapses."""
-        if self._nsyns_updated:
-            self._nsyns_updated = False
-            self._n_syns = int(np.sum(self.nsyn_table))
-        return self._n_syns
+        pass
 
     @property
     def n_edges(self):
         """Number of unque edges/connections (eg rows in SONATA edges file). When multiple synapse can be safely
         represented with just one edge it will have n_edges < n_syns.
         """
-        if self._prop_vals:
-            return self.n_syns
-        else:
-            return np.count_nonzero(self.nsyn_table)
+        pass
 
     @property
     def edge_type_node_ids(self):
         """Returns a table n_edges x 2, first column containing source_node_ids and second target_node_ids."""
-        if self._prop_node_ids is None or self._nsyns_updated:
-            if len(self._prop_vals) == 0:
-                # Get the source and target node ids from the rows/columns of nsyns table cells that are greater than 0
-                nsyn_table_flat = self.nsyn_table.ravel()
-                src_trg_prods = np.array(np.meshgrid(self._nsyns_idx2src, self._nsyns_idx2trg)).T.reshape(-1, 2)
-                nonzero_idxs = np.argwhere(nsyn_table_flat > 0).flatten()
-                self._prop_node_ids = src_trg_prods[nonzero_idxs, :].astype(np.uint64)
-
-            else:
-                # If there are synaptic properties go through each source/target pair and add their node-ids N times,
-                # where N is the number of synapses between the two nodes
-                self._prop_node_ids = np.zeros((self.n_edges, 2), dtype=np.int64)
-                idx = 0
-                for r, src_id in enumerate(self._nsyns_idx2src):
-                    for c, trg_id in enumerate(self._nsyns_idx2trg):
-                        nsyns = self.nsyn_table[r, c]
-
-                        self._prop_node_ids[idx:(idx + nsyns), 0] = src_id
-                        self._prop_node_ids[idx:(idx + nsyns), 1] = trg_id
-                        idx += nsyns
-
-        return self._prop_node_ids
+        pass
 
     @property
     def source_nodes_map(self):
-        if self._source_nodes_map is None:
-            self._source_nodes_map = {s.node_id: s for s in self._connection_map.source_nodes}
-        return self._source_nodes_map
+        pass
 
     @property
     def target_nodes_map(self):
-        if self._target_nodes_map is None:
-            self._target_nodes_map = {t.node_id: t for t in self._connection_map.target_nodes}
-        return self._target_nodes_map
+        pass
 
     @property
     def hash_key(self):
         """Creates a hash key for edge-types based on their (hdf5) properties, for grouping together properties of
         different edge-types. If two edge-types have the same (hdf5) properties they should have the same hash value.
         """
-        prop_keys = ['{}({})'.format(p['name'], p['dtype']) for p in self.get_property_metatadata()]
-        prop_keys.sort()
-
-        # WARNING: python's hash() function is randomized which is a problem when using MPI to process different edge
-        # types across different ranks.
-        prop_keys = ':'.join(prop_keys).encode('utf-8')
-        return hashlib.md5(prop_keys).hexdigest()[:9]
+        pass
 
     @property
     def edge_type_properties(self):
-        return self._connection_map.edge_type_properties
+        pass
 
     def get_property_metatadata(self):
         if not self._prop_vals:
@@ -212,10 +175,7 @@ class EdgeTypesTableMPI(EdgeTypesTableMemory):
         return '.edge_types_table.{}.{}.h5'.format(rank, builder_uuid)
 
     def _open_tmp_table(self):
-        if EdgeTypesTableMPI._tmp_table_handle is None:
-            EdgeTypesTableMPI._tmp_table_handle = h5py.File(self.tmp_table_name, 'w')
-
-        return EdgeTypesTableMPI._tmp_table_handle
+        pass
 
     def _init_tmp_table(self):
         # There may/will be multiple EdgeTypeTables objects, but only one .edge_type_table*.h5 file per rank, but don't
@@ -256,17 +216,9 @@ class EdgeTypesTableMPI(EdgeTypesTableMemory):
             h5.flush()
 
     def __del__(self):
-        tmp_h5_path = EdgeTypesTableMPI.get_tmp_table_path(rank=mpi_rank)
-        try:
-            if os.path.exists(tmp_h5_path):
-                os.remove(tmp_h5_path)
-        except (FileNotFoundError, IOError, Exception) as e:
-            logger.warning('Unable to delete temp edges file {}.'.format(tmp_h5_path))
+        pass
 
 
 class EdgeTypesTable(object):
     def __new__(cls, *args, **kwargs):
-        if mpi_size > 1:
-            return EdgeTypesTableMPI(*args, **kwargs)
-        else:
-            return EdgeTypesTableMemory(*args, **kwargs)
+        pass

@@ -15,25 +15,13 @@ try:
     # a faster version of the commented out part of the above class method. Results agree up to a round off error.
     @njit(parallel=numba_parallel)
     def kernel_dot_product(movie_data, ti_offset, kernel_t_inds, kernel_row_inds, kernel_col_inds, kernel_kernel):
-        t_inds = kernel_t_inds + ti_offset + 1
-        result = 0.0
-        for i in prange(len(t_inds)):
-            if t_inds[i] >= 0 and t_inds[i] < movie_data.shape[0]:
-                result = result + movie_data[t_inds[i], kernel_row_inds[i], kernel_col_inds[i]] * kernel_kernel[i]
-        return result
+        pass
 except ImportError as ie:
     
     # Normal way to calculate dot-product not using numba library. Also had to create because for some reason numba
     # is interfering with NEST (at-least ver 3.3) binary causing a segmentation fault.
     def kernel_dot_product(movie_data, ti_offset, kernel_t_inds, kernel_row_inds, kernel_col_inds, kernel_kernel):
-        t_inds = kernel_t_inds + ti_offset + 1  # Offset by one nhc 14 Apr '17
-        min_ind, max_ind = 0, movie_data.shape[0]
-        allowed_inds = np.where(np.logical_and(min_ind <= t_inds, t_inds < max_ind))
-        t_inds = t_inds[allowed_inds]
-        row_inds = kernel_row_inds[allowed_inds]
-        col_inds = kernel_col_inds[allowed_inds]
-        kernel_vector = kernel_kernel[allowed_inds] 
-        return np.dot(movie_data[t_inds, row_inds, col_inds], kernel_vector)
+        pass
 
 
 from .utilities import convert_tmin_tmax_framerate_to_trange
@@ -53,19 +41,19 @@ class KernelCursor(object):
         
     @property
     def row_range(self):
-        return self.movie.row_range
+        pass
         
     @property
     def col_range(self):
-        return self.movie.col_range
+        pass
     
     @property
     def t_range(self):
-        return self.movie.t_range
+        pass
     
     @property
     def frame_rate(self):
-        return self.movie.frame_rate
+        pass
     
     def evaluate(self, t_min=None, t_max=None, downsample=1):
         if t_max is None:
@@ -83,45 +71,10 @@ class KernelCursor(object):
     
     def __call__(self, t):
         # TODO: Using call is not a good idea here, change to evaluate
-        if t < self.t_range[0] or t > self.t_range[-1]:
-            curr_rate = 0
-        else:
-            ti = t*self.frame_rate
-            til, tir = int(np.floor(ti)), int(np.ceil(ti))
-            
-            tl, tr = float(til)/self.frame_rate, float(tir)/self.frame_rate
-            if np.abs(tl - t) < 1e-12:
-                curr_rate = self.apply_dot_product(til)
-
-            elif np.abs(tr - t) < 1e-12:
-                curr_rate = self.apply_dot_product(tir)
-
-            else:
-                wa, wb = (1-(t-tl)/(tr-tl)), (1-(tr-t)/(tr-tl))
-                cl = self.apply_dot_product(til)
-                cr = self.apply_dot_product(tir)             
-                curr_rate = cl*wa+cr*wb
-
-        if np.isnan(curr_rate):
-            assert RuntimeError
-        
-        return curr_rate
+        pass
 
     def apply_dot_product(self, ti_offset):
-        if ti_offset in self.cache:
-            result = self.cache[ti_offset]
-        else:
-            result = kernel_dot_product(
-                movie_data=self.movie.data,
-                ti_offset=ti_offset,
-                kernel_t_inds=self.kernel.t_inds,
-                kernel_row_inds=self.kernel.row_inds,
-                kernel_col_inds=self.kernel.col_inds,
-                kernel_kernel=self.kernel.kernel,
-            )
-            self.cache[ti_offset] = result
-
-        return result
+        pass
 
 
 class FilterCursor(KernelCursor):
@@ -184,7 +137,7 @@ class LNUnitCursor(KernelCursor):
     
     def __call__(self, t):
         # TODO: Don't use call operator, change to evaluate
-        return self.lnunit.transfer_function(super(LNUnitCursor, self).__call__(t))
+        pass
 
 
 class MultiLNUnitCursor(object):

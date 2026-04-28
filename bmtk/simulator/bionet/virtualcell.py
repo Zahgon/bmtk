@@ -57,7 +57,7 @@ class VirtualCell(object):
 
     @property
     def hobj(self):
-        return self._hobj
+        pass
 
     def set_stim(self, stim_prop, spike_train):
         """Gets the spike trains for each individual cell."""
@@ -98,4 +98,4 @@ class VirtualCell(object):
         self._hobj = vecstim
 
     def __getitem__(self, item):
-        return self._node[item]
+        pass

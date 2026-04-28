@@ -56,49 +56,7 @@ def to_edges_dataframe(edges_pop_h5, edge_types_path=None, with_properties=True)
 
 
 def to_nodes_dataframe(nodes_pop_h5, node_types_path=None, with_properties=True):
-    nodes_df = pd.DataFrame({
-        'node_id': nodes_pop_h5['node_id'][()],
-        'node_type_id': nodes_pop_h5['node_type_id'][()],
-        'node_group_id': nodes_pop_h5['node_group_id'][()],
-        'node_group_index': nodes_pop_h5['node_group_index'][()],
-    })
-
-    if with_properties:
-        if isinstance(with_properties, (list, tuple)):
-            include_prop = lambda s: s in with_properties
-        elif isinstance(with_properties, str):
-            include_prop = lambda s: s == with_properties
-        else:
-            include_prop = lambda s: True
-            
-        if node_types_path:
-            node_types_df = pd.read_csv(node_types_path, sep=' ')
-            node_types_df = node_types_df[[c for c in node_types_df.columns if include_prop(c) or c == 'node_type_id']]
-            nodes_df = pd.merge(nodes_df, node_types_df, how='left', on='node_type_id')
-            
-        grp_ids = np.unique(nodes_pop_h5['node_group_id'][()])
-        node_props_cols = set()
-        for grp_id in grp_ids:
-            edge_group = nodes_pop_h5[str(grp_id)]
-            for n, g in edge_group.items():
-                if isinstance(g, h5py.Dataset) and include_prop(n):
-                    node_props_cols.add(n)
-
-        for col in node_props_cols:
-            nodes_df[col] = None
-    
-        ind_beg = 0
-        for egid, egid_df in nodes_df.groupby('node_group_id'):
-            ind_end = ind_beg + len(egid_df)
-            for n, d in nodes_pop_h5[str(egid)].items():
-                if include_prop(n):
-                    prop_data = d[()]
-                    nodes_df.iloc[ind_beg:ind_end, nodes_df.columns.get_loc(n)] = prop_data
-            
-            ind_beg = ind_end
-   
-    nodes_df = nodes_df.drop(columns=['node_group_id', 'node_group_index'])
-    return nodes_df
+    pass
 
 
 class _SonataFP(object):
@@ -179,42 +137,12 @@ def __to_list(vals):
 def __load_dist_as_df(edges_obj, **kwopts):
     # If edges_obj is a csv file, or path to a csv, open it up and return
     # it as a pandas data frame
-    if isinstance(edges_obj, pd.DataFrame):
-        return edges_obj
-    
-    if isinstance(edges_obj, str):
-        # Check to see if file can be open as a csv-file and return it.
-        try:
-            return pd.read_csv(edges_obj, sep=' ')
-        except Exception:
-            pass
-
-    # Otherwise assume edges_obj is a config file or sonata file in which case we 
-    # need to read the raw edges and return it as a pandas DataFrame.
-    if kwopts.get('edge_props', '') in ['nconns', 'nconnections', 'n_connections']:
-        # The normal edge_props_distribtion doesn't accurately handle returning just
-        # the number of cell-to-cell connections, need to call different function
-        return nconnections_distributions(edges_obj, **kwopts)
-    else:
-        return edge_props_distribution(edges_obj, **kwopts)
+    pass
 
 
 def __combine_data(edges_obj1, edges_obj2, edge_prop, fill_val=None, **kwargs):
     """A helper function for doing a join of two edges DataFrames, for comparing the "edge_prop" values between the two edges."""
-    # convert two edges objects (config files, csv, or paths to sonata files, etc.) to dataframe
-    df1 = __load_dist_as_df(edges_obj1, edge_prop=edge_prop, **kwargs)
-    df2 = __load_dist_as_df(edges_obj2, edge_prop=edge_prop, **kwargs)
-
-    # find columns to join on, don't include property being study and any other population columns
-    orig_cols = set([c for c in df1.columns if c not in [edge_prop] + ['population', 'source_population', 'target_population']])
-    new_cols = set([c for c in df2.columns if c not in [edge_prop] + ['population', 'source_population', 'target_population']])
-    join_cols = list(orig_cols and new_cols)
-
-    # join the two DataFrames and return
-    comb_df = df1.merge(df2, how='inner', on=join_cols, suffixes=('_orig', '_new'))
-    if fill_val:
-        comb_df = comb_df.fillna(fill_val)
-    return comb_df
+    pass
 
 
 def edge_props_distribution(edge_files, edge_prop, populations=None, 
@@ -243,57 +171,7 @@ def edge_props_distribution(edge_files, edge_prop, populations=None,
     :param operation: Str or function: pandas or numpy function to apply to when doing the grouping, eg. 'sum', 'mean', np.std.
     :param population_columns: If set to true will return extra column describing the edges/nodes populations for each row.
     """
-    edge_props_grouping = __to_list(edge_props_grouping)
-    source_props_grouping = __to_list(source_props_grouping)
-    target_props_grouping = __to_list(target_props_grouping)
-    populations = __to_list(populations)
-    
-    nodes, edges = __read_sonata_files(edge_files)
-    ret_edges_df = None
-    for edge_pop_name, edges_fp in edges.items():
-        if populations and edge_pop_name not in populations:
-            continue
-
-        # return edges population as a dataframe without only relevant columns 
-        edges_df = to_edges_dataframe(edges_fp.h5_grp, edges_fp.csv, with_properties=edge_props_grouping + [edge_prop])
-
-        # When grouping/filtering by properties in the source-nodes population
-        if source_props_grouping:
-            # Find the population-name of the source-nodes and get the nodes as a dataframe
-            source_node_pop = get_attribute_h5(edges_fp.h5_grp['source_node_id'], 'node_population')
-            nodes_fp = nodes[source_node_pop]
-            src_nodes_df = to_nodes_dataframe(nodes_fp.h5_grp, nodes_fp.csv, with_properties=['node_id'] + source_props_grouping)
-            # prepend "source_" to all source-node columns so it can be distinguished from the target nodes column sets
-            src_nodes_df.columns = ['source_{}'.format(c) for c in src_nodes_df.columns]
-            source_props_grouping = ['source_{}'.format(c) for c in source_props_grouping]
-            # merge source-nodes dataframe onto the edges
-            edges_df = pd.merge(edges_df, src_nodes_df, how='left', on='source_node_id')
-
-        if target_props_grouping:
-            # Same as with source-nodes but this time for the target/post-synaptic population of cells.
-            target_node_pop = get_attribute_h5(edges_fp.h5_grp['target_node_id'], 'node_population')
-            nodes_fp = nodes[target_node_pop]
-            trg_nodes_df = to_nodes_dataframe(nodes_fp.h5_grp, nodes_fp.csv, with_properties=['node_id'] + target_props_grouping)
-            trg_nodes_df.columns = ['target_{}'.format(c) for c in trg_nodes_df.columns]
-            target_props_grouping = ['target_{}'.format(c) for c in target_props_grouping]
-            edges_df = pd.merge(edges_df, trg_nodes_df, how='left', on='target_node_id')
-
-        if fill_val is not False:
-            edges_df[edge_prop] = fill_val if edge_prop not in edges_df.columns else edges_df[edge_prop].infer_objects().fillna(fill_val)
-            
-        grouping_cols = edge_props_grouping + source_props_grouping + target_props_grouping
-        if not grouping_cols:
-            dist_df = edges_df
-        else:
-            dist_df = edges_df[grouping_cols + [edge_prop]].groupby(grouping_cols)[edge_prop].agg(operation).reset_index()
-        
-        if population_columns and 'population' not in dist_df:
-            dist_df['population'] = edge_pop_name
-
-        # TODO: Instead of concatenating together multiple DataFrames, we should return them as a list, tuple, or Dict?
-        ret_edges_df = dist_df if ret_edges_df is None else pd.concat([ret_edges_df, dist_df])
-
-    return ret_edges_df
+    pass
 
 
 def nsyns_distribution(edge_files, populations=None, edge_props_grouping=None, source_props_grouping=None, target_props_grouping=None):
@@ -309,16 +187,7 @@ def nsyns_distribution(edge_files, populations=None, edge_props_grouping=None, s
     :param source_props_grouping: str or list[str]. List of columns in source-node file(s) to group results by.
     :param target_props_grouping: str or list[str]. List of columns in target-node file(s) to group results by.
     """
-    return edge_props_distribution(
-        edge_files=edge_files, 
-        edge_prop='nsyns', 
-        populations=populations,
-        edge_props_grouping=edge_props_grouping, 
-        source_props_grouping=source_props_grouping, 
-        target_props_grouping=target_props_grouping, 
-        fill_val=1, 
-        operation='sum'
-    )
+    pass
 
 
 def nconnections_distributions(edge_files, populations=None, edge_props_grouping=None, source_props_grouping=None, target_props_grouping=None, **kwopts):
@@ -334,26 +203,7 @@ def nconnections_distributions(edge_files, populations=None, edge_props_grouping
     :param source_props_grouping: str or list[str]. List of columns in source-node file(s) to group results by.
     :param target_props_grouping: str or list[str]. List of columns in target-node file(s) to group results by.
     """    
-    tmp_edge_props = __to_list(edge_props_grouping) + ['source_node_id', 'target_node_id'] 
-    
-    edges_df = edge_props_distribution(
-        edge_files=edge_files, 
-        edge_prop='_conns_', 
-        populations=populations,
-        edge_props_grouping=tmp_edge_props, 
-        source_props_grouping=source_props_grouping, 
-        target_props_grouping=target_props_grouping, 
-        fill_val=1, 
-        operation='count'
-    )
-    edges_df = edges_df.drop(columns=['_conns_'])
-    edges_df = edges_df.drop_duplicates()
-    if len(edges_df.columns) > 2:
-        # Drop the source_node_id and target_node_id, but only if some type of edge/node grouping is specified, otherwise just return
-        # list of source_node_id and target_node_id
-        edges_df = edges_df.drop(columns=['source_node_id', 'target_node_id'])
-    
-    return edges_df.value_counts().reset_index(name='nconnections')
+    pass
 
 
 def plot_distribution(edges_data, edge_prop, names=None, log_scale=False, ax=None, show=True, **kwopts):
@@ -371,52 +221,11 @@ def plot_distribution(edges_data, edge_prop, names=None, log_scale=False, ax=Non
     :param show: If true will plot distribution. Default: True.
     :param kwargs: optional args that will be passed into edge_props_distribution() function.
     """
-    edges_data = __to_list(edges_data)
-    names = [str(ed) for ed in edges_data] if names is None else names
-
-    if ax is None:
-        fig, ax = plt.subplots(1, 1)
-
-    for csv_path, name in zip(edges_data, names):
-        dist_df = __load_dist_as_df(csv_path, edge_prop=edge_prop, **kwopts)
-        prop_counts = dist_df[edge_prop].values
-        min_val, max_val = np.min(prop_counts), np.max(prop_counts)
-        bins = np.logspace(np.log10(min_val), np.log10(max_val)) if log_scale else np.linspace(min_val, max_val)
-        hist, bin_edges = np.histogram(prop_counts, bins=bins)
-        
-        ax.plot(bin_edges[:-1], hist, label=name)
-        if log_scale:
-            ax.set_xscale('log')
-        ax.set_xlabel(edge_prop)
-        ax.set_title(', '.join([c for c in dist_df.columns if c not in [edge_prop] + ['population', 'source_population', 'target_population']]))
-        ax.legend(fontsize='xx-small')
-
-    if show:
-        # plt.legend()
-        plt.show()
-    
-    return ax
+    pass
 
 
 def plot_correlation(edges_orig, edges_new, edge_prop, log_scale=False, ax=None, show=True):
-    combined_df = __combine_data(edges_orig, edges_new, edge_prop)
-    data_org = combined_df[edge_prop + '_orig'].values
-    data_new = combined_df[edge_prop + '_new'].values
-    if log_scale:
-        data_org = np.log(data_org)
-        data_new = np.log(data_new)
-    
-    if ax is None:
-        fig, ax = plt.subplots(1, 1)
-
-    ax.plot(data_org, data_new, '.')
-
-    if log_scale:
-        ax.set_xscale('log')
-        ax.set_yscale('log')
-
-    if show:
-        plt.show()
+    pass
 
 
 def edge_stats_table(edges_data):
@@ -444,35 +253,15 @@ def edge_stats_table(edges_data):
 
 
 def pearson_r(edges_orig, edges_new, edge_prop, **kwargs):
-    combined_df = __combine_data(edges_orig, edges_new, edge_prop, **kwargs)
-    data_org = combined_df[edge_prop + '_orig'].values
-    data_new = combined_df[edge_prop + '_new'].values
-    return np.corrcoef(data_org, data_new)[0, 1]
+    pass
 
 
 def chisquare(edges_orig, edges_new, edge_prop, raw_counts=False, **kwargs):
-    from scipy.stats import chisquare
-
-    combined_df = __combine_data(edges_orig, edges_new, edge_prop, **kwargs)
-    data_org = combined_df[edge_prop + '_orig'].values
-    data_new = combined_df[edge_prop + '_new'].values
-    if not raw_counts:
-        data_org = data_org / np.sum(data_org)
-        data_new = data_new / np.sum(data_new)
-    
-    results = chisquare(data_org, data_new)
-    return results.statistic, results.pvalue
+    pass
 
 
 def kolmogorov_smirnov(edges_orig, edges_new, edge_prop, **kwargs):
-    from scipy.stats import ks_2samp
-
-    combined_df = __combine_data(edges_orig, edges_new, edge_prop, **kwargs)
-    data_org = combined_df[edge_prop + '_orig'].values
-    data_new = combined_df[edge_prop + '_new'].values
-
-    results = ks_2samp(data_org, data_new)
-    return results.statistic, results.pvalue
+    pass
 
 
 if __name__ == '__main__':

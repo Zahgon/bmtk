@@ -136,12 +136,12 @@ class Network(object):
     @property
     def nodes_built(self):
         """Returns True if nodes has been instantiated for this network."""
-        return self._nodes_built
+        pass
 
     @property
     def edges_built(self):
         """Returns True if the connectivity matrix has been instantiated for this network."""
-        return self._edges_built
+        pass
 
     @property
     def nnodes(self):
@@ -156,7 +156,7 @@ class Network(object):
     def get_connections(self):
         """Returns a list of all bmtk.builder.connection_map.ConnectionMap objects representing all edge-types for this
          network."""
-        return self._connection_maps
+        pass
 
     def _add_node_type(self, props):
         node_type_id = props.get('node_type_id', None)
@@ -365,17 +365,7 @@ class Network(object):
         :param resistance: gap junction resistance (megaohm)
         :param conductance: gap junction conductance (microsiemens). If specified, resistance is ignored.
         """
-        if target_sections is not None:
-            logger.warning(
-                'For gap junctions, the target sections variable is used for both the source and target sections.'
-            )
-
-        syn_weight = 1 / resistance if conductance is None else conductance
-        return self.add_edges(
-            source=source, target=target, syn_weight=syn_weight, is_gap_junction=True,
-            distance_range=distance_range, target_sections=target_sections,
-            connection_rule=connection_rule, iterator=iterator, **edge_type_properties
-        )
+        pass
 
     def nodes(self, **properties):
         """Returns an iterator of Node (glorified dictionary) objects, filtered by parameters.

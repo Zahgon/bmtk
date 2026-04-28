@@ -60,16 +60,7 @@ pop_na = '<sonata:none>'
 
 
 def find_conversion(units_old, units_new):
-    if units_new is None or units_old is None:
-        return 1.0
-
-    if units_old == 's' and units_new == 'ms':
-        return 1000.
-
-    if units_old == 'ms' and units_new == 's':
-        return 0.001
-
-    return 1.0
+    pass
 
 
 def find_file_type(path):

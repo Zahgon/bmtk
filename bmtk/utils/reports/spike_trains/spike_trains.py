@@ -82,34 +82,31 @@ class SpikeTrains(object):
             return cls.from_csv(path, **kwargs)
 
     def __getattr__(self, item):
-        return getattr(self.adaptor, item)
+        pass
 
     def __setattr__(self, key, value):
-        if key == 'adaptor':
-            self.__dict__[key] = value
-        else:
-            self.adaptor.__dict__[key] = value
+        pass
 
     def __len__(self):
         return self.adaptor.__len__()
 
     def __eq__(self, other):
-        return self.adaptor.__eq__(other)
+        pass
 
     def __lt__(self, other):
-        return self.adaptor.__lt__(other)
+        pass
 
     def __le__(self, other):
-        return self.adaptor.__le__(other)
+        pass
 
     def __gt__(self, other):
-        return self.adaptor.__gt__(other)
+        pass
 
     def __ge__(self, other):
-        return self.adaptor.__ge__(other)
+        pass
 
     def __ne__(self, other):
-        return self.adaptor.__ne__(other)
+        pass
 
 
 class SpikeGenerator(SpikeTrains):
@@ -163,9 +160,7 @@ class PoissonSpikeGenerator(SpikeGenerator):
             self._build_inhomogeneous_fr(node_ids, population, firing_rate, times, abs_ref, tau_ref)
 
     def time_range(self, population=None):
-        df = self.to_dataframe(populations=population, with_population_col=False)
-        timestamps = df['timestamps']
-        return np.min(timestamps), np.max(timestamps)
+        pass
 
     def _build_fixed_fr(self, node_ids, population, fr, times, abs_ref, tau_ref):
         if np.isscalar(times) and times > 0.0:
@@ -280,9 +275,7 @@ class GammaSpikeGenerator(SpikeGenerator):
             raise Exception('Firing rate must be stationary for GammaSpikeGenerator')
 
     def time_range(self, population=None):
-        df = self.to_dataframe(populations=population, with_population_col=False)
-        timestamps = df['timestamps']
-        return np.min(timestamps), np.max(timestamps)
+        pass
 
     def _build_fixed_fr(self, node_ids, population, fr, a, times):
         if np.isscalar(times) and times > 0.0:

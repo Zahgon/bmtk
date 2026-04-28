@@ -67,27 +67,22 @@ class CacheFileAttributes(object):
 
     @property
     def url(self) -> str:
-        return self._url
+        pass
 
     @property
     def version_id(self) -> str:
-        return self._version_id
+        pass
 
     @property
     def file_hash(self) -> str:
-        return self._file_hash
+        pass
 
     @property
     def local_path(self) -> pathlib.Path:
-        return self._local_path
+        pass
 
     def __str__(self):
-        output = {'url': self.url,
-                  'version_id': self.version_id,
-                  'file_hash': self.file_hash,
-                  'local_path': str(self.local_path)}
-        output = json.dumps(output, indent=2, sort_keys=True)
-        return f'CacheFileParameters{output}'
+        pass
 
 
 
@@ -156,7 +151,7 @@ class Manifest(object):
         The name of the project whose data and metadata files this
         manifest tracks.
         """
-        return self._project_name
+        pass
 
     @property
     def version(self):
@@ -171,21 +166,21 @@ class Manifest(object):
         The column in the metadata files used to uniquely
         identify data files
         """
-        return self._file_id_column
+        pass
 
     @property
     def metadata_file_names(self):
         """
         List of metadata file names associated with this dataset
         """
-        return self._metadata_file_names
+        pass
 
     @property
     def file_id_values(self):
         """
         List of valid file_id values
         """
-        return self._file_id_values
+        pass
 
     def _create_file_attributes(self, remote_path, version_id, file_hash):
         """
@@ -370,28 +365,28 @@ class BasicLocalCache(ABC):
 
     @property
     def ui(self):
-        return self._user_interface_class
+        pass
 
     @property
     def current_manifest(self):
         """The name of the currently loaded manifest"""
-        return self._manifest_name
+        pass
 
     @property
     def project_name(self) -> str:
         """The name of the project that this cache is accessing"""
-        return self._project_name
+        pass
 
     @property
     def manifest_prefix(self) -> str:
         """On-line prefix for manifest files"""
-        return f'{self.project_name}/manifests/'
+        pass
 
     @property
     def file_id_column(self) -> str:
         """The col name in metadata files used to uniquely identify data files
         """
-        return self._manifest.file_id_column
+        pass
 
     @property
     def version(self) -> str:
@@ -401,13 +396,13 @@ class BasicLocalCache(ABC):
     @property
     def metadata_file_names(self) -> list:
         """List of metadata file names associated with this dataset"""
-        return self._manifest.metadata_file_names
+        pass
 
     @property
     def manifest_file_names(self) -> list:
         """Sorted list of manifest file names associated with this dataset
         """
-        return self._manifest_file_names
+        pass
 
     @property
     def latest_manifest_file(self) -> str:
@@ -421,7 +416,7 @@ class BasicLocalCache(ABC):
         str
             the filename whose semver string is the latest one
         """
-        return self._find_latest_file(self.manifest_file_names)
+        pass
 
     @property
     def cache_dir(self) -> str:
@@ -432,7 +427,7 @@ class BasicLocalCache(ABC):
         str
             Full cache directory path
         """
-        return self._cache_dir
+        pass
 
     # ====================== BasicLocalCache methods ==========================
 
@@ -449,17 +444,10 @@ class BasicLocalCache(ABC):
         Return a list of all of the manifest files that have been
         downloaded for this dataset
         """
-        output = [x for x in os.listdir(self._cache_dir)
-                  if re.fullmatch(".*_manifest_v.*.json", x)]
-        output.sort()
-        return output
+        pass
 
     def _find_latest_file(self, file_name_list):
-        vstrs = [s.split(".json")[0].split("_v")[-1]
-                 for s in file_name_list]
-        versions = [semver.VersionInfo.parse(v) for v in vstrs]
-        imax = versions.index(max(versions))
-        return file_name_list[imax]
+        pass
 
     def _load_manifest(
         self,
@@ -726,26 +714,7 @@ class CloudCacheBase(BasicLocalCache):
         Construct the dict that maps between file_hash and
         absolute local path. Save it to self._downloaded_data_path
         """
-        lookup = {}
-        files_to_hash = set()
-        c_dir = pathlib.Path(self._cache_dir)
-        file_iterator = c_dir.glob('**/*')
-        for file_name in file_iterator:
-            if file_name.is_file():
-                if 'json' not in file_name.name:
-                    if file_name != self._manifest_last_used:
-                        files_to_hash.add(file_name.resolve())
-
-        with tqdm.tqdm(files_to_hash,
-                       total=len(files_to_hash),
-                       unit='(files hashed)') as pbar:
-
-            for local_path in pbar:
-                hsh = file_hash_from_path(local_path)
-                lookup[str(local_path.absolute())] = hsh
-
-        with open(self._downloaded_data_path, 'w') as out_file:
-            out_file.write(json.dumps(lookup, indent=2, sort_keys=True))
+        pass
 
     def _warn_of_outdated_manifest(self, manifest_name: str) -> None:
         """
@@ -787,10 +756,7 @@ class CloudCacheBase(BasicLocalCache):
         str
             the filename whose semver string is the latest one
         """
-        file_list = self.list_all_downloaded_manifests()
-        if len(file_list) == 0:
-            return ''
-        return self._find_latest_file(self.list_all_downloaded_manifests())
+        pass
 
     def load_last_manifest(self):
         """
@@ -1156,42 +1122,7 @@ class CloudCacheBase(BasicLocalCache):
         ('data/f3.txt', 'data/f3.txt created')
         ('data/f4.txt', 'data/f4.txt changed')
         """
-        output = []
-        n0 = set(filename_to_hash[0].keys())
-        n1 = set(filename_to_hash[1].keys())
-        all_file_names = n0.union(n1)
-
-        hash_to_filename: dict = dict()
-        for v in (0, 1):
-            hash_to_filename[v] = {}
-            for fname in filename_to_hash[v]:
-                hash_to_filename[v][filename_to_hash[v][fname]] = fname
-
-        for fname in all_file_names:
-            delta = None
-            if fname in filename_to_hash[0] and fname in filename_to_hash[1]:
-                h0 = filename_to_hash[0][fname]
-                h1 = filename_to_hash[1][fname]
-                if h0 != h1:
-                    delta = f'{fname} changed'
-            elif fname in filename_to_hash[0]:
-                h0 = filename_to_hash[0][fname]
-                if h0 in hash_to_filename[1]:
-                    f1 = hash_to_filename[1][h0]
-                    delta = f'{fname} renamed {f1}'
-                else:
-                    delta = f'{fname} deleted'
-            elif fname in filename_to_hash[1]:
-                h1 = filename_to_hash[1][fname]
-                if h1 not in hash_to_filename[0]:
-                    delta = f'{fname} created'
-            else:
-                raise RuntimeError("should never reach this line")
-
-            if delta is not None:
-                output.append((fname, delta))
-
-        return output
+        pass
 
     def summarize_comparison(self, manifest_0_name, manifest_1_name):
         """
@@ -1226,38 +1157,7 @@ class CloudCacheBase(BasicLocalCache):
         ('data/f3.txt', 'data/f3.txt created')
         ('data/f4.txt', 'data/f4.txt changed')
         """
-        for manifest_name in [manifest_0_name, manifest_1_name]:
-            manifest_path = os.path.join(self._cache_dir, manifest_name)
-            if not os.path.exists(manifest_path):
-                self._download_manifest(manifest_name)
-
-        man0 = self._load_manifest(manifest_0_name)
-        man1 = self._load_manifest(manifest_1_name)
-
-        result: dict = dict()
-        for (result_key,
-             file_id_list,
-             attr_lookup) in zip(('metadata_changes', 'data_changes'),
-                                 ((man0.metadata_file_names,
-                                   man1.metadata_file_names),
-                                  (man0.file_id_values,
-                                   man1.file_id_values)),
-                                 ((man0.metadata_file_attributes,
-                                   man1.metadata_file_attributes),
-                                  (man0.data_file_attributes,
-                                   man1.data_file_attributes))):
-
-            filename_to_hash: dict = dict()
-            for version in (0, 1):
-                filename_to_hash[version] = {}
-                for file_id in file_id_list[version]:
-                    obj = attr_lookup[version](file_id)
-                    file_name = relative_path_from_url(obj.url)
-                    file_name = '/'.join(file_name.split('/')[1:])
-                    filename_to_hash[version][file_name] = obj.file_hash
-            changes = self._detect_changes(filename_to_hash)
-            result[result_key] = changes
-        return result
+        pass
 
     def compare_manifests(self,
                           manifest_0_name: str,
@@ -1282,34 +1182,7 @@ class CloudCacheBase(BasicLocalCache):
             A string summarizing all of the changes going from
             manifest_0 to manifest_1
         """
-
-        changes = self.summarize_comparison(manifest_0_name,
-                                            manifest_1_name)
-        if len(changes['data_changes']) == 0:
-            if len(changes['metadata_changes']) == 0:
-                return "The two manifests are equivalent"
-
-        data_change_dict = {}
-        for delta in changes['data_changes']:
-            data_change_dict[delta[0]] = delta[1]
-        metadata_change_dict = {}
-        for delta in changes['metadata_changes']:
-            metadata_change_dict[delta[0]] = delta[1]
-
-        msg = 'Changes going from\n'
-        msg += f'{manifest_0_name}\n'
-        msg += 'to\n'
-        msg += f'{manifest_1_name}\n\n'
-
-        m_keys = list(metadata_change_dict.keys())
-        m_keys.sort()
-        for m in m_keys:
-            msg += f'{metadata_change_dict[m]}\n'
-        d_keys = list(data_change_dict.keys())
-        d_keys.sort()
-        for d in d_keys:
-            msg += f'{data_change_dict[d]}\n'
-        return msg
+        pass
 
 
 
@@ -1350,15 +1223,11 @@ class S3CloudCache(CloudCacheBase):
 
     @property
     def bucket_name(self) -> str:
-        return self._bucket_name
+        pass
 
     @property
     def s3_client(self):
-        if self._s3_client is None:
-            s3_config = Config(signature_version=UNSIGNED)
-            self._s3_client = boto3.client('s3',
-                                           config=s3_config)
-        return self._s3_client
+        pass
 
     def _list_all_manifests(self):
         """

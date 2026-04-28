@@ -32,45 +32,38 @@ class Edge(object):
     @property
     def source_gid(self):
         # TODO: Depreciate
-        return self.__src_gid
+        pass
 
     @property
     def source_node_id(self):
-        return self.__src_gid
+        pass
 
     @property
     def target_gid(self):
         # TODO: Depreciate
-        return self.__trg_gid
+        pass
 
     @property
     def target_node_id(self):
-        return self.__trg_gid
+        pass
 
     @property
     def edge_type_properties(self):
-        return self.__edge_type_props
+        pass
 
     @property
     def edge_type_id(self):
-        return self.edge_type_properties['edge_type_id']
+        pass
 
     @property
     def synaptic_properties(self):
-        return self.__syn_props
+        pass
 
     def __contains__(self, item):
-        return item in self.edge_type_properties or item in self.synaptic_properties
+        pass
 
     def __getitem__(self, item):
-        if item in self.edge_type_properties:
-            return self.edge_type_properties[item]
-        elif item in self.synaptic_properties:
-            return self.synaptic_properties[item]
-        else:
-            return None
+        pass
 
     def __repr__(self):
-        rstr = "{} --> {} ('edge_type_id': {}, ".format(self.source_gid, self.target_gid, self.edge_type_id)
-        rstr += "{}: {}" ', '.join("'{}': {}".format(k, v) for k, v in self.synaptic_properties.items())
-        return rstr + ")"
+        pass

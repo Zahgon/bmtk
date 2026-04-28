@@ -104,7 +104,7 @@ class CellVarRecorder(object):
 
     @property
     def is_initialized(self):
-        return self._is_initialized
+        pass
 
     def _calc_offset(self):
         self._n_segments_all = self._n_segments_local

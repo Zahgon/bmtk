@@ -89,12 +89,7 @@ class PointSimulator(Simulator):
         return self._tstop
 
     def simulation_time(self, units='ms'):
-        units_lc = units.lower()
-        time_ms = self.tstop - self.tstart
-        if units_lc == 'ms':
-            return time_ms
-        elif units_lc == 's':
-            return time_ms/1000.0
+        pass
 
     @tstop.setter
     def tstop(self, val):
@@ -110,7 +105,7 @@ class PointSimulator(Simulator):
 
     @property
     def gid_map(self):
-        return self._graph._nestid2gid
+        pass
 
     def set_spike_generator_params(self, **params):
         self._sg_params = params

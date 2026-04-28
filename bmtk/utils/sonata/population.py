@@ -58,7 +58,7 @@ class Population(object):
     @property
     def group_ids(self):
         """List of all group_ids belonging to population"""
-        return list(self._group_map.keys())
+        pass
 
     @property
     def groups(self):
@@ -67,19 +67,19 @@ class Population(object):
 
     @property
     def types_table(self):
-        return self._types_table
+        pass
 
     @property
     def type_ids(self):
-        return np.array(self._type_id_ds)
+        pass
 
     @property
     def group_id_ds(self):
-        return self._group_id_ds
+        pass
 
     @property
     def group_index_ds(self):
-        return self._group_index_ds
+        pass
 
     @property
     def group_id_column(self):
@@ -136,7 +136,7 @@ class Population(object):
                 return np.array(tmp_index['row_indx'])
 
     def igroup_ids(self, row_indicies):
-        return self._group_id_ds[list(row_indicies)]
+        pass
 
     def igroup_indicies(self, row_indicies):
         return self._group_index_ds[list(row_indicies)]
@@ -181,19 +181,19 @@ class NodePopulation(Population):
 
     @property
     def group_id_column(self):
-        return 'node_group_id'
+        pass
 
     @property
     def group_index_column(self):
-        return 'node_group_index'
+        pass
 
     @property
     def type_ids_column(self):
-        return 'node_type_id'
+        pass
 
     @property
     def has_gids(self):
-        return self._has_gids
+        pass
 
     @property
     def node_ids(self):
@@ -208,33 +208,18 @@ class NodePopulation(Population):
 
     @property
     def node_types_table(self):
-        return self._types_table
+        pass
 
     @property
     def index_column_name(self):
-        return 'node_id'
+        pass
 
     @property
     def node_types_table(self):
-        return self.types_table
+        pass
 
     def add_gids(self, gid_map_df, force=False):
-        if self.has_gids and not force:
-            # TODO: not sure if it's best to return an exception or just continue on in silence?
-            raise Exception('Node population {} already has gids mapped onto node-ids.'.format(self.name))
-            # return
-
-        # Create map from gid --> node_id --> row #
-        self._build_node_id_index()
-        tmp_df = pd.DataFrame()
-        tmp_df['row_id'] = self._index_nid2row.index
-        tmp_df['node_id'] = self._index_nid2row
-        gid_map_df = gid_map_df.merge(tmp_df, how='left', left_on='node_id', right_on='node_id')
-        gid_map_df = gid_map_df.drop(['node_id', 'population'], axis=1)
-        self._index_gid2row = gid_map_df.set_index('gid')
-        self._index_row2gid = gid_map_df.set_index('row_id')
-        self._gid_lookup_fnc = lambda row_indx: self._index_row2gid.loc[row_indx]['gid']
-        self._has_gids = True
+        pass
 
     def to_dataframe(self, index_by_id=True):
         if len(self.groups) == 1:
@@ -271,9 +256,7 @@ class NodePopulation(Population):
         :param row_indicies: A list of row indicies
         :return: An iterable NodeSet of nodes in the specified indicies
         """
-        # TODO: Check that row_indicies is unsigned and the max (which will be the last value) < n_rows
-        # TODO: Check order and check for duplicates in list
-        return NodeSet(row_indicies, self)
+        pass
 
     def inode_ids(self, row_indicies):
         # You get errors if row_indicies is a numpy array or panda series so convert to python list
@@ -288,7 +271,7 @@ class NodePopulation(Population):
 
     def inode_type_ids(self, row_indicies):
         # self._node_type_id_ds
-        return self._type_id_ds[list(row_indicies)]
+        pass
 
     def get_node_id(self, node_id):
         row_indx = self._index_nid2row.loc[node_id]
@@ -300,9 +283,7 @@ class NodePopulation(Population):
         return self.get_row(row_indx)
 
     def filter(self, **filter_props):
-        for grp in self.groups:
-            for node in grp.filter(**filter_props):
-                yield node
+        pass
 
     def _build_node_id_index(self, force=False):
         if self._node_id_index_built and not force:
@@ -315,8 +296,7 @@ class NodePopulation(Population):
         return NodeGroup(group_id, group_h5, self)
 
     def __iter__(self):
-        self.__itr_index = 0
-        return self
+        pass
 
     def next(self):
         return self.__next__()
@@ -330,20 +310,7 @@ class NodePopulation(Population):
         return nxt_node
 
     def __getitem__(self, item):
-        if isinstance(item, slice):
-            # TODO: Check
-            start = item.start if item.start is not None else 0
-            stop = item.stop if item.stop is not None else self._nrows
-            row_indicies = range_itr(start, stop, item.step)
-            return NodeSet(row_indicies, self)
-
-        elif isinstance(item, int):
-            return self.get_row(item)
-
-        elif isinstance(item, list):
-            return NodeSet(item)
-        else:
-            print('Unable to get item using {}.'.format(type(item)))
+        pass
 
 
 class EdgePopulation(Population):
@@ -379,23 +346,23 @@ class EdgePopulation(Population):
 
     @property
     def group_id_column(self):
-        return 'edge_group_id'
+        pass
 
     @property
     def group_index_column(self):
-        return 'edge_group_index'
+        pass
 
     @property
     def type_ids_column(self):
-        return 'edge_type_id'
+        pass
 
     @property
     def source_population(self):
-        return self._source_population
+        pass
 
     @property
     def target_population(self):
-        return self._target_population
+        pass
 
     @staticmethod
     def get_source_population(pop_group_h5):
@@ -407,7 +374,7 @@ class EdgePopulation(Population):
 
     @property
     def edge_types_table(self):
-        return self._types_table
+        pass
 
     def to_dataframe(self):
         ret_df = pd.DataFrame()
@@ -518,75 +485,7 @@ class EdgePopulation(Population):
                     group_props=edge_group_props, edge_types_props=edge_types_props)
 
     def filter(self, **filter_props):
-        selected_edge_types = set(self.edge_types_table.edge_type_ids)
-        types_filter = False  # Do we need to filter results by edge_type_id
-        if 'edge_type_id' in filter_props:
-            # TODO: Make sure the edge_type_id is valid
-            selected_edge_types = set([filter_props['edge_type_id']])
-            del filter_props['edge_type_id']
-            types_filter = True
-
-        if 'group_id' in filter_props:
-            grp_id = filter_props['group_id']
-            grp_id = [grp_id] if np.isscalar(grp_id) else grp_id
-            selected_groups = set(grp_id)
-            del filter_props['group_id']
-        else:
-            selected_groups = set(self._group_map.keys())  # list of grp_id's that will be used
-
-        group_prop_filter = {}  # list of actual query statements
-        group_filter = False  # do we need to filter results by group_id
-
-        # Go through filter key==value pairs, create filters for groups and edge_types
-        for filter_key, filter_val in filter_props.items():
-            # Find out what groups, if any, the column should search in.
-            group_query = False  # If it's querying a group property don't look in edge_types
-            types_query = False
-            for grp_id, grp_h5 in self._group_map.items():
-                if filter_key in grp_h5:
-                    # TODO: Need to check the dtype's match
-                    selected_groups &= set([grp_id])
-                    group_prop_filter[filter_key] = filter_val
-                    group_query = True
-                    group_filter = True
-
-            if (not group_query) and filter_key in self.edge_types_table.columns:
-                # Presearch the edge types and get only those edge_type_ids which match key==val
-                selected_edge_types &= set(self.edge_types_table.find(filter_key, filter_val))
-                types_filter = True
-                types_query = True
-
-            if not (group_query or types_query):
-                # Property key neither exists in a group or the edge_types_table
-                raise Exception('Could not find property {}'.format(filter_key))
-
-        # Iterate through all nodes, only returning those that match the filter
-        for indx in range_itr(self._nrows):
-            # Filter by edge_type_id
-            if types_filter:
-                # TODO: Invert the selected_edge_types, it will be faster to fail immeditely than search the entire list
-                if self._type_id_ds[indx] not in selected_edge_types:
-                    continue
-
-            # Filter by group properties
-            if group_filter:
-                # TODO: Invert group search
-                grp_id = self._group_id_ds[indx]
-                if grp_id not in selected_groups:
-                    continue
-
-                grp_index = self._group_index_ds[indx]
-                search_failed = True
-                for prop_key, prop_val in group_prop_filter.items():
-                    if prop_val != self._group_map[grp_id][prop_key][grp_index]:
-                        break
-                else:
-                    search_failed = False
-
-                if search_failed:
-                    continue
-
-            yield self.get_row(indx)
+        pass
 
     def get_target(self, target_node_id):
         # TODO: Raise an exception, or call find() and log a warning that the index is not available
@@ -596,22 +495,14 @@ class EdgePopulation(Population):
 
     def get_targets(self, target_node_ids):
         # TODO: verify input is iterable
-        assert(self._has_target_index)
-        trg_index = self._targets_index
-        for trg_id in target_node_ids:
-            for edge in self._get_index(trg_index, trg_id):
-                yield edge
+        pass
 
     def get_source(self, source_node_id):
         assert(self._has_source_index)
         return self._get_index(self._sources_index, source_node_id)
 
     def get_sources(self, source_node_ids):
-        assert(self._has_target_index)
-        trg_index = self._sources_index
-        for src_id in source_node_ids:
-            for edge in self._get_index(trg_index, src_id):
-                yield edge
+        pass
 
     def _get_index(self, index_struct, lookup_id):
         # TODO: Use a EdgeSet instead
@@ -627,8 +518,7 @@ class EdgePopulation(Population):
                 yield self.get_row(edge_indx)
 
     def __iter__(self):
-        self.__itr_index = 0
-        return self
+        pass
 
     def __next__(self):
         if self.__itr_index >= self._nrows:

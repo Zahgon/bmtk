@@ -30,9 +30,7 @@ from .column_property import ColumnProperty
 
 def remove_nans(types_dict):
     """Convert nan values to None in type row (dict)"""
-    for k, v in types_dict.items():
-        if isinstance(v, numbers.Real) and math.isnan(v):
-            types_dict[k] = None
+    pass
 
 
 class TypesTable(object):
@@ -56,11 +54,11 @@ class TypesTable(object):
 
     @property
     def type_ids(self):
-        return list(self._index_typeid2df.keys())
+        pass
 
     @property
     def columns(self):
-        return list(self._columns.values())
+        pass
 
     def column(self, column_name):
         return self._columns[column_name]
@@ -152,9 +150,7 @@ class TypesTable(object):
         return merged_table
 
     def __iter__(self):
-        self._itr_indx = 0
-        self._itr_end = len(self.type_ids)
-        return self
+        pass
 
     def next(self):
         return self.__next__()
@@ -168,30 +164,13 @@ class TypesTable(object):
         return self[ntid]
 
     def __getitem__(self, type_id):
-        if isinstance(type_id, tuple):
-            return [self[ntid] for ntid in type_id]
-
-        elif isinstance(type_id, numbers.Integral):
-            if type_id not in self._index_typeid2df:
-                raise Exception('{} {} not found'.format(self.index_column_name, type_id))
-
-            if type_id in self._cached_node_types:
-                return self._cached_node_types[type_id]
-            else:
-                nt_dict = self._index_typeid2df[type_id].loc[type_id].to_dict()
-                # TODO: consider just removing key from dict if value is None/NaN
-                remove_nans(nt_dict)  # pd turns None into np.nan's. Temp soln is to just convert them back.
-                self._cached_node_types[type_id] = nt_dict
-                self._cached_node_types[type_id][self.index_column_name] = type_id  # include node/edge_type_id
-                return nt_dict
-        else:
-            raise Exception('Unsupported search on node-type-id')
+        pass
 
     def __contains__(self, type_id):
-        return type_id in self._index_typeid2df
+        pass
 
     def __repr__(self):
-        return repr(self.to_dataframe())
+        pass
 
 
 class NodeTypesTable(TypesTable):
@@ -200,11 +179,11 @@ class NodeTypesTable(TypesTable):
 
     @property
     def index_column_name(self):
-        return 'node_type_id'
+        pass
 
     @property
     def node_type_ids(self):
-        return self.type_ids
+        pass
 
 
 class EdgeTypesTable(TypesTable):
@@ -213,8 +192,8 @@ class EdgeTypesTable(TypesTable):
 
     @property
     def index_column_name(self):
-        return 'edge_type_id'
+        pass
 
     @property
     def edge_type_ids(self):
-        return self.type_ids
+        pass

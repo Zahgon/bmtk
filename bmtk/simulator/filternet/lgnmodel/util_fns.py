@@ -14,54 +14,22 @@ pd.set_option('display.max_columns', 100)
 #################################################
 def chunks(l, n):
     """Yield successive n-sized chunks from l."""
-    for i in range(0, len(l), n):
-        yield l[i:i + n]
+    pass
 
 
 ##################################################
 def compute_FFT_OneCycle(FR, TF, downsample):
-    one_cyc = np.int(((1000. / downsample) / TF))
-    FR_cyc = list(chunks(FR, one_cyc))
-    if (TF == 15. or TF == 8.):
-        FR_cyc = FR_cyc[:-1]
-
-    FR_cyc_avg = np.mean(FR_cyc, axis=0)
-    y = FR_cyc_avg
-    AMP = 2 * np.abs(fft(y) / len(y))
-    F0 = 0.5 * AMP[0]
-    assert (F0 - np.mean(y) < 1.e-4)
-    F1 = AMP[1]
-
-    return F0, F1
+    pass
 
 
 ##################################################
 def create_ff_mov(frame_rate, tst, tend, xrng, yrng):
-    ff_mov_on = FullFieldFlashMovie(np.arange(xrng), np.arange(yrng), tst, tend, frame_rate=frame_rate,
-                                    max_intensity=1).full(t_max=tend)  # +0.5)
-    ff_mov_off = FullFieldFlashMovie(np.arange(xrng), np.arange(yrng), tst, tend, frame_rate=frame_rate,
-                                     max_intensity=-1).full(t_max=tend)  # +0.5)
-
-    return ff_mov_on, ff_mov_off
+    pass
 
 
 ##################################################
 def create_grating_movie_list(gr_dir_name):
-    gr_fnames = os.listdir(gr_dir_name)
-    gr_fnames_ord = sorted(gr_fnames, key=lambda x: (int(re.sub(r'\D', '', x)), x))
-
-    gr_mov_list = []
-    for fname in gr_fnames_ord[:5]:
-        movie_file = os.path.join(gr_dir_name, fname)
-        m_file = sio.loadmat(movie_file)
-        m_data_raw = m_file['mov'].T
-        swid = np.shape(m_data_raw)[1]
-        res = int(np.sqrt(swid / (8 * 16)))
-        m_data = np.reshape(m_data_raw, (3000, 8 * res, 16 * res))
-        m1 = Movie(m_data[:500, :, :], row_range=np.linspace(0, 120, m_data.shape[1], endpoint=True), col_range=np.linspace(0, 120, m_data.shape[2], endpoint=True), frame_rate=1000.)
-        gr_mov_list.append(m1)
-
-    return gr_mov_list
+    pass
 
 """
 ##################################################
@@ -158,28 +126,7 @@ def get_data_metrics_for_each_subclass(ctype):
 
 ##################################################
 def check_optim_results_against_bounds(bounds, opt_wts, opt_kpeaks):
-    bds_wts0 = bounds[0]
-    bds_wts1 = bounds[1]
-    bds_kp0 = bounds[2]
-    bds_kp1 = bounds[3]
-
-    opt_wts0 = opt_wts[0]
-    opt_wts1 = opt_wts[1]
-    opt_kp0 = opt_kpeaks[0]
-    opt_kp1 = opt_kpeaks[1]
-
-    if (opt_wts0 == bds_wts0[0] or opt_wts0 == bds_wts0[1]):
-        prm_on_bds = 'w0'
-    elif (opt_wts1 == bds_wts1[0] or opt_wts1 == bds_wts1[1]):
-        prm_on_bds = 'w1'
-    elif (opt_kp0 == bds_kp0[0] or opt_kp0 == bds_kp0[1]):
-        prm_on_bds = 'kp0'
-    elif (opt_kp1 == bds_kp1[0] or opt_kp1 == bds_kp1[1]):
-        prm_on_bds = 'kp1'
-    else:
-        prm_on_bds = 'None'
-
-    return prm_on_bds
+    pass
 
 
 def cross_from_above(x, threshold):

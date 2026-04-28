@@ -240,13 +240,7 @@ def plot_rates(config_file=None, population=None, smoothing=False, smoothing_par
         the config.
     :return: matplotlib figure.Figure object
     """
-    plot_fnc = partial(plotting.plot_rates, smoothing=smoothing, smoothing_params=smoothing_params, plt_style=plt_style)
-    return _plot_helper(
-        plot_fnc,
-        config_file=config_file, population=population, times=times, title=title, show=show, save_as=save_as,
-        group_by=group_by, group_excludes=group_excludes,
-        spikes_file=spikes_file, nodes_file=nodes_file, node_types_file=node_types_file
-    )
+    pass
 
 
 def plot_rates_boxplot(config_file=None, population=None, times=None, title=None, show=True, save_as=None,
@@ -290,13 +284,7 @@ def plot_rates_boxplot(config_file=None, population=None, times=None, title=None
         the config.
     :return: matplotlib figure.Figure object
     """
-    plot_fnc = partial(plotting.plot_rates_boxplot, plt_style=plt_style)
-    return _plot_helper(
-        plot_fnc,
-        config_file=config_file, population=population, times=times, title=title, show=show, save_as=save_as,
-        group_by=group_by, group_excludes=group_excludes,
-        spikes_file=spikes_file, nodes_file=nodes_file, node_types_file=node_types_file
-    )
+    pass
 
 
 def spike_statistics(spikes_file, simulation=None, population=None, simulation_time=None, group_by=None, network=None,
@@ -313,40 +301,7 @@ def spike_statistics(spikes_file, simulation=None, population=None, simulation_t
     :param filterparams:
     :return: pandas dataframe
     """
-
-    # TODO: Should be implemented in bmtk.utils.spike_trains.stats.py
-    pop, spike_trains = _find_spikes(config_file=config_file, spikes_file=spikes_file, population=population)
-    # spike_trains = SpikeTrains.load(spikes_file)
-
-    def calc_stats(r):
-        d = {}
-        vals = np.sort(r['timestamps'])
-        diffs = np.diff(vals)
-        if diffs.size > 0:
-            d['isi'] = np.mean(np.diff(vals))
-        else:
-            d['isi'] = 0.0
-
-        d['count'] = len(vals)
-
-        return pd.Series(d, index=['count', 'isi'])
-
-    spike_counts_df = spike_trains.to_dataframe().groupby(['population', 'node_ids'])[['timestamps']].apply(calc_stats)
-    spike_counts_df = spike_counts_df.rename({'timestamps': 'counts'}, axis=1)
-    spike_counts_df.index.names = ['population', 'node_id']
-
-    if simulation is not None:
-        nodes_df = simulation.net.node_properties(**filterparams)
-        sim_time_s = simulation.simulation_time(units='s')
-        spike_counts_df['firing_rate'] = spike_counts_df['count'] / sim_time_s
-
-        vals_df = pd.merge(nodes_df, spike_counts_df, left_index=True, right_index=True, how='left')
-        vals_df = vals_df.fillna({'count': 0.0, 'firing_rate': 0.0, 'isi': 0.0})
-
-        vals_df = vals_df.groupby(group_by)[['firing_rate', 'count', 'isi']].agg(['mean', 'std'])
-        return vals_df
-    else:
-        return spike_counts_df
+    pass
 
 
 def to_dataframe(config_file, spikes_file=None, population=None):

@@ -41,7 +41,7 @@ class NodeSet(object):
 
     @property
     def node_type_ids(self):
-        return self._population.inode_type_ids(self._indicies)
+        pass
 
     '''
     @property
@@ -56,8 +56,7 @@ class NodeSet(object):
         return self._n_nodes
 
     def __iter__(self):
-        self.__itr_index = 0
-        return self
+        pass
 
     def next(self):
         return self.__next__()
@@ -93,39 +92,30 @@ class Node(object):
 
     @property
     def population_name(self):
-        return self._pop_name
+        pass
 
     @property
     def group_id(self):
-        return self._group_id
+        pass
 
     @property
     def node_type_id(self):
-        return self._node_type_id
+        pass
 
     @property
     def group_props(self):
-        return self._group_props
+        pass
 
     @property
     def node_type_properties(self):
-        return self._node_type_props
+        pass
 
     @property
     def dynamics_params(self):
         raise NotImplementedError
 
     def __getitem__(self, prop_key):
-        if prop_key in self._group_props:
-            return self._group_props[prop_key]
-        elif prop_key in self._node_type_props:
-            return self._node_type_props[prop_key]
-        elif prop_key == 'node_id':
-            return self.node_id
-        elif property == 'node_type_id':
-            return self.node_type_id
-        else:
-            raise KeyError('Unknown property {}'.format(prop_key))
+        pass
 
     def __contains__(self, prop_key):
-        return prop_key in self._group_props or prop_key in self._node_type_props
+        pass

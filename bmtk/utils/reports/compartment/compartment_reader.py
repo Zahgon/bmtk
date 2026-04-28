@@ -42,15 +42,15 @@ class _CompartmentPopulationReaderVer01(CompartmentReaderABC):
 
     @property
     def populations(self):
-        return [self._population]
+        pass
 
     @property
     def data_ds(self):
-        return self._data_grp
+        pass
 
     @property
     def node_ids_ds(self):
-        return 'node_ids'
+        pass
 
     def get_population(self, population, default=None):
         raise NotImplementedError()
@@ -140,7 +140,7 @@ class _CompartmentPopulationReaderVer01(CompartmentReaderABC):
         return {k: v[()] for k,v in self._custom_cols.items()}
 
     def get_column(self, column_name, population=None):
-        return self._mapping[column_name][()]
+        pass
 
     def get_element_data(self, node_id, population=None):
         pass
@@ -149,7 +149,7 @@ class _CompartmentPopulationReaderVer01(CompartmentReaderABC):
         pass
 
     def __getitem__(self, population):
-        return self
+        pass
 
 
 class _CompartmentPopulationReaderVer00(_CompartmentPopulationReaderVer01):
@@ -160,7 +160,7 @@ class _CompartmentPopulationReaderVer00(_CompartmentPopulationReaderVer01):
 
     @property
     def node_ids_ds(self):
-        return 'gids'
+        pass
 
     def element_ids(self, node_id=None, population=None):
         if node_id is None:
@@ -200,13 +200,11 @@ class CompartmentReaderVer01(CompartmentReaderABC):
 
     @property
     def default_population(self):
-        if self._default_population is None:
-            raise Exception('Please specify a node population.')
-        return self._default_population
+        pass
 
     @property
     def populations(self):
-        return list(self._popgrps.keys())
+        pass
 
     def get_population(self, population, default=None):
         if population not in self.populations:
@@ -262,16 +260,13 @@ class CompartmentReaderVer01(CompartmentReaderABC):
         return self[population].custom_columns(population)
 
     def get_column(self, column_name, population=None):
-        population = population or self.default_population
-        return self[population].get_column(column_name)
+        pass
 
     def get_node_description(self, node_id, population=None):
-        population = population or self.default_population
-        return self[population].get_node_description(node_id)
+        pass
 
     def get_report_description(self, population=None):
-        population = population or self.default_population
-        return self[population].get_report_description()
+        pass
 
     def __getitem__(self, population):
-        return self._popgrps[population]
+        pass

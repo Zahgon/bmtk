@@ -190,9 +190,7 @@ def plot_raster(spike_trains, with_histogram=True, population=None, node_groups=
 
 
 def moving_average(data, window_size=10):
-    h = int(window_size / 2)
-    x_max = len(data)
-    return [np.mean(data[max(0, x - h):min(x_max, x + h)]) for x in range(0, x_max)]
+    pass
 
 
 def plot_rates(spike_trains, population=None, node_groups=None, times=None, smoothing=False,
@@ -225,57 +223,7 @@ def plot_rates(spike_trains, population=None, node_groups=None, times=None, smoo
         save plot.
     :return: matplotlib figure.Figure object
     """
-    if plt_style is not None:
-        plt.style.use(plt_style)
-
-    spike_trains = __get_spike_trains(spike_trains=spike_trains)
-    pop = __get_population(spike_trains=spike_trains, population=population)
-    node_groups, selected_ids = __get_node_groups(spike_trains=spike_trains, node_groups=node_groups, population=pop)
-
-    # Determine if smoothing will be applied to the data
-    smoothing_params = smoothing_params or {}  # pass in empty parameters
-    if isinstance(smoothing, types.FunctionType):
-        smoothing_fnc = partial(smoothing, **smoothing_params)
-    elif smoothing:
-        smoothing_fnc = partial(moving_average, **smoothing_params)
-    else:
-        smoothing_fnc = lambda d: d  # Use a filler function that won't do anything
-
-    # get data
-    spikes_df = spike_trains.to_dataframe(populations=pop, with_population_col=False)
-    spikes_df = spikes_df[spikes_df['node_ids'].isin(selected_ids)]
-    if times is not None:
-        recording_interval = times[1] - times[0]
-        spikes_df = spikes_df[(spikes_df['timestamps'] >= times[0]) & (spikes_df['timestamps'] <= times[1])]
-    else:
-        recording_interval = np.max(spikes_df['timestamps']) - np.min(spikes_df['timestamps'])
-
-    # Iterate through each group of nodes and add to the same plot
-    fig, axes = plt.subplots()
-    show_legend = False  # Only show labels if one of the node group has label value
-    for node_grp in node_groups:
-        show_legend = show_legend or 'label' in node_grp # If label exists for at-least one group we want to show
-
-        grp_ids = node_grp.pop('node_ids')
-        grp_spikes = spikes_df[spikes_df['node_ids'].isin(grp_ids)]
-        spike_rates = grp_spikes.groupby('node_ids').size() / (recording_interval / 1000.0)
-        axes.plot(np.array(spike_rates.index), smoothing_fnc(spike_rates), '.', **node_grp)
-
-    axes.set_ylabel('Firing Rates (Hz)')
-    axes.set_xlabel('node_ids')
-    if show_legend:
-        axes.legend()  # loc='upper right')
-
-    if title:
-        axes.set_title(title)
-
-    if save_as:
-        plt.savefig(save_as)
-
-    if show:
-        plt.show()
-
-    return fig
+    pass
 
 
 def plot_rates_boxplot(spike_trains, population=None, node_groups=None, times=None, title=None, show=True,
@@ -305,48 +253,4 @@ def plot_rates_boxplot(spike_trains, population=None, node_groups=None, times=No
         save plot.
     :return: matplotlib figure.Figure object
     """
-    if (plt_style is not None):
-        plt.style.use(plt_style)
-
-    spike_trains = __get_spike_trains(spike_trains=spike_trains)
-    pop = __get_population(spike_trains=spike_trains, population=population)
-    node_groups, selected_ids = __get_node_groups(spike_trains=spike_trains, node_groups=node_groups, population=pop)
-
-    spikes_df = spike_trains.to_dataframe(populations=pop, with_population_col=False)
-    spikes_df = spikes_df[spikes_df['node_ids'].isin(selected_ids)]
-    if times is not None:
-        recording_interval = times[1] - times[0]
-        spikes_df = spikes_df[(spikes_df['timestamps'] >= times[0]) & (spikes_df['timestamps'] <= times[1])]
-    else:
-        recording_interval = np.max(spikes_df['timestamps']) - np.min(spikes_df['timestamps'])
-
-    fig, axes = plt.subplots()
-    rates_data = []
-    rates_labels = []
-
-    if len(node_groups) == 1 and 'label' not in node_groups[0]:
-        node_groups[0]['label'] = 'All Nodes'
-
-    for i, node_grp in enumerate(node_groups):
-        rates_labels.append(node_grp.get('label', 'Node Group {}'.format(i)))
-
-        grp_ids = node_grp.pop('node_ids')
-        grp_spikes = spikes_df[spikes_df['node_ids'].isin(grp_ids)]
-        spike_rates = grp_spikes.groupby('node_ids').size() / (recording_interval / 1000.0)
-
-        rates_data.append(spike_rates)
-
-    axes.boxplot(rates_data)
-    axes.set_ylabel('Firing Rates (Hz)')
-    axes.set_xticklabels(rates_labels)
-
-    if title:
-        axes.set_title(title)
-
-    if save_as:
-        plt.savefig(save_as)
-
-    if show:
-        plt.show()
-
-    return fig
+    pass

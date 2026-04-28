@@ -8,14 +8,11 @@ PopulationID = namedtuple('PopulationID', 'node_id population')
 
 
 def ids2list_nest2(nest_ids):
-    return nest_ids
+    pass
 
 
 def ids2list_nest3(nest_ids):
-    if isinstance(nest_ids, nest.NodeCollection):
-        return nest_ids.tolist()
-    else:
-        return nest_ids
+    pass
 
 
 ids2list = ids2list_nest3 if nest_version[0] >= 3 else ids2list_nest2
@@ -38,17 +35,11 @@ class GidPool(object):
 
     @property
     def populations(self):
-        return list(self._nestid_lu.keys())
+        pass
     
     @property
     def nestid2nodeid_df(self):
-        if self._nestid2nodeid_df is None:
-            self._nestid2nodeid_df = pd.DataFrame({
-                'nest_ids': self._nest_ids,
-                'node_ids': self._node_ids,
-                'populations': self._populations
-            }).set_index('nest_ids')
-        return self._nestid2nodeid_df
+        pass
 
     def add(self, name, node_id, gid):
         raise NotImplementedError()
@@ -87,7 +78,7 @@ class GidPool(object):
         self._populations.extend([name]*len(nest_ids))
 
     def add_gids(self, name, node_ids, gids):
-        self.add_nestids(name=name, node_ids=node_ids, nest_ids=gids)
+        pass
 
     def get_nestids(self, name, node_ids):
         nestids_table = self._nestid_lu[name]

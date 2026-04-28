@@ -44,15 +44,15 @@ class ConnectionStruct(object):
 
     @property
     def is_virtual(self):
-        return self._is_virtual
+        pass
 
     @property
     def is_gap_junc(self):
-        return self._is_gj
+        pass
 
     @property
     def source_node(self):
-        return self._src_node
+        pass
 
     @property
     def syn_weight(self):
@@ -122,12 +122,12 @@ class BioCell(Cell):
     @property
     def morphology_file(self):
         """Value that's stored in SONATA morphology column"""
-        return self._node.morphology_file
+        pass
 
     @property
     def morphology(self):
         """The actual Morphology object instanstiation"""
-        return self._morphology
+        pass
 
     @property
     def soma(self):
@@ -137,18 +137,7 @@ class BioCell(Cell):
     def seg_coords(self):
         """Coordinates for segments/sections of the morphology, need to make public for ecp, xstim, and other
         functionality that needs to compute the soma/dendritic coordinates of each cell"""
-        if self._seg_coords is None:
-            # Before returning the coordinates make sure to translate and rotate the cell
-            phi_x = self._node.rotation_angle_xaxis
-            phi_y = self._node.rotation_angle_yaxis
-            phi_z = self._node.rotation_angle_zaxis
-            self._morphology.move_and_rotate(
-                soma_coords=self.soma_position.flatten(),
-                rotation_angles=[phi_x, phi_y, phi_z],
-                inplace=True
-            )
-
-        return self.morphology.seg_coords
+        pass
 
     def set_spike_detector(self, spike_threshold):
         nc = h.NetCon(self.soma[0](0.5)._ref_v, None, sec=self.soma[0])
@@ -156,13 +145,13 @@ class BioCell(Cell):
         pc.cell(self.gid, nc)  # associate gid with spike detector
 
     def get_sections(self):
-        return self._secs_by_id
+        pass
 
     def get_sections_id(self):
         return self._secs_by_id
 
     def get_section(self, sec_id):
-        return self._secs[sec_id]
+        pass
 
     def set_sec_array(self):
         """Arrange sections in an array to be access by index"""
@@ -349,7 +338,7 @@ class BioCell(Cell):
         return nsyns
 
     def connections(self):
-        return self._connections
+        pass
 
     def _save_connection(self, src_gid, src_net, sec_x, seg_ix, edge_type_id):
         self._src_gids.append(src_gid)
@@ -360,9 +349,7 @@ class BioCell(Cell):
 
     def get_connection_info(self):
         # TODO: There should be a more effecient and robust way to return synapse information.
-        return [[self.gid, self._syn_src_gid[i], self.network_name, self._syn_src_net[i], self._syn_seg_ix[i],
-                 self._syn_sec_x[i], self.netcons[i].weight[0], self.netcons[i].delay, self._edge_type_id[i], 0]
-                for i in range(len(self._synapses))]
+        pass
 
     def init_connections(self):
         super(BioCell, self).init_connections()
@@ -425,12 +412,7 @@ class BioCell(Cell):
         self.ptr2e_extracellular.scatter(vext)
 
     def print_synapses(self):
-        rstr = ''
-        for i in six.moves.range(len(self._syn_src_gid)):
-            rstr += '{}> <-- {} ({}, {}, {}, {})\n'.format(i, self._syn_src_gid[i], self.netcons[i].weight[0],
-                                                           self.netcons[i].delay, self._syn_seg_ix[i],
-                                                           self._syn_sec_x[i])
-        return rstr
+        pass
 
 
 class BioCellSpontSyn(BioCell):

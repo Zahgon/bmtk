@@ -30,13 +30,10 @@ class SimEdge(object):
 
     @property
     def edge_type_id(self):
-        return self._orig_params['edge_type_id']
+        pass
 
     def __getitem__(self, item):
-        if item in self._updated_params:
-            return self._updated_params[item]
-        else:
-            return self._orig_params[item]
+        pass
 
 
 class PopEdge(SimEdge):
@@ -50,23 +47,23 @@ class PopEdge(SimEdge):
 
     @property
     def source(self):
-        return self.__source_pop
+        pass
 
     @property
     def target(self):
-        return self.__target_pop
+        pass
 
     @property
     def params(self):
-        return self._orig_params
+        pass
 
     @property
     def weight(self):
-        return self._weight
+        pass
 
     @weight.setter
     def weight(self, value):
-        self._weight = value
+        pass
 
     @property
     def nsyns(self):
@@ -78,11 +75,11 @@ class PopEdge(SimEdge):
 
     @property
     def delay(self):
-        return self._delay
+        pass
 
     @delay.setter
     def delay(self, value):
-        self._delay = value
+        pass
 
     def __get_prop(self, name, default=None):
         if name in self._orig_params:
@@ -93,6 +90,4 @@ class PopEdge(SimEdge):
             return default
 
     def __repr__(self):
-        relevant_params = "weight: {}, delay: {}, nsyns: {}".format(self.weight, self.delay, self.nsyns)
-        rstr = "{} --> {} {{{}}}".format(self.source.pop_id, self.target.pop_id, relevant_params)
-        return rstr
+        pass

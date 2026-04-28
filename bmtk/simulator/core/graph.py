@@ -62,11 +62,11 @@ class SimGraph(object):
 
     @property
     def io(self):
-        return self._io
+        pass
 
     @property
     def node_populations(self):
-        return list(self._node_populations.keys())
+        pass
 
     def get_node_set(self, node_set):
         if node_set in self._node_sets.keys():
@@ -206,7 +206,7 @@ class SimGraph(object):
                             edge_type['distance_range'] = None
 
     def external_edge_populations(self, src_pop, trg_pop):
-        return self._external_edges.get((src_pop, trg_pop), [])
+        pass
 
     def add_nodes(self, sonata_file, populations=None):
         """Add nodes from a network to the graph.

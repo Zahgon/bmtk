@@ -18,13 +18,11 @@ class FilterNetwork(SimNetwork):
 
     @property
     def jitter(self):
-        return self._network_jitter
+        pass
 
     @jitter.setter
     def jitter(self, val):
-        assert(len(val) == 2)
-        assert(val[0] <= val[1])
-        self._network_jitter = val
+        pass
 
     def _register_adaptors(self):
         super(FilterNetwork, self)._register_adaptors()
@@ -37,7 +35,7 @@ class FilterNetwork(SimNetwork):
         self.build_nodes()
 
     def set_default_processing(self, processing_fnc):
-        py_modules.add_cell_processor('default', processing_fnc)
+        pass
 
     def build_nodes(self):
         rank_msg = '' if bmtk_world_comm.MPI_size < 2 else ' (on rank {})'.format(bmtk_world_comm.MPI_rank)

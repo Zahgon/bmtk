@@ -40,19 +40,19 @@ class NodeSet(object):
 
     @property
     def N(self):
-        return self.__N
+        pass
 
     @property
     def node_type_id(self):
-        return self.__node_type_id
+        pass
 
     @property
     def params_keys(self):
-        return self.__node_params.keys()
+        pass
 
     @property
     def params_hash(self):
-        return self.__params_col_hash
+        pass
 
     def build(self, nid_generator):
         # fetch existing node ids or create new ones

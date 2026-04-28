@@ -59,19 +59,11 @@ class PopSimulator:
 
     @property
     def nsteps(self):
-        return int((self.tstop - self.tstart)/self.dt)
+        pass
 
     @property
     def results(self):
-        if self._fr_results is None:
-            self._fr_results = np.zeros((self.nsteps, self.network.n_neu_total), dtype=float)
-            self._fr_results[0, :self.network.n_neu_recurrent] = self.network.initial_states
-            
-            for ext_node in self.network._ssn_external_nodes:
-                if ext_node.external_inputs is not None:
-                    self._fr_results[:, ext_node.gid] = ext_node.external_inputs
-
-        return self._fr_results
+        pass
 
 
     def add_mod(self, mod):

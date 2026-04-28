@@ -14,13 +14,7 @@ except Exception as exc:
 
 class CompartmentReport(object):
     def __new__(cls, path, mode='r', adaptor=None, *args, **kwargs):
-        if adaptor is not None:
-            return adaptor
-        else:
-            if mode == 'r':
-                return SonataReaderDefault(path, mode, **kwargs)
-            else:
-                return SonataWriterDefault(path, mode, **kwargs)
+        pass
 
     @staticmethod
     def load(report):

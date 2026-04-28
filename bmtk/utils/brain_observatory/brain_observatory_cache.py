@@ -156,18 +156,7 @@ class BrainObservatoryNwbDataSet(object):
         traces: 2D numpy array
             Fluorescence traces for each cell
         '''
-        timestamps = self.get_fluorescence_timestamps()
-        with h5py.File(self.nwb_file, 'r') as f:
-            ds = f['processing'][self.PIPELINE_DATASET][
-                'Fluorescence']['imaging_plane_1']['data']
-
-            if cell_specimen_ids is None:
-                cell_traces = ds[()]
-            else:
-                inds = self.get_cell_specimen_indices(cell_specimen_ids)
-                cell_traces = ds[inds, :]
-
-        return timestamps, cell_traces
+        pass
 
     def get_fluorescence_timestamps(self):
         ''' Returns an array of timestamps in seconds for the fluorescence traces '''
@@ -195,24 +184,7 @@ class BrainObservatoryNwbDataSet(object):
         traces: 2D numpy array
             Neuropil fluorescence traces for each cell
         '''
-
-        timestamps = self.get_fluorescence_timestamps()
-
-        with h5py.File(self.nwb_file, 'r') as f:
-            if self.pipeline_version >= parse_version("2.0"):
-                ds = f['processing'][self.PIPELINE_DATASET][
-                    'Fluorescence']['imaging_plane_1_neuropil_response']['data']
-            else:
-                ds = f['processing'][self.PIPELINE_DATASET][
-                    'Fluorescence']['imaging_plane_1']['neuropil_traces']
-
-            if cell_specimen_ids is None:
-                np_traces = ds[()]
-            else:
-                inds = self.get_cell_specimen_indices(cell_specimen_ids)
-                np_traces = ds[inds, :]
-
-        return timestamps, np_traces
+        pass
 
 
     def get_neuropil_r(self, cell_specimen_ids=None):
@@ -229,22 +201,7 @@ class BrainObservatoryNwbDataSet(object):
         r: 1D numpy array, len(r)=len(cell_specimen_ids)
             Scalar for neuropil subtraction for each cell
         '''
-
-        with h5py.File(self.nwb_file, 'r') as f:
-            if self.pipeline_version >= parse_version("2.0"):
-                r_ds = f['processing'][self.PIPELINE_DATASET][
-                    'Fluorescence']['imaging_plane_1_neuropil_response']['r']
-            else:
-                r_ds = f['processing'][self.PIPELINE_DATASET][
-                    'Fluorescence']['imaging_plane_1']['r']
-
-            if cell_specimen_ids is None:
-                r = r_ds[()]
-            else:
-                inds = self.get_cell_specimen_indices(cell_specimen_ids)
-                r = r_ds[inds]
-
-        return r
+        pass
 
     def get_demixed_traces(self, cell_specimen_ids=None):
         ''' Returns an array of demixed fluorescence traces for all ROIs
@@ -264,19 +221,7 @@ class BrainObservatoryNwbDataSet(object):
         traces: 2D numpy array
             Demixed fluorescence traces for each cell
         '''
-
-        timestamps = self.get_fluorescence_timestamps()
-
-        with h5py.File(self.nwb_file, 'r') as f:
-            ds = f['processing'][self.PIPELINE_DATASET][
-                'Fluorescence']['imaging_plane_1_demixed_signal']['data']
-            if cell_specimen_ids is None:
-                traces = ds[()]
-            else:
-                inds = self.get_cell_specimen_indices(cell_specimen_ids)
-                traces = ds[inds, :]
-
-        return timestamps, traces
+        pass
 
     def get_corrected_fluorescence_traces(self, cell_specimen_ids=None):
         ''' Returns an array of demixed and neuropil-corrected fluorescence traces
@@ -296,20 +241,7 @@ class BrainObservatoryNwbDataSet(object):
         traces: 2D numpy array
             Corrected fluorescence traces for each cell
         '''
-
-        # starting in version 2.0, neuropil correction follows trace demixing
-        if self.pipeline_version >= parse_version("2.0"):
-            timestamps, cell_traces = self.get_demixed_traces(cell_specimen_ids)
-        else:
-            timestamps, cell_traces = self.get_fluorescence_traces(cell_specimen_ids)
-
-        r = self.get_neuropil_r(cell_specimen_ids)
-
-        _, neuropil_traces = self.get_neuropil_traces(cell_specimen_ids)
-
-        fc = cell_traces - neuropil_traces * r[:, np.newaxis]
-
-        return timestamps, fc
+        pass
 
     def get_cell_specimen_indices(self, cell_specimen_ids):
         ''' Given a list of cell specimen ids, return their index based on their order in this file.
@@ -319,16 +251,7 @@ class BrainObservatoryNwbDataSet(object):
         cell_specimen_ids: list of cell specimen ids
 
         '''
-
-        all_cell_specimen_ids = list(self.get_cell_specimen_ids())
-        
-        try:
-            inds = [list(all_cell_specimen_ids).index(i)
-                    for i in cell_specimen_ids]
-        except ValueError as e:
-            raise ValueError("Cell specimen not found (%s)" % str(e))
-
-        return inds
+        pass
 
     def get_dff_traces(self, cell_specimen_ids=None):
         ''' Returns an array of dF/F traces for all ROIs and
@@ -348,19 +271,7 @@ class BrainObservatoryNwbDataSet(object):
         dF/F: 2D numpy array
             dF/F values for each cell
         '''
-        with h5py.File(self.nwb_file, 'r') as f:
-            dff_ds = f['processing'][self.PIPELINE_DATASET][
-                'DfOverF']['imaging_plane_1']
-
-            timestamps = dff_ds['timestamps'][()]
-
-            if cell_specimen_ids is None:
-                cell_traces = dff_ds['data'][()]
-            else:
-                inds = self.get_cell_specimen_indices(cell_specimen_ids)
-                cell_traces = dff_ds['data'][inds, :]
-
-        return timestamps, cell_traces
+        pass
 
     def get_roi_ids(self):
         ''' Returns an array of IDs for all ROIs in the file
@@ -369,10 +280,7 @@ class BrainObservatoryNwbDataSet(object):
         -------
         ROI IDs: list
         '''
-        with h5py.File(self.nwb_file, 'r') as f:
-            roi_id = f['processing'][self.PIPELINE_DATASET][
-                'ImageSegmentation']['roi_ids'][()]
-        return roi_id
+        pass
 
     def get_cell_specimen_ids(self):
         ''' Returns an array of cell IDs for all cells in the file
@@ -381,10 +289,7 @@ class BrainObservatoryNwbDataSet(object):
         -------
         cell specimen IDs: list
         '''
-        with h5py.File(self.nwb_file, 'r') as f:
-            cell_id = f['processing'][self.PIPELINE_DATASET][
-                'ImageSegmentation']['cell_specimen_ids'][()]
-        return cell_id
+        pass
 
     def get_session_type(self):
         ''' Returns the type of experimental session, presently one of the
@@ -405,11 +310,7 @@ class BrainObservatoryNwbDataSet(object):
         -------
         max projection: np.ndarray
         '''
-
-        with h5py.File(self.nwb_file, 'r') as f:
-            max_projection = f['processing'][self.PIPELINE_DATASET]['ImageSegmentation'][
-                'imaging_plane_1']['reference_images']['maximum_intensity_projection_image']['data'][()]
-        return max_projection
+        pass
 
     def list_stimuli(self):
         ''' Return a list of the stimuli presented in the experiment.
@@ -504,10 +405,7 @@ class BrainObservatoryNwbDataSet(object):
         -------
         stimulus table: pd.DataFrame
         '''
-        stim_name = stimulus_name + "_image_stack"
-        with h5py.File(self.nwb_file, 'r') as f:
-            image_stack = f['stimulus']['templates'][stim_name]['data'][()]
-        return image_stack
+        pass
 
     def get_locally_sparse_noise_stimulus_template(self,
                                                    stimulus,
@@ -529,43 +427,7 @@ class BrainObservatoryNwbDataSet(object):
         -------
         tuple: (template, off-screen mask)
         '''
-
-        if stimulus not in si.LOCALLY_SPARSE_NOISE_DIMENSIONS:
-            raise KeyError("%s is not a known locally sparse noise stimulus" % stimulus)
-
-        template = self.get_stimulus_template(stimulus)
-
-        # build mapping from template coordinates to display coordinates
-        template_shape = si.LOCALLY_SPARSE_NOISE_DIMENSIONS[stimulus]
-        template_shape = [ template_shape[1], template_shape[0] ]
-
-        template_display_shape = (1260, 720)
-        display_shape = (1920, 1200)
-
-        scale = [
-            float(template_shape[0]) / float(template_display_shape[0]),
-            float(template_shape[1]) / float(template_display_shape[1])
-        ]
-        offset = [
-            -(display_shape[0] - template_display_shape[0]) * 0.5,
-            -(display_shape[1] - template_display_shape[1]) * 0.5
-        ]
-
-        x, y = np.meshgrid(np.arange(display_shape[0]), np.arange(
-            display_shape[1]), indexing='ij')
-        template_display_coords = np.array([(x + offset[0]) * scale[0] - 0.5,
-                                            (y + offset[1]) * scale[1] - 0.5],
-                                           dtype=float)
-        template_display_coords = np.rint(template_display_coords).astype(int)
-
-        # build mask
-        template_mask, template_frac = si_mask_stimulus_template(
-            template_display_coords, template_shape)
-
-        if mask_off_screen:
-            template[:, ~template_mask.T] = LocallySparseNoise.LSN_OFF_SCREEN
-
-        return template, template_mask.T
+        pass
 
     def get_roi_mask_array(self, cell_specimen_ids=None):
         ''' Return a numpy array containing all of the ROI masks for requested cells.
@@ -580,15 +442,7 @@ class BrainObservatoryNwbDataSet(object):
         -------
         np.ndarray: NxWxH array, where N is number of cells
         '''
-
-        roi_masks = self.get_roi_mask(cell_specimen_ids)
-
-        if len(roi_masks) == 0:
-            raise IOError("no masks found for given cell specimen ids")
-
-        roi_arr = roi.create_roi_mask_array(roi_masks)
-
-        return roi_arr
+        pass
 
     def get_roi_mask(self, cell_specimen_ids=None):
         ''' Returns an array of all the ROI masks
@@ -603,35 +457,12 @@ class BrainObservatoryNwbDataSet(object):
         -------
             List of ROI_Mask objects
         '''
-
-        with h5py.File(self.nwb_file, 'r') as f:
-            mask_loc = f['processing'][self.PIPELINE_DATASET][
-                'ImageSegmentation']['imaging_plane_1']
-            roi_list = f['processing'][self.PIPELINE_DATASET][
-                'ImageSegmentation']['imaging_plane_1']['roi_list'][()]
-
-            inds = None
-            if cell_specimen_ids is None:
-                inds = range(self.number_of_cells)
-            else:
-                inds = self.get_cell_specimen_indices(cell_specimen_ids)
-
-            roi_array = []
-            for i in inds:
-                v = roi_list[i]
-                roi_mask = mask_loc[v]["img_mask"][()]
-                m = roi.create_roi_mask(roi_mask.shape[1], roi_mask.shape[0],
-                                        [0, 0, 0, 0], roi_mask=roi_mask, label=v)
-                roi_array.append(m)
-
-        return roi_array
+        pass
 
     @property
     def number_of_cells(self):
         '''Number of cells in the experiment'''
-
-        # Replace here is there is a better way to get this info:
-        return len(self.get_cell_specimen_ids())
+        pass
 
 
     def get_metadata(self):
@@ -713,21 +544,7 @@ class BrainObservatoryNwbDataSet(object):
     def get_running_speed(self):
         ''' Returns the mouse running speed in cm/s
         '''
-        with h5py.File(self.nwb_file, 'r') as f:
-            dx_ds = f['processing'][self.PIPELINE_DATASET][
-                'BehavioralTimeSeries']['running_speed']
-            dxcm = dx_ds['data'][()]
-            dxtime = dx_ds['timestamps'][()]
-
-        timestamps = self.get_fluorescence_timestamps()
-
-        # v0.9 stored this as an Nx1 array instead of a flat 1-d array
-        if len(dxcm.shape) == 2:
-            dxcm = dxcm[:, 0]
-
-        dxcm, dxtime = align_running_speed(dxcm, dxtime, timestamps)
-
-        return dxcm, dxtime
+        pass
 
     def get_pupil_location(self, as_spherical=True):
         '''Returns the x, y pupil location.
@@ -746,20 +563,7 @@ class BrainObservatoryNwbDataSet(object):
             Timestamps is an (Nx1) array of timestamps in seconds.
             Location is an (Nx2) array of spatial location.
         '''
-        if as_spherical:
-            location_key = "pupil_location_spherical"
-        else:
-            location_key = "pupil_location"
-        try:
-            with h5py.File(self.nwb_file, 'r') as f:
-                eye_tracking = f['processing'][self.PIPELINE_DATASET][
-                    'EyeTracking'][location_key]
-                pupil_location = eye_tracking['data'][()]
-                pupil_times = eye_tracking['timestamps'][()]
-        except KeyError:
-            raise NoEyeTrackingException("No eye tracking for this experiment.")
-
-        return pupil_times, pupil_location
+        pass
 
     def get_pupil_size(self):
         '''Returns the pupil area in pixels.
@@ -770,90 +574,27 @@ class BrainObservatoryNwbDataSet(object):
             Timestamps is an (Nx1) array of timestamps in seconds.
             Areas is an (Nx1) array of pupil areas in pixels.
         '''
-        try:
-            with h5py.File(self.nwb_file, 'r') as f:
-                pupil_tracking = f['processing'][self.PIPELINE_DATASET][
-                    'PupilTracking']['pupil_size']
-                pupil_size = pupil_tracking['data'][()]
-                pupil_times = pupil_tracking['timestamps'][()]
-        except KeyError:
-            raise NoEyeTrackingException("No pupil tracking for this experiment.")
-
-        return pupil_times, pupil_size
+        pass
 
     def get_motion_correction(self):
         ''' Returns a Panda DataFrame containing the x- and y- translation of each image used for image alignment
         '''
-
-        motion_correction = None
-        with h5py.File(self.nwb_file, 'r') as f:
-            pipeline_ds = f['processing'][self.PIPELINE_DATASET]
-
-            # pipeline 0.9 stores this in xy_translations
-            # pipeline 1.0 stores this in xy_translation
-            for mc_ds_name in self.MOTION_CORRECTION_DATASETS:
-                try:
-                    mc_ds = pipeline_ds[mc_ds_name]
-
-                    motion_log = mc_ds['data'][()]
-                    motion_time = mc_ds['timestamps'][()]
-                    motion_names = mc_ds['feature_description'][()]
-
-                    motion_correction = pd.DataFrame(motion_log, columns=motion_names)
-                    motion_correction['timestamp'] = motion_time
-
-                    # break out if we found it
-                    break
-                except KeyError as e:
-                    pass
-
-        if motion_correction is None:
-            raise KeyError("Could not find motion correction data.")
-
-        # Python3 compatibility:
-        rename_dict = {}
-        for c in motion_correction.columns:
-            if not isinstance(c, str):
-                rename_dict[c] = c.decode("utf-8")
-        motion_correction.rename(columns=rename_dict, inplace=True)
-
-        return motion_correction
+        pass
 
     def save_analysis_dataframes(self, *tables):
-        store = pd.HDFStore(self.nwb_file, mode='a')
-        for k, v in tables:
-            store.put('analysis/%s' % (k), v)
-        store.close()
+        pass
 
     def save_analysis_arrays(self, *datasets):
-        with h5py.File(self.nwb_file, 'a') as f:
-            for k, v in datasets:
-                if k in f['analysis']:
-                    del f['analysis'][k]
-                f.create_dataset('analysis/%s' % k, data=v)
+        pass
 
     @property
     def stimulus_search(self):
 
-        if self._stimulus_search is None:
-            self._stimulus_search = si.StimulusSearch(self)
-        return self._stimulus_search
+        pass
 
     def get_stimulus(self, frame_ind):
 
-        search_result = self.stimulus_search.search(frame_ind)
-
-        if search_result is None or search_result[2]['stimulus'] == si.SPONTANEOUS_ACTIVITY:
-            return None, None
-
-        else:
-
-            curr_stimulus = search_result[2]['stimulus']
-            if curr_stimulus in si.LOCALLY_SPARSE_NOISE_STIMULUS_TYPES + si.NATURAL_MOVIE_STIMULUS_TYPES + [si.NATURAL_SCENES]:
-                curr_frame = search_result[2]['frame']
-                return search_result, self.get_stimulus_template(curr_stimulus)[int(curr_frame), :, :]
-            elif curr_stimulus == si.STATIC_GRATINGS or curr_stimulus == si.DRIFTING_GRATINGS:
-                return search_result, None
+        pass
 
 
 
@@ -1017,25 +758,7 @@ class BrainObservatoryApi(RmaTemplate):
         self.datacube_uri = datacube_uri
 
     def save_ophys_experiment_data(self, ophys_experiment_id, file_name):
-        data = self.template_query(
-            "brain_observatory_queries",
-            "ophys_experiment_data",
-            ophys_experiment_id=ophys_experiment_id,
-        )
-
-        try:
-            file_url = data[0]["download_link"]
-        except Exception:
-            raise Exception(
-                "ophys experiment %d has no data file" % ophys_experiment_id
-            )
-
-        # self._log.warning(
-        #     "Downloading ophys_experiment %d NWB. This can take some time."
-        #     % ophys_experiment_id
-        # )
-
-        self.retrieve_file_over_http(self.api_url + file_url, file_name)
+        pass
 
 
 
@@ -1084,15 +807,7 @@ class BrainObservatoryCache(Cache):
         -------
         BrainObservatoryNwbDataSet
         """
-        file_name = self.get_cache_path(
-            file_name, self.EXPERIMENT_DATA_KEY, ophys_experiment_id
-        )
-
-        self.api.save_ophys_experiment_data(
-            ophys_experiment_id, file_name
-        )
-
-        return BrainObservatoryNwbDataSet(file_name)
+        pass
 
     def build_manifest(self, file_name):
         """

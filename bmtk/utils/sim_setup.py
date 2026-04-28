@@ -71,12 +71,11 @@ class EnvBuilder(object):
 
     @property
     def base_dir(self):
-        return self._base_dir
+        pass
 
     @property
     def scripts_root(self):
-        local_path = os.path.dirname(os.path.realpath(__file__))
-        return os.path.join(local_path, 'scripts')
+        pass
 
     @property
     def examples_dir(self):
@@ -97,7 +96,7 @@ class EnvBuilder(object):
 
     @property
     def network_dir(self):
-        return self._network_dir
+        pass
 
     def _get_network_dir(self, network_dir=None):
         """Attempts to get the appropiate path the the directory containing the sonata network files, either as specified
@@ -211,7 +210,7 @@ class EnvBuilder(object):
 
     @property
     def components_dir(self):
-        return self._components_dir
+        pass
 
     def _get_components_dir(self, components_dir=None):
         if components_dir is None:
@@ -255,7 +254,7 @@ class EnvBuilder(object):
 
     @property
     def output_dir(self):
-        return self._output_dir
+        pass
 
     def _get_output_dir(self, output_dir):
         if output_dir is None:
@@ -322,7 +321,7 @@ class EnvBuilder(object):
 
     @property
     def node_sets_file(self):
-        return self._node_sets_file
+        pass
 
     def _get_node_sets_fname(self, node_sets_file):
         if node_sets_file is None or not os.path.isabs(node_sets_file):
@@ -563,15 +562,15 @@ class EnvBuilder(object):
 class BioNetEnvBuilder(EnvBuilder):
     @property
     def examples_dir(self):
-        return os.path.join(self.scripts_root, 'bionet')
+        pass
 
     @property
     def target_simulator(self):
-        return 'NEURON'
+        pass
 
     @property
     def bmtk_simulator(self):
-        return 'bionet'
+        pass
 
     def _add_run_params(self, tstart=0.0, tstop=1000.0, dt=0.001, dL=20.0, spikes_threshold=-15.0, nsteps_block=5000,
                         v_init=-80.0, celsius=34.0, **kwargs):
@@ -606,15 +605,15 @@ class BioNetEnvBuilder(EnvBuilder):
 class PointNetEnvBuilder(EnvBuilder):
     @property
     def examples_dir(self):
-        return os.path.join(self.scripts_root, 'pointnet')
+        pass
 
     @property
     def target_simulator(self):
-        return 'NEST'
+        pass
 
     @property
     def bmtk_simulator(self):
-        return 'pointnet'
+        pass
 
     def _add_output_section(self):
         super(PointNetEnvBuilder, self)._add_output_section()
@@ -624,15 +623,15 @@ class PointNetEnvBuilder(EnvBuilder):
 class FilterNetEnvBuilder(EnvBuilder):
     @property
     def examples_dir(self):
-        return os.path.join(self.scripts_root, 'filternet')
+        pass
 
     @property
     def target_simulator(self):
-        return 'LGNModel'
+        pass
 
     @property
     def bmtk_simulator(self):
-        return 'filternet'
+        pass
 
     def _add_output_section(self):
         super(FilterNetEnvBuilder, self)._add_output_section()
@@ -644,15 +643,15 @@ class FilterNetEnvBuilder(EnvBuilder):
 class PopNetEnvBuilder(EnvBuilder):
     @property
     def examples_dir(self):
-        return os.path.join(self.scripts_root, 'popnet')
+        pass
 
     @property
     def target_simulator(self):
-        return 'DiPDE'
+        pass
 
     @property
     def bmtk_simulator(self):
-        return 'popnet'
+        pass
 
     def _add_output_section(self):
         super(PopNetEnvBuilder, self)._add_output_section()
@@ -671,19 +670,7 @@ def build_env_bionet(base_dir='.', network_dir=None, components_dir=None, node_s
                      compile_mechanisms=False,
                      use_relative_paths=True,
                      config_file=None):
-    env_builder = BioNetEnvBuilder(base_dir=base_dir, network_dir=network_dir, components_dir=components_dir,
-                                   node_sets_file=node_sets_file)
-
-    env_builder.build(include_examples=include_examples, use_relative_paths=use_relative_paths,
-                      report_vars=report_vars, report_nodes=report_nodes, clamp_reports=clamp_reports,
-                      current_clamp=current_clamp,
-                      file_current_clamp=file_current_clamp, se_voltage_clamp=se_voltage_clamp, spikes_inputs=spikes_inputs,
-                      tstart=tstart, tstop=tstop, dt=dt, dL=dL, spikes_threshold=spikes_threshold,
-                      nsteps_block=nsteps_block, v_init=v_init, celsius=celsius, config_file=config_file,
-                      overwrite_config=overwrite_config)
-
-    if compile_mechanisms:
-        env_builder.compile_mechanisms()
+    pass
 
 
 def build_env_pointnet(base_dir='.', network_dir=None, components_dir=None, node_sets_file=None, include_examples=False,
@@ -693,37 +680,19 @@ def build_env_pointnet(base_dir='.', network_dir=None, components_dir=None, node
                        spikes_inputs=None,
                        use_relative_paths=True,
                        config_file=None):
-    env_builder = PointNetEnvBuilder(base_dir=base_dir, network_dir=network_dir, components_dir=components_dir,
-                                     node_sets_file=node_sets_file)
-
-    env_builder.build(include_examples=include_examples, use_relative_paths=use_relative_paths,
-                      report_vars=report_vars, report_nodes=report_nodes, current_clamp=current_clamp,
-                      spikes_inputs=spikes_inputs,
-                      tstart=tstart, tstop=tstop, dt=dt, dL=dL, spikes_threshold=spikes_threshold,
-                      nsteps_block=nsteps_block, v_init=v_init, celsius=celsius,
-                      overwrite_config=overwrite_config)
+    pass
 
 
 def build_env_filternet(base_dir='.', network_dir=None, components_dir=None,
                         node_sets_file=None, include_examples=False, tstart=0.0, tstop=1000.0, config_file='config.json'):
-    env_builder = FilterNetEnvBuilder(base_dir=base_dir, network_dir=network_dir, components_dir=components_dir,
-                                     node_sets_file=node_sets_file)
-
-    env_builder.build(include_examples=include_examples,
-                      base_dir=base_dir, network_dir=network_dir, components_dir=components_dir, tstart=tstart,
-                      tstop=tstop, config_file=config_file)
+    pass
 
 
 def build_env_popnet(base_dir='.', network_dir=None, components_dir=None, node_sets_file=None, reports=None,
                      include_examples=True, config_file=None, tstart=0.0, tstop=1000.0, dt=0.001, **args):
     # raise NotImplementedError()
 
-    env_builder = PopNetEnvBuilder(base_dir=base_dir, network_dir=network_dir, components_dir=components_dir,
-                                     node_sets_file=node_sets_file)
-
-    env_builder.build(include_examples=include_examples,
-                      base_dir=base_dir, network_dir=network_dir, components_dir=components_dir, tstart=tstart,
-                      tstop=tstop, config_file=config_file)
+    pass
 
     # simulator='popnet'
     # target_simulator='DiPDE'
@@ -769,15 +738,7 @@ if __name__ == '__main__':
 
     # For membrane report
     def membrane_report_parser(option, opt, value, parser):
-        parser.values.has_membrane_report = True
-        if ',' in value:
-            try:
-                setattr(parser.values, option.dest, [int(v) for v in value.split(',')])
-            except ValueError as ve:
-                setattr(parser.values, option.dest, value.split(','))
-
-        else:
-            setattr(parser.values, option.dest, value)
+        pass
 
     parser.add_option('--report-vars', dest='mem_rep_vars', type='string', action='callback',
                       callback=membrane_report_parser, default=[],

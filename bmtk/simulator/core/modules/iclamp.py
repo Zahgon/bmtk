@@ -143,10 +143,4 @@ class IClampMod(SimulatorMod):
 
     @property
     def input2reader_map(self):
-        return {
-            'current_clamp': AmpsReader,
-            'csv': CSVAmpReader,
-            'file': CSVAmpReader,
-            'nwb': NWBReader,
-            'allen': NWBReader
-        }
+        pass

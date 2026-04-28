@@ -114,19 +114,19 @@ class BioSimulator(Simulator):
 
     @property
     def v_init(self):
-        return self._v_init
+        pass
 
     @v_init.setter
     def v_init(self, voltage):
-        self._v_init = voltage
+        pass
 
     @property
     def celsius(self):
-        return self._celsius
+        pass
 
     @celsius.setter
     def celsius(self, c):
-        self._celsius = c
+        pass
 
     @property
     def n_steps(self):
@@ -134,43 +134,35 @@ class BioSimulator(Simulator):
 
     @property
     def cell_variables(self):
-        return self._cell_variables
+        pass
 
     @property
     def cell_var_output(self):
-        return self._cell_vars_dir
+        pass
 
     @property
     def spikes_table(self):
-        return self._spikes
+        pass
 
     @property
     def nsteps_block(self):
-        return self._nsteps_block
+        pass
 
     @property
     def h(self):
-        return self._h
+        pass
 
     @property
     def biophysical_gids(self):
-        return self.net.cell_type_maps('biophysical').keys()
+        pass
 
     @property
     def local_gids(self):
         # return self.net.get
-        return self.net.local_gids
+        pass
 
     def simulation_time(self, units='ms'):
-        units_lc = units.lower()
-        time_ms = self.tstop - self.tstart
-        if units_lc == 'ms':
-            return time_ms
-        elif units_lc == 's':
-            return time_ms/1000.0
-
-        else:
-            raise AttributeError('Uknown unit type {}'.format(units))
+        pass
 
     def __elapsed_time(self, time_s):
         if time_s < 120:
@@ -206,52 +198,7 @@ class BioSimulator(Simulator):
             self._spikes[gid] = tvec
 
     def attach_se_voltage_clamp(self, amplitudes, durations, gids, rs):
-        if gids is None or gids=='all':
-            gids = self.biophysical_gids
-
-        if isinstance(gids, int):
-            gids = [gids]
-        elif isinstance(gids, string_types):
-            gids = [int(gids)]
-        elif isinstance(gids, NodeSet):
-            gids = gids.gids()
-
-        all_gids = list(gids).copy()
-        gids = list(set(self.local_gids) & set(gids))
-        
-        if len(all_gids)!=len(amplitudes):
-            if len(amplitudes) != 1:
-                raise AttributeError("SEClamp must either have amplitudes for each gid or only one set of amplitudes. " 
-            + "gids: "+ str(all_gids) + ',amps: ' + str(amplitudes) + 'durs,' + str(durations))
-            elif len(durations) != 1:
-                raise AttributeError("SEClamp must either have durations for each gid or only one set of durations. "
-            + "gids: "+ str(all_gids) + ',amps: ' + str(amplitudes) + 'durs,' + str(durations))
-            else:
-                amplitudes = list(amplitudes) * len(gids)
-                durations = list(durations) * len(gids)
-
-        for idx,gid in enumerate(all_gids):
-            if gid in gids:
-                cell = self.net.get_cell_gid(gid)
-
-                try:
-                    length = len(amplitudes[idx])
-                    if length!=3:
-                        raise AttributeError("SEClamp amplitudes must be a non-list or a list of length 3.")
-                except:
-                    amplitudes[idx] = [amplitudes[idx] for i in range(3)]
-
-                try:
-                    length = len(durations[idx])
-                    if length!=3:
-                        raise AttributeError("SEClamp durations must be a non-list or a list of length 3.")
-                except:
-                    durations[idx] = [durations[idx] for i in range(3)]
-
-                SEvc = SEClamp(amplitudes[idx], durations[idx], rs=rs[idx])
-                
-                SEvc.attach_current(cell)
-                self._seclamps.append(SEvc)
+        pass
 
     def add_mod(self, module):
         self._sim_mods.append(module)
@@ -298,13 +245,7 @@ class BioSimulator(Simulator):
         io.log_info('Simulation completed in {} '.format(sim_time))
 
     def report_load_balance(self):
-        comptime = pc.step_time()
-        avgcomp = pc.allreduce(comptime, 1)/pc.nhost()
-        maxcomp = pc.allreduce(comptime, 2)
-        io.log_info('Maximum compute time is {} seconds.'.format(maxcomp))
-        io.log_info('Approximate exchange time is {} seconds.'.format(comptime - maxcomp))
-        if maxcomp != 0.0:
-            io.log_info('Load balance is {}.'.format(avgcomp/maxcomp))
+        pass
 
     def post_fadvance(self): 
         """
@@ -312,20 +253,7 @@ class BioSimulator(Simulator):
         Called after every time step to perform computation and save data to memory block or to disk.
         The initial condition tstep=0 is not being saved 
         """
-        for mod in self._sim_mods:
-            mod.step(self, self.tstep)
-
-        self.tstep += 1
-
-        if (self.tstep % self.nsteps_block == 0) or self.tstep == self.nsteps:
-            io.log_info('    step:{} t_sim:{:.2f} ms'.format(self.tstep, h.t))
-            self.__tstep_end_block = self.tstep
-            time_step_interval = (self.__tstep_start_block, self.__tstep_end_block)
-
-            for mod in self._sim_mods:
-                mod.block(self, time_step_interval)
-
-            self.__tstep_start_block = self.tstep   # starting point for the next block
+        pass
 
     @classmethod
     def from_config(cls, config, network, set_recordings=True):

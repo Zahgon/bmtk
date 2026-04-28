@@ -29,10 +29,7 @@ def add_hdf5_attrs(hdf5_handle):
 
 
 def list_to_hash(str_list):
-    str_list = str_list.copy()
-    str_list.sort()
-    combined_keys = ':'.join(str_list).encode('utf-8')
-    return hashlib.md5(combined_keys).hexdigest()
+    pass
 
 
 def check_properties_across_ranks(properties, graph_type='node'):

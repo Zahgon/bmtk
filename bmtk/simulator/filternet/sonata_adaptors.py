@@ -14,89 +14,86 @@ class FilterNode(SonataBaseNode):
 
     @property
     def non_dom_params(self):
-        return self._prop_adaptor.non_dom_params(self._node)
+        pass
 
     @property
     def tuning_angle(self):
-        return self._prop_adaptor.tuning_angle(self._node)
+        pass
 
     @property
     def predefined_jitter(self):
-        return self._prop_adaptor.predefined_jitter
+        pass
 
     @property
     def jitter(self):
-        if self.predefined_jitter:
-            return (self._node['jitter_lower'], self._node['jitter_upper'])
-        else:
-            return self._jitter
+        pass
 
     @jitter.setter
     def jitter(self, val):
-        self._jitter = val
+        pass
 
     @property
     def sf_sep(self):
-        return self._node['sf_sep']
+        pass
 
     @property
     def weights(self):
-        return self._prop_adaptor.weights(self._node)
+        pass
 
     @property
     def kpeaks(self):
-        return self._prop_adaptor.kpeaks(self._node)
+        pass
 
     @property
     def delays(self):
-        return self._prop_adaptor.delays(self._node)
+        pass
 
     @property
     def weights_non_dom(self):
-        return self._prop_adaptor.weights_non_dom(self._node)
+        pass
 
     @property
     def kpeaks_non_dom(self):
-        return self._prop_adaptor.kpeaks_non_dom(self._node)
+        pass
 
     @property
     def delays_non_dom(self):
-        return self._prop_adaptor.delays_non_dom(self._node)
+        pass
 
     @property
     def sigma_f(self):
-        return self._prop_adaptor.sigma_f(self._node)
+        pass
 
     @property
     def b_t(self):
-        return self._prop_adaptor.b_t(self._node)
+        pass
 
     @property
     def order_t(self):
-        return self._prop_adaptor.order_t(self._node)
+        pass
 
     @property
     def t_mod_freq(self):
-        return self._prop_adaptor.t_mod_freq(self._node)
+        pass
 
     @property
     def sp_mod_freq(self):
-        return self._prop_adaptor.sp_mod_freq(self._node)
+        pass
 
     @property
     def psi(self):
-        return self._prop_adaptor.psi(self._node)
+        pass
 
     @property
     def delay(self):
-        return self._prop_adaptor.delay(self._node)
+        pass
 
     @property
     def amplitude(self):
-        return self._prop_adaptor.amplitude(self._node)
+        pass
     @property
     def direction(self):
-        return self._prop_adaptor.direction(self._node)
+        pass
 class FilterNodeAdaptor(NodeAdaptor):
     def get_node(self, sonata_node):
         return FilterNode(sonata_node, self)
@@ -162,22 +159,22 @@ class FilterNodeAdaptor(NodeAdaptor):
         return node_adaptor
 
 def non_dom_params(self, node):
-    return node['non_dom_params']
+    pass
 
 
 def return_none(self, node):
-    return None
+    pass
 
 
 def tuning_angle_preset(self, node):
-    return node['tuning_angle']
+    pass
 
 
 def tuning_angle_rand(self, node):
-    return np.random.uniform(0.0, 360.0)
+    pass
 
 def weights(self, node):
-    return node['weights']
+    pass
 
 
 def find_weight_params(node_group, node_adaptor):

@@ -87,10 +87,7 @@ class PopulationWriterv01(CompartmentWriterABC, CompartmentReader):
 
     @property
     def h5_base(self):
-        if self._h5_base is None:
-            self._h5_base = self._parent.report_group.create_group(self._population)
-
-        return self._h5_base
+        pass
 
     def _calc_offset(self):
         self._n_segments_all = self._n_segments_local
@@ -102,31 +99,31 @@ class PopulationWriterv01(CompartmentWriterABC, CompartmentReader):
         self._gids_end = self._n_gids_local
 
     def set_units(self, val, population=None):
-        self._units = val
+        pass
 
     def units(self, population=None):
         return self._units
 
     def set_variable(self, val, population=None):
-        self._variable = val
+        pass
 
     def variable(self, population=None):
         return self._variable
 
     def set_tstart(self, val, population=None):
-        self._tstart = val
+        pass
 
     def tstart(self, population=None):
         return self._tstart
 
     def set_tstop(self, val, population=None):
-        self._tstop = val
+        pass
 
     def tstop(self, population=None):
         return self._tstop
 
     def set_dt(self, val, population=None):
-        self._dt = val
+        pass
 
     def dt(self, population=None):
         return self._dt
@@ -342,39 +339,32 @@ class CompartmentWriterv01(CompartmentWriterABC):
 
     @property
     def report_group(self):
-        if self._h5report_grp is None:
-            self._create_h5file()
-            if 'report' in self._h5_handle.keys():
-                self._h5report_grp = self._h5_handle['report']
-            else:
-                self._h5report_grp = self._h5_handle.create_group('report')
-        return self._h5report_grp
+        pass
 
     @property
     def temp_files(self):
-        return [os.path.join(self._cache_dir, '.bmtk_tmp_cellvars_{}_{}'.format(r, self._base_name))
-                for r in range(self._mpi_size)]
+        pass
 
     def set_units(self, val, population=None):
-        self[population].set_units(val)
+        pass
 
     def set_variable(self, val, population=None):
-        self[population].set_variable(val)
+        pass
 
     def set_tstart(self, val, population=None):
-        self[population].set_tstart(val)
+        pass
 
     def set_tstop(self, val, population=None):
-        self[population].set_tstop(val)
+        pass
 
     def set_dt(self, val, population=None):
-        self[population].set_dt(val)
+        pass
 
     def n_steps(self, population=None):
         self[population].n_steps()
 
     def set_time_trace(self, val, population=None):
-        self[population].set_time_trace(val)
+        pass
 
     def add_cell(self, node_id, element_ids, element_pos, population=None, **element_data):
         pop_str = population or self._default_pop
@@ -535,5 +525,4 @@ class CompartmentWriterv01(CompartmentWriterABC):
         return pop_grp
 
     def __getitem__(self, population):
-        pop_str = population or self._default_pop
-        return self._build_or_fetch_pop(pop_str)
+        pass

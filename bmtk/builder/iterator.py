@@ -57,58 +57,33 @@ def register(name, dtype, func):
 ########################################################################
 def one_to_all_iterator(source_nodes, target_nodes, connector):
     """Calls the connector function with (1 source, all targets), iterated for each source"""
-    target_list = list(target_nodes)  # list of all targets
-    target_node_ids = [t.node_id for t in target_list]  # slight improvement than calling node_id S*T times
-    for source in source_nodes:
-        source_node_id = source.node_id
-        edge_vals = connector(source, target_list)
-        for i, target in enumerate(target_list):
-            yield (source_node_id, target_node_ids[i], edge_vals[i])
+    pass
 
 
 def all_to_one_iterator(source_nodes, target_nodes, connector):
     """Iterate through all the target nodes and return target node + list of all sources"""
-    source_list = list(source_nodes)
-    for target in target_nodes:
-        val = connector(source_list, target)
-        for i, source in enumerate(source_list):
-            yield (source.node_id, target.node_id, val[i])
+    pass
 
 
 def one_to_one_iterator(source_nodes, target_nodes, connector):
     # TODO: may be faster to pull out the node_ids, don't user itertools
-    for source, target in itertools.product(source_nodes, target_nodes):
-        val = connector(source, target)
-        yield (source.node_id, target.node_id, val)
+    pass
 
 
 def one_to_one_list_iterator(source_nodes, target_nodes, vals):
-    assert(len(vals) == len(source_nodes)*len(target_nodes))
-    for i, (source, target) in enumerate(itertools.product(source_nodes, target_nodes)):
-        yield (source.node_id, target.node_id, vals[i])
+    pass
 
 
 def one_to_all_list_iterator(source_nodes, target_nodes, vals):
-    assert(len(vals) == len(target_nodes))
-    source_ids = [s.node_id for s in list(source_nodes)]
-    target_ids = [t.node_id for t in list(target_nodes)]
-    for src_id in source_ids:
-        for i, trg_id in enumerate(target_ids):
-            yield (src_id, trg_id, vals[i])
+    pass
 
 
 def all_to_one_list_iterator(source_nodes, target_nodes, vals):
-    assert(len(vals) == len(source_nodes))
-    source_ids = [s.node_id for s in list(source_nodes)]
-    target_ids = [t.node_id for t in list(target_nodes)]
-    for trg_id in target_ids:
-        for i, src_id in enumerate(source_ids):
-            yield (src_id, trg_id, vals[i])
+    pass
 
 
 def lambda_iterator(source_nodes, target_nodes, lambda_val):
-    for source, target in itertools.product(source_nodes, target_nodes):
-        yield (source.node_id, target.node_id, lambda_val())
+    pass
 
 
 ITERATOR_CACHE = IteratorCache()

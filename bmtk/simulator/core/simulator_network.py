@@ -28,19 +28,19 @@ class SimNetwork(object):
 
     @property
     def io(self):
-        return self._io
+        pass
 
     @property
     def node_populations(self):
-        return self._node_populations.values()
+        pass
 
     @property
     def recurrent_edges(self):
-        return [ep for ep in self._edge_populations if ep.recurrent_connections]
+        pass
 
     @property
     def py_function_caches(self):
-        return None
+        pass
 
     def _register_adaptors(self):
         self._node_adaptors['sonata'] = sonata_reader.NodeAdaptor
@@ -101,64 +101,13 @@ class SimNetwork(object):
         self._node_sets[pop_name] = NodeSet({'population': pop_name}, self)
 
     def node_properties(self, populations=None):
-        if populations is None:
-            selected_pops = self.node_populations
-
-        elif isinstance(populations, string_types):
-            selected_pops = [pop for pop in self.node_populations if pop.name == populations]
-
-        else:
-            selected_pops = [pop for pop in self.node_populations if pop.name in populations]
-
-        all_nodes_df = None
-        for node_pop in selected_pops:
-            node_pop_df = node_pop.nodes_df()
-            if 'population' not in node_pop_df:
-                node_pop_df['population'] = node_pop.name
-
-            node_pop_df = node_pop_df.set_index(['population', node_pop_df.index.astype(dtype=np.uint64)])
-            if all_nodes_df is None:
-                all_nodes_df = node_pop_df
-            else:
-                all_nodes_df = pd.concat([all_nodes_df, node_pop_df])
-
-        return all_nodes_df
+        pass
 
     def get_node_groups(self, populations=None):
-        if populations is None:
-            selected_pops = self.node_populations
-
-        elif isinstance(populations, string_types):
-            selected_pops = [pop for pop in self.node_populations if pop.name == populations]
-
-        else:
-            selected_pops = [pop for pop in self.node_populations if pop.name in populations]
-
-        all_nodes_df = None
-        for node_pop in selected_pops:
-            node_pop_df = node_pop.nodes_df(index_by_id=False)
-            if 'population' not in node_pop_df:
-                node_pop_df['population'] = node_pop.name
-
-            if all_nodes_df is None:
-                all_nodes_df = node_pop_df
-            else:
-                all_nodes_df = pd.concat([all_nodes_df, node_pop_df], sort=False)
-
-        return all_nodes_df
+        pass
 
     def get_node_sets(self, populations=None, groupby=None, **filterby):
-        selected_nodes_df = self.node_properties(populations)
-        for k, v in filterby:
-            if isinstance(v, (np.ndarray, list, tuple)):
-                selected_nodes_df = selected_nodes_df[selected_nodes_df[k].isin(v)]
-            else:
-                selected_nodes_df = selected_nodes_df[selected_nodes_df[k].isin(v)]
-
-        if groupby is not None:
-            return {k: v.tolist() for k, v in selected_nodes_df.groupby(groupby).groups.items()}
-        else:
-            return selected_nodes_df.index.tolist()
+        pass
 
     def add_edges(self, edge_population):
         edge_population.initialize(self)
@@ -205,75 +154,7 @@ class SimNetwork(object):
         raise NotImplementedError()
 
     def to_multigraph(self, source=None, target=None, edge_attrs=['nsyns'], **filter_attrs):
-        import networkx as nx
-
-        # Get node population(s) and node_id(s) that match "source" query. If no source filter
-        # then just leave blank and assume all nodes should be returned.
-        src_pops = [e._edge_pop.source_population for e in self._edge_populations]
-        src_node_ids = None
-        if source is not None:
-            src_node_set = self.get_node_set(source)
-            src_pops = src_node_set.population_names()
-            src_node_ids = src_node_set.node_ids
-
-        # Like above get node population(s)/node_id(s) for the given "target" query.
-        trg_pops = [e._edge_pop.target_population for e in self._edge_populations]
-        trg_node_ids = None
-        if target is not None:
-            trg_node_set = self.get_node_set(target)
-            trg_pops = trg_node_set.population_names()
-            trg_node_ids = trg_node_set.node_ids
-
-        # Iterative through all SONATA edge populations in network
-        edges_df = pd.DataFrame()
-        for epop in self._edge_populations:
-            # Skip if not valid source and target names.
-            if epop._edge_pop.source_population not in src_pops or epop._edge_pop.target_population not in trg_pops:
-                continue
-
-            # convert edges to pd dataframe
-            pop_df = epop._edge_pop.to_dataframe()
-            if 'nsyns' not in pop_df.columns:
-                pop_df['nsyns'] = 1
-            
-            # Filter by source and/or target nodes, if applicable.
-            if src_node_ids:
-                pop_df = pop_df[pop_df['source_node_id'].isin(src_node_ids)]
-
-            if trg_node_ids:
-                pop_df = pop_df[pop_df['target_node_id'].isin(trg_node_ids)]
-
-            # Filter by edge attributes, if applicable.
-            for k, v in filter_attrs.items():
-                if pop_df is None or len(pop_df) == 0:
-                    break
-                
-                if k not in pop_df.columns:
-                    pop_df = None
-                elif isinstance(v, (list, tuple)):
-                    pop_df = pop_df[pop_df[k].isin(v)]
-                else:
-                    pop_df = pop_df[pop_df[k] == v]
-                    
-            if pop_df is not None:
-                pop_df = pop_df[['source_population', 'source_node_id', 'target_population', 'target_node_id'] + edge_attrs]
-                edges_df = pd.concat([edges_df, pop_df], sort=False)
-        
-        if edges_df is None or len(edges_df) == 0:
-            return nx.MultiDiGraph()
-
-        edges_df = edges_df.assign(
-            source_nodes=lambda df: list(zip(df['source_population'], df['source_node_id'].astype(int))),
-            target_nodes=lambda df: list(zip(df['target_population'], df['target_node_id'].astype(int))),
-        )
-
-        return nx.from_pandas_edgelist(
-            edges_df,
-            source='source_nodes',
-            target='target_nodes',
-            edge_attr=edge_attrs,
-            create_using=nx.MultiDiGraph()
-        )
+        pass
 
     @classmethod
     def from_config(cls, conf, **properties):

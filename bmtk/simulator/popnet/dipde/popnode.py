@@ -39,30 +39,27 @@ class SimNode(object):
 
     @property
     def node_type_id(self):
-        return self._node_type_id
+        pass
 
     @property
     def network(self):
         """Name of network node belongs too."""
-        return self._network
+        pass
 
     @property
     def model_params(self):
         """Parameters (json file, nml, dictionary) that describe a specific node"""
-        return self._model_params
+        pass
 
     @model_params.setter
     def model_params(self, value):
-        self._model_params = value
+        pass
 
     def __contains__(self, item):
-        return item in self._updated_params or item in self._graph_params
+        pass
 
     def __getitem__(self, item):
-        if item in self._updated_params:
-            return self._updated_params[item]
-        else:
-            return self._graph_params[item]
+        pass
 
 
 class PopNode(SimNode):
@@ -83,11 +80,11 @@ class PopNode(SimNode):
 
     @property
     def pop_id(self):
-        return self._node_id
+        pass
 
     @property
     def network(self):
-        return self._network
+        pass
 
     @property
     def dynamics_params(self):
@@ -99,18 +96,13 @@ class PopNode(SimNode):
 
     @property
     def is_internal(self):
-        return False
+        pass
 
     def __getitem__(self, item):
-        if item in self._updated_params:
-            return self._updated_params[item]
-        elif item in self._graph_params:
-            return self._graph_params[item]
-        elif self._model_params is not None:
-            return self._model_params[item]
+        pass
 
     def add_gid(self, gid):
-        self._gids.add(gid)
+        pass
 
     def get_gids(self):
         return list(self._gids)
@@ -119,45 +111,43 @@ class PopNode(SimNode):
 class InternalNode(PopNode):
     @property
     def tau_m(self):
-        return self['tau_m']
+        pass
 
     @tau_m.setter
     def tau_m(self, value):
         #return self['tau_m']
-        self._dynamics_params['tau_m'] = value
+        pass
 
     @property
     def v_max(self):
-        return self._dynamics_params.get('v_max', None)
+        pass
 
     @v_max.setter
     def v_max(self, value):
-        self._dynamics_params['v_max'] = value
+        pass
 
     @property
     def dv(self):
-        return self._dynamics_params.get('dv', None)
+        pass
 
     @dv.setter
     def dv(self, value):
-        self._dynamics_params['dv'] = value
+        pass
 
     @property
     def v_min(self):
-        return self._dynamics_params.get('v_min', None)
+        pass
 
     @v_min.setter
     def v_min(self, value):
-        self._dynamics_params['v_min'] = value
+        pass
 
     @property
     def is_internal(self):
-        return True
+        pass
 
     def __repr__(self):
-        props = 'pop_id={}, tau_m={}, v_max={}, v_min={}, dv={}'.format(self.pop_id, self.tau_m, self.v_max, self.v_min,
-                                                                        self.dv)
-        return 'InternalPopulation({})'.format(props)
+        pass
 
 
 class ExternalPopulation(PopNode):
@@ -169,22 +159,20 @@ class ExternalPopulation(PopNode):
 
     @property
     def firing_rate(self):
-        return self._firing_rate
+        pass
 
     @property
     def is_firing_rate_set(self):
-        return self._firing_rate >= 0
+        pass
 
     @firing_rate.setter
     def firing_rate(self, rate):
-        assert(isinstance(rate, float) and rate >= 0)
-        self._firing_rate = rate
+        pass
 
     @property
     def is_internal(self):
-        return False
+        pass
 
     def __repr__(self):
-        props = 'pop_id={}, firing_rate={}'.format(self.pop_id, self.firing_rate)
-        return 'ExternalPopulation({})'.format(props)
+        pass
 

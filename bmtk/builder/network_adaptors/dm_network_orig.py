@@ -78,7 +78,7 @@ class DenseNetworkOrig(Network):  # pragma: no cover
         """
 
     def edges_table(self):
-        return self.__edges_tables
+        pass
 
     def _save_nodes(self, nodes_file_name):
         if not self._nodes_built:
@@ -141,39 +141,13 @@ class DenseNetworkOrig(Network):  # pragma: no cover
         barrier()
 
     def nodes_iter(self, node_ids=None):
-        if node_ids is not None:
-            return [n for n in self._nodes if n.node_id in node_ids]
-        else:
-            return self._nodes
+        pass
 
     def _process_nodepool(self, nodepool):
-        return nodepool
+        pass
 
     def import_nodes(self, nodes_file_name, node_types_file_name, population=None):
-        sonata_file = sonata.File(data_files=nodes_file_name, data_type_files=node_types_file_name)
-        if sonata_file.nodes is None:
-            raise Exception('nodes file {} does not have any nodes.'.format(nodes_file_name))
-
-        populations = sonata_file.nodes.populations
-        if len(populations) == 1:
-            node_pop = populations[0]
-        elif population is None:
-            raise Exception('The nodes file {} contains multiple populations.'.format(nodes_file_name) +
-                            'Please specify population parameter.')
-        else:
-            for pop in populations:
-                if pop.name == population:
-                    node_pop = pop
-                    break
-            else:
-                raise Exception('Nodes file {} does not contain population {}.'.format(nodes_file_name, population))
-
-        for node_type_props in node_pop.node_types_table:
-            self._add_node_type(node_type_props)
-
-        for node in node_pop:
-            self._node_id_gen.remove_id(node.node_id)
-            self._nodes.append(Node(node.node_id, node.group_props, node.node_type_properties))
+        pass
 
     def _add_edges(self, connection_map, i):
         syn_table = self.EdgeTable(connection_map)
@@ -453,13 +427,11 @@ class DenseNetworkOrig(Network):  # pragma: no cover
 
     @property
     def nnodes(self):
-        if not self.nodes_built:
-            return 0
-        return self._nnodes
+        pass
 
     @property
     def nedges(self):
-        return self._nedges
+        pass
 
     class EdgeTable(object):
         def __init__(self, connection_map):
@@ -476,28 +448,25 @@ class DenseNetworkOrig(Network):  # pragma: no cover
 
         def __getitem__(self, item):
             # TODO: make sure matrix is column oriented, or swithc trg and srcs.
-            indexed_pair = (self.__src2idx[item[0]], self.__trg2idx[item[1]])
-            return self._nsyn_table[indexed_pair]
+            pass
 
         def __setitem__(self, key, value):
-            assert(len(key) == 2)
-            indexed_pair = (self.__src2idx[key[0]], self.__trg2idx[key[1]])
-            self._nsyn_table[indexed_pair] = value
+            pass
 
         def has_target(self, node_id):
             return node_id in self.__trg2idx
 
         @property
         def nsyn_table(self):
-            return self._nsyn_table
+            pass
 
         @property
         def target_ids(self):
-            return self.__idx2trg
+            pass
 
         @property
         def source_ids(self):
-            return self.__idx2src
+            pass
 
         def trg_itr(self, trg_id):
             trg_i = self.__trg2idx[trg_id]
@@ -520,14 +489,10 @@ class DenseNetworkOrig(Network):  # pragma: no cover
                 yield val
 
         def __setitem__(self, key, value):
-            self._index[self._itr_index, 0] = key[0]  # src_node_id
-            self._index[self._itr_index, 1] = key[1]  # trg_node_id
-            self._prop_array[self._itr_index] = value
-            self._itr_index += 1
+            pass
 
         def __getitem__(self, item):
-            indicies = np.where((self._index[:, 0] == item[0]) & (self._index[:, 1] == item[1]))
-            return self._prop_array[indicies]
+            pass
 
 
 def add_hdf5_attrs(hdf5_handle):  # pragma: no cover

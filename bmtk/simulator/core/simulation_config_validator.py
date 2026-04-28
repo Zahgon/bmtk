@@ -50,14 +50,7 @@ class SimulationConfigValidator(Draft4Validator):
 
     def is_type(self, instance, dtype):
         # override type since checking for file and directory type is potentially more complicated.
-        if dtype == "directory":
-            return self._is_directory_type(instance)
-
-        elif dtype == "file":
-            return self._is_file_type(instance)
-
-        else:
-            return super(SimulationConfigValidator, self).is_type(instance, dtype)
+        pass
 
     def _is_directory_type(self, instance):
         """Check if instance value is a valid directory file path name
@@ -65,9 +58,7 @@ class SimulationConfigValidator(Draft4Validator):
         :param instance: string that represents a directory path
         :return: True if instance is a valid dir path (even if it doesn't exists).
         """
-        # Always return true for now, rely on the "exists" property (_check_path) to actual determine if file exists.
-        # TODO: check that instance string is a valid path string, even if path doesn't yet exists.
-        return True
+        pass
 
     def _is_file_type(self, instance):
         """Check if instance value is a valid file path.
@@ -75,8 +66,7 @@ class SimulationConfigValidator(Draft4Validator):
         :param instance: string of file path
         :return: True if instance is a valid file path (but doesn't necessary exists), false otherwise.
         """
-        # Same issue as with _is_directory_type
-        return True
+        pass
 
     def _parse_file_formats(self, schema_file):
         # Open the schema file and based on "file_type" property create a Format validator
@@ -96,18 +86,10 @@ class SimulationConfigValidator(Draft4Validator):
         :param schema:
         :return: True if schema is satisfied.
         """
-        assert(schema['type'] == 'directory' or schema['type'] == 'file')
-        path_exists = os.path.exists(path)
-        if path_exists != schema_bool:
-            raise ValidationError("{} {} exists.".format(path, "already" if path_exists else "does not"))
+        pass
 
     def _validate_file(self, validator, file_format, file_path, schema):
-        file_validator = self._file_formats.get(file_format, None)
-        if file_validator is None:
-            raise ValidationError("Could not find file validator {}".format(file_format))
-
-        if not file_validator.check(file_path):
-            raise ValidationError("File {} could not be validated against {}.".format(file_path, file_format))
+        pass
 
     # A series of validators for indivdiual types of files. All of them should have a check(file) function that returns
     # true only when it is formated correctly.
@@ -117,9 +99,4 @@ class SimulationConfigValidator(Draft4Validator):
             self._required_columns = [header for header, props in schema['columns'].items() if props['required']]
 
         def check(self, file_name):
-            csv_headers = set(pd.read_csv(file_name, nrows=0, **self._properties).columns)
-            for col in self._required_columns:
-                if col not in csv_headers:
-                    return False
-
-            return True
+            pass

@@ -212,17 +212,17 @@ class SonataSTReader(SpikeTrainsReadOnlyAPI):
 
     @property
     def populations(self):
-        return list(self._population_map.keys())
+        pass
 
     def units(self, population=None):
         population = population if population is not None else self._default_pop
         return self._units_maps[population]
 
     def set_units(self, u, population=None):
-        self._units_maps[population] = u
+        pass
 
     def sort_order(self, population=None):
-        return self._population_sorting_map[population]
+        pass
 
     def node_ids(self, population=None):
         population = population if population is not None else self._default_pop
@@ -234,25 +234,7 @@ class SonataSTReader(SpikeTrainsReadOnlyAPI):
         return len(self._population_map[population][DATASET_timestamps])
 
     def time_range(self, populations=None):
-        if populations is None:
-            populations = [self._default_pop]
-
-        if isinstance(populations, six.string_types) or np.isscalar(populations):
-            populations = [populations]
-
-        min_time = np.inf
-        max_time = -np.inf
-        for pop_name, pop_grp in self._population_map.items():
-            if pop_name in populations:
-                # TODO: Check if sorted by time
-                for ts in pop_grp[DATASET_timestamps]:
-                    if ts < min_time:
-                        min_time = ts
-
-                    if ts > max_time:
-                        max_time = ts
-
-        return min_time, max_time
+        pass
 
     def to_dataframe(self, populations=None, sort_order=SortOrder.none, with_population_col=True, **kwargs):
         populations = populations if populations is not None else self.populations
@@ -390,7 +372,7 @@ class SonataOldReader(SonataSTReader):
         return super(SonataOldReader, self).n_spikes(population=self._default_pop)
 
     def time_range(self, populations=None):
-        return super(SonataOldReader, self).time_range(populations=None)
+        pass
 
     def to_dataframe(self, node_ids=None, populations=None, time_window=None, sort_order=SortOrder.none, **kwargs):
         return super(SonataOldReader, self).to_dataframe(node_ids=node_ids, populations=None,
@@ -415,7 +397,7 @@ class EmptySonataReader(SpikeTrainsReadOnlyAPI):
 
     @property
     def populations(self):
-        return []
+        pass
 
     def node_ids(self, population=None):
         return []
@@ -424,7 +406,7 @@ class EmptySonataReader(SpikeTrainsReadOnlyAPI):
         return 0
 
     def time_range(self, populations=None):
-        return None
+        pass
 
     def to_dataframe(self, node_ids=None, populations=None, time_window=None, sort_order=SortOrder.none, **kwargs):
         return pd.DataFrame(columns=csv_headers)
@@ -466,10 +448,7 @@ class CSVSTReader(SpikeTrainsReadOnlyAPI):
 
     @property
     def populations(self):
-        if self._populations is None:
-            self._populations = self._spikes_df['population'].unique()
-
-        return self._populations
+        pass
 
     def to_dataframe(self, populations=None, sort_order=SortOrder.none, with_population_col=True, **kwargs):
         selected = self._spikes_df.copy()
@@ -583,7 +562,7 @@ class NWBSTReader(SpikeTrainsReadOnlyAPI):
 
     @property
     def populations(self):
-        return [self._population]
+        pass
 
     def node_ids(self, population=None):
         # if populations is None:

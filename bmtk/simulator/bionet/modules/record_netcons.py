@@ -78,9 +78,7 @@ class NetconReport(SimulatorMod):
         self._local_gids = list(set(sim.local_gids) & selected_gids)
 
     def _save_sim_data(self, sim):
-        self._var_recorder.tstart = 0.0
-        self._var_recorder.tstop = sim.tstop
-        self._var_recorder.dt = sim.dt
+        pass
 
     def _get_syn_location(self, nc, cell):
         if isinstance(cell, BioCell):

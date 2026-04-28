@@ -42,7 +42,7 @@ class _PyFunctions(object):
 
     @property
     def cell_processors(self):
-        return self.__cell_processors.keys()
+        pass
 
     def cell_processor(self, name):
         return self.__cell_processors[name]
@@ -52,7 +52,7 @@ class _PyFunctions(object):
             self.__cell_processors[name] = func
 
     def __repr__(self):
-        return self.__cell_processors
+        pass
 
 
 py_modules = _PyFunctions()
@@ -67,7 +67,7 @@ def cell_processor(*wargs, **wkwargs):
 
         @wraps(func)
         def func_wrapper(*args, **kwargs):
-            return func(*args, **kwargs)
+            pass
         return func_wrapper
     else:
         # for the case with decorator arguments
@@ -75,12 +75,7 @@ def cell_processor(*wargs, **wkwargs):
 
         def decorator(func):
             # store the function in py_modules but under the name given in the decorator arguments
-            py_modules.add_cell_processor(wkwargs['name'], func)
-
-            @wraps(func)
-            def func_wrapper(*args, **kwargs):
-                return func(*args, **kwargs)
-            return func_wrapper
+            pass
         return decorator
 
 
@@ -92,7 +87,4 @@ def add_cell_processor(func, name=None, overwrite=True):
 
 def load_py_modules(cell_processors):
     # py_modules.clear()
-    assert (isinstance(cell_processors, types.ModuleType))
-    for f in [cell_processors.__dict__.get(f) for f in dir(cell_processors)]:
-        if isinstance(f, types.FunctionType):
-            py_modules.add_cell_processor(f.__name__, f)
+    pass

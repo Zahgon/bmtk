@@ -262,92 +262,44 @@ class Morphology(object):
         return new_morph
 
     def _soma_position_orig(self):
-        n3dsoma = 0
-        r3dsoma = np.zeros(3)
-        for sec in self.hobj.soma:
-            n3d = int(h.n3d(sec=sec))  # get number of n3d points in each section
-            # r3d = np.zeros((3, n3d))  # to hold locations of 3D morphology for the current section
-            n3dsoma += n3d
-
-            for i in range(n3d):
-                r3dsoma[0] += h.x3d(i, sec=sec)
-                r3dsoma[1] += h.y3d(i, sec=sec)
-                r3dsoma[2] += h.z3d(i, sec=sec)
-
-        r3dsoma /= n3dsoma
-        return r3dsoma
+        pass
 
     @property
     def segments(self):
-        if self._segments is None:
-            self._segments = []
-            for sec in self.hobj.all:
-                for seg in sec:
-                    self._segments.append(seg)
-
-        return self._segments
+        pass
 
     @property
     def sections(self):
-        if self._sections is None:
-            self._sections = []
-            for sec in self.hobj.all:
-                self._sections.append(sec)
-
-        return self._sections
+        pass
 
     @property
     def n_sections(self):
-        return len(self.sections)
+        pass
 
     @property
     def seg_props(self):
-        return self._seg_props.get()
+        pass
 
     @property
     def seg_coords(self):
         """Get the coordinates of all segments of the cells. Each segment is defined by three values, the beginning
         of the segment (seg_coords.p0), the middle of the segment(seg_coords.p05), and the end (seg_coords.p1)."""
-        return self._seg_coords.get()
+        pass
 
     @property
     def nseg(self):
-        if self._nseg is None:
-            nseg = 0
-            for sec in self.hobj.all:
-                nseg += sec.nseg  # get the total # of segments in the cell
-            self._nseg = nseg
-
-        return self._nseg
+        pass
 
     @property
     def soma_position(self):
-        return self.seg_coords.soma_pos
+        pass
 
     @property
     def swc_map(self):
-        if self._swc_map is None:
-            swc_df = pd.read_csv(self.swc_path, sep=' ', names=['id', 'type', 'x', 'y', 'z', 'r', 'pid'], comment='#')
-            swc_df = swc_df[['id', 'type']]
-
-            name_indices = []
-            for ln in range(len(swc_df)):
-                # in read_swc.hoc all non-bifurcating section of rows are assigned a global section-id. But for each
-                # type (soma, dend, etc), there is also a nameindex id which is unique within the type, used to assign
-                # sections to their name. So lines with sec_id=10 may have nameindex=3 (Biophys1[0].dend[3])
-                sec_id = int(self.hobj.nl.point2sec[ln])
-                # swc_id = int(self.hobj.nl.pt2id(ln))
-                # swc_type = int(self.hobj.nl.type[ln])
-                name_index = int(self.hobj.nl.sections.object(sec_id).nameindex)
-                name_indices.append(name_index)
-
-            swc_df['nameindex'] = name_indices
-            self._swc_map = swc_df
-
-        return self._swc_map
+        pass
 
     def get_section(self, section_idx):
-        return self.sections[section_idx]
+        pass
 
     def set_segment_dl(self, dl):
         """Define number of segments in a cell"""
@@ -472,8 +424,7 @@ class Morphology(object):
             return new_morph
 
     def get_coords(self, sec_id, sec_x):
-        segs_indices = np.argwhere(self.seg_props.sec_id == sec_id).flatten()
-        return self.seg_coords.p05[:, segs_indices][:, 0]
+        pass
 
     def get_swc_id(self, sec_id, sec_x):
         # use sec type and nameindex to find all rows in the swc that correspond to sec_id
@@ -510,10 +461,7 @@ class Morphology(object):
         return int(nameindex_str)
 
     def __eq__(self, other):
-        if self.swc_path is None or other.swc_path is None:
-            return False
-        else:
-            return hash(self) == hash(other)
+        pass
 
     def __hash__(self):
         """Used for comparing two Morphology objects and for storing as dict keys in seg_props_cache.
@@ -522,8 +470,7 @@ class Morphology(object):
         is not a good way of determining if two Morphologies are equal and in actuality we would need to compare
         seg_props on an segment-by-segment basis. However that would be comp. expensive for large networks and instead
         do a quick spot test."""
-        comp_vals = (self.swc_path if self.swc_path else np.random.randint, self.nseg)
-        return hash(comp_vals)
+        pass
 
     @classmethod
     def load(cls, hobj=None, morphology_file=None, rng_seed=None, cache_seg_props=True):

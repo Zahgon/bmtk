@@ -87,20 +87,20 @@ class NWBFileWrapper(object):
         
     @property
     def uuid(self):
-        return self._id
+        pass
     
     def __getattr__(self, name):
-        return getattr(self.__dict__['_io'], name)
+        pass
 
 class DandiFileWrapper(object):
     
     
     @property
     def uuid(self):
-        return self._id
+        pass
     
     def __getattr__(self, name):
-        return getattr(self.__dict__['_io'], name)
+        pass
 
 
 class TimeWindow(object):
@@ -154,18 +154,11 @@ class TimeWindow(object):
 
     @property
     def units_lu(self):
-        return self._units_lu
+        pass
     
     @units_lu.setter
     def units_lu(self, units_table):
-        if 'start_times' in units_table and 'stop_times' in units_table:
-            units_table['start_times'] = units_table['start_times']*self.conversion_factor
-            units_table['stop_times'] = units_table['stop_times']*self.conversion_factor
-
-            if 'unit_ids' in units_table.columns:
-                units_table = units_table.set_index('unit_ids')
-            
-            self._units_lu = units_table
+        pass
 
     def _tolist(self, window):
         if isinstance(window, dict):
@@ -222,14 +215,7 @@ class TimeWindow(object):
             return [interval[0]/1000.0, interval[1]/1000.0]
 
     def __getitem__(self, unit_info):
-        unit_id, nwb_uuid = unit_info[0], unit_info[1]
-        if (self.units_lu is not None) and (unit_id in self.units_lu.index):
-            unit = self.units_lu.loc[unit_id]
-            return [unit['start_times'], unit['stop_times']]
-        elif self._default_windows and nwb_uuid in self._default_windows.keys():
-            return self._default_windows[nwb_uuid]
-        else:
-            return None
+        pass
 
 
 class MappingStrategy(object):
@@ -250,63 +236,21 @@ class MappingStrategy(object):
 
     @lazy_property
     def nwb_files(self):        
-        if not (self._nwb_paths or self._dandi_repo):
-            io.log_exception('ecephys_probe module missing "input_type" and/or "dandi_repo" parameter, please specify location of NWB files or repo containing sorted spike units.')
-              
-        if self._nwb_paths is None:
-            self._nwb_paths = []
-        elif not isinstance(self._nwb_paths, (list, tuple)):
-            self._nwb_paths = [self._nwb_paths]
-
-        nwb_files = []
-        for nwb_path in self._nwb_paths:
-            # print(self._nwnwb_paths)
-            print(nwb_path)
-            nwb_files.append(NWBFileWrapper(nwb_path))
-
-        if self._dandi_repo is not None:
-            if isinstance(self._dandi_repo, dict):
-                dandi_nwbs = get_dandiset(**self._dandi_repo)
-            else:
-                dandi_nwbs = get_dandiset(dandi_repo=self._dandi_repo)
-            
-            nwb_files.extend(dandi_nwbs)
-
-        return nwb_files
+        pass
     
     @property
     def units2nodes_map(self):
-        return self._units2nodes_map
+        pass
 
     @property
     def units_table(self):
-        if self._units_table is None:
-            # Combine the units and channels table from the nwb file
-            merged_table = None
-            for nwb_file in self.nwb_files:
-                units_table = self._load_units_table(nwb_file)
-                units_table = self._filter_units_table(units_table)
-                units_table = units_table[['spike_times']]
-                units_table['nwb_uid'] = nwb_file.uuid
-                merged_table = units_table if merged_table is None else pd.concat((merged_table, units_table))
-
-            # if merged_table is None or len(merged_table) == 0:
-            #     io.log_exception('ECEphysUnitsModule: Could not parse units table from nwb_file(s).')
-
-            self._units_table = merged_table
-
-        return self._units_table
+        pass
     
     def _load_units_table(self, nwb_file):
-        units = nwb_file.units.to_dataframe().reset_index()
-        units = units.rename(columns={'id': 'unit_id', 'peak_channel_id': 'channel_id'})
-        channels = nwb_file.electrodes.to_dataframe()
-        channels = channels.reset_index().rename(columns={'id': 'channel_id'})
-        return units.merge(channels, how='left', on='channel_id').set_index('unit_id')
+        pass
 
     def _filter_units_table(self, units_table):
-        units_table = filter_table(units_table, self._filters)
-        return units_table        
+        pass
 
     def build_map(self, node_set):
         raise NotImplementedError()
@@ -345,7 +289,7 @@ class UnitIdMapStrategy(MappingStrategy):
             io.log_exception('ECEphysUnitsModule: Could not find "units" csv path for units-to-nodes mapping.')
 
     def _filter_units_table(self, units_table):
-        return units_table
+        pass
 
     def build_map(self, node_set):
         try:
@@ -431,37 +375,4 @@ def filter_table(table_df, filters_dict):
 
 def get_dandiset(dandi_repo, version_id="draft", variable_measured='Units',
                  download=True, download_dir='dandisets', overwrite=False):
-    from dandi.dandiapi import DandiAPIClient
-    import fsspec
-    
-    repo_url = dandi_repo.split(':')
-    if repo_url[0] == 'dandi':
-        del repo_url[0]
-
-    dandiset_id = repo_url[0]
-    filepath_pattern = repo_url[1] if len(repo_url) > 1 else '*'
-    
-    nwb_files = []
-    with DandiAPIClient() as client:        
-        dandiset = client.get_dandiset(dandiset_id, version_id)
-        for asset in dandiset.get_assets():
-            asset_measured_vars = [v['value'] for v in asset.get_raw_metadata().get('variableMeasured', []) if variable_measured in v['value']]
-            if asset_measured_vars and fnmatch.fnmatch(asset.path, filepath_pattern):
-                if download:
-                    nwb_path = Path(download_dir) / Path(dandiset_id) / Path(asset.path)
-                    nwb_path.parent.mkdir(parents=True, exist_ok=True)
-                    if (not nwb_path.exists() or overwrite) and MPI_rank == 0:
-                        asset.download(nwb_path)
-                    barrier()
-                    nwb_files.append(NWBFileWrapper(nwb_path))
-
-                else:
-                    io.debug(f'Streaming {asset.path}')
-                    s3_url = asset.get_content_url(follow_redirects=1, strip_query=True)
-                    fs = fsspec.filesystem("http")
-                    f = fs.open(s3_url, 'rb')
-                    file_h5 = h5py.File(f)
-                    io = pynwb.NWBHDF5IO(file=file_h5)
-                    nwb_files.append(NWBFileWrapper(io.read()))
-
-    return nwb_files
+    pass

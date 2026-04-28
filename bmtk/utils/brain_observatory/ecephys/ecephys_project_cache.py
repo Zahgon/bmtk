@@ -27,78 +27,13 @@ class EcephysProjectWarehouseApi:
         return cls(engine_cls(**_rma_kwargs))
 
     def get_session_data(self, session_id, **kwargs):
-        query = "criteria=model::WellKnownFile" \
-                ",rma::criteria,well_known_file_type[name$eq'EcephysNwb']" \
-                "[attachable_type$eq'EcephysSession']" \
-                f"[attachable_id$eq{session_id}]"
-        well_known_files = self.rma_engine.get_rma_tabular(query)
-
-        if well_known_files.shape[0] != 1:
-            raise ValueError(
-                f"expected exactly 1 nwb file for session {session_id}, found: {well_known_files}"  # noqa: E501
-            )
-
-        download_link = well_known_files.iloc[0]["download_link"]
-        return self.rma_engine.stream(download_link)
+        pass
 
 
     def get_sessions(
         self, session_ids=None, has_eye_tracking=None, stimulus_names=None
     ):
-        response = build_and_execute(
-            (
-                "{% import 'rma_macros' as rm %}"
-                "{% import 'macros' as m %}"
-                "criteria=model::EcephysSession"
-                r"{{rm.optional_contains('id',session_ids)}}"
-                r"{%if has_eye_tracking is not none%}[fail_eye_tracking$eq{{m.str(not has_eye_tracking).lower()}}]{%endif%}"  # noqa: E501
-                r"{{rm.optional_contains('stimulus_name',stimulus_names,True)}}"  # noqa: E501
-                ",rma::include,specimen(donor(age))"
-                ",well_known_files(well_known_file_type)"
-            ),
-            base=rma_macros(),
-            engine=self.rma_engine.get_rma_tabular,
-            session_ids=session_ids,
-            has_eye_tracking=has_eye_tracking,
-            stimulus_names=stimulus_names,
-        )
-
-        response.set_index("id", inplace=True)
-
-        age_in_days = []
-        sex = []
-        genotype = []
-        has_nwb = []
-
-        for idx, row in response.iterrows():
-            age_in_days.append(row["specimen"]["donor"]["age"]["days"])
-            sex.append(row["specimen"]["donor"]["sex"])
-
-            gt = row["specimen"]["donor"]["full_genotype"]
-            if gt is None:
-                gt = "wt"
-            genotype.append(gt)
-
-            current_has_nwb = False
-            for wkf in row["well_known_files"]:
-                if wkf["well_known_file_type"]["name"] == "EcephysNwb":
-                    current_has_nwb = True
-            has_nwb.append(current_has_nwb)
-
-        response["age_in_days"] = age_in_days
-        response["sex"] = sex
-        response["genotype"] = genotype
-        response["has_nwb"] = has_nwb
-
-        response.drop(
-            columns=["specimen", "fail_eye_tracking", "well_known_files"],
-            inplace=True,
-        )
-        response.rename(
-            columns={"stimulus_name": "session_type"}, inplace=True
-        )
-
-        return response
+        pass
 
     def get_probes(self, probe_ids=None, session_ids=None):
         raise NotImplementedError()
@@ -259,54 +194,20 @@ class EcephysProjectCache(Cache):
                        cache=True,
                        fetch_tries=2,
                        timeout=1200):
-        if scheme and host:
-            app_kwargs = {"scheme": scheme, "host": host,
-                          "asynchronous": asynchronous}
-        else:
-            app_kwargs = {"asynchronous": asynchronous}
-        app_kwargs['timeout'] = timeout
-        return cls._from_http_source_default(
-            EcephysProjectWarehouseApi, app_kwargs, manifest=manifest,
-            version=version, cache=cache, fetch_tries=fetch_tries
-        )
+        pass
 
     @classmethod
     def _from_http_source_default(cls, fetch_api_cls, fetch_api_kwargs, **kwargs):
-        fetch_api_kwargs = {
-            "asynchronous": True
-        } if fetch_api_kwargs is None else fetch_api_kwargs
-
-        if kwargs.get("stream_writer") is None:
-            if fetch_api_kwargs.get("asynchronous", True):
-                kwargs["stream_writer"] = write_bytes_from_coroutine
-            else:
-                kwargs["stream_writer"] = write_from_stream
-
-        return cls(
-            fetch_api=fetch_api_cls.default(**fetch_api_kwargs),
-            **kwargs
-        )
+        pass
 
     def get_session_data(self, session_id, force_overwrite=False):
         """ Obtain an EcephysSession object containing detailed data for a single session
         """
-
-        path = self.get_cache_path(None, self.SESSION_NWB_KEY, session_id, session_id)
-        fetch = functools.partial(self.fetch_api.get_session_data, session_id)
-        write = self.stream_writer
-        self._fetch_cached_session(path, fetch, write, force_overwrite)
-        return EcephysSession(path)
+        pass
         
     
     def _fetch_cached_session(self, path, fetch, write, force_overwrite=False):
-        path = path if isinstance(path, Path) else Path(path)
-        if not force_overwrite and path.exists():
-            return
-        
-        path.parent.mkdir(parents=True, exist_ok=True)
-
-        data = fetch()
-        write(path, data)
+        pass
 
 
     def get_channels(self, suppress=None):

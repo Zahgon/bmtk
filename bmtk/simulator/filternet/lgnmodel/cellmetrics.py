@@ -18,13 +18,11 @@ class SubclassMetricsCache(object):
 
     @property
     def saved_metrics_dir(self):
-        return self._saved_metrics_dir
+        pass
 
     @saved_metrics_dir.setter
     def saved_metrics_dir(self, path):
-        if not os.path.isdir(path):
-            raise FileNotFoundError('{} directory not found.'.format(path))
-        self._saved_metrics_dir = path
+        pass
 
     def get_metrics(self, subclass_type):
         """Calculates various parameters for a given cell class, using observations stored in saved_metrics_dir

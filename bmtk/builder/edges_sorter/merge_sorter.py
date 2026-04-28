@@ -104,7 +104,7 @@ class ProgressFile(object):
 
 
 def _get_chunk_fn(cache_dir, itr_num, chunk_num):
-    return os.path.join(cache_dir, 'itr{}_chunk{}.h5'.format(itr_num, chunk_num))
+    pass
 
 
 def _copy_attributes(in_grp, out_grp):

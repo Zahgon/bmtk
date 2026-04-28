@@ -12,15 +12,7 @@ def __list_parser(option, opt, value, parser):
 
     eg. ---spike-trains=lgn:inputs/lgn_spikes.h5,bkg:inputs/bkg_spikes.h5
     """
-    # parser.values.has_membrane_report = True
-    if ',' in value:
-        try:
-            setattr(parser.values, option.dest, [float(v) for v in value.split(',')])
-        except ValueError as ve:
-            setattr(parser.values, option.dest, value.split(','))
-
-    else:
-        setattr(parser.values, option.dest, value)
+    pass
 
 
 def __split_list(options, opt_name):

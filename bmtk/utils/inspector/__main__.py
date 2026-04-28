@@ -6,37 +6,11 @@ from bmtk.simulator.core.simulation_config import SimulationConfig
 
 
 def inspect_bionet(config_path, format='json', output_path=None, filter=None):
-    from bmtk.simulator import bionet
-
-    conf = bionet.Config.from_json(config_path)
-    conf.output['log_to_console'] = False
-    conf.build_env()
-
-    network = bionet.BioNetwork.from_config(conf)
-    network.build_nodes()
-    network.inspect_cells(
-        format=format,
-        output_path=output_path,
-        filter=filter
-    )
-
-    bionet.nrn.quit_execution()
+    pass
 
 
 def inspect_pointnet(config_path, format='json', output_path=None, filter=None):
-    from bmtk.simulator import pointnet
-
-    conf = pointnet.Config.from_json(config_path)
-    conf.output['log_to_console'] = False
-    conf.build_env()
-
-    network = pointnet.PointNetwork.from_config(conf)
-    pointnet.PointSimulator.from_config(conf, network)
-    network.inspect(
-        format=format,
-        output_path=output_path,
-        filter=filter
-    )
+    pass
 
 
 if __name__ == '__main__':

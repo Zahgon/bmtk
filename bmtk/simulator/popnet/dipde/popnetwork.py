@@ -48,11 +48,11 @@ class Population(object):
 
     @property
     def pop_id(self):
-        return self._pop_id
+        pass
 
     @property
     def dipde_obj(self):
-        return self._dipde_obj
+        pass
 
     @property
     def record(self):
@@ -67,13 +67,13 @@ class Population(object):
             yield node.node_id
 
     def __getitem__(self, item):
-        return self._params[item]
+        pass
 
     def __setitem__(self, key, value):
-        self._params[key] = value
+        pass
 
     def __repr__(self):
-        return str(self._pop_id)
+        pass
 
 
 class ExtPopulation(Population):
@@ -87,11 +87,11 @@ class ExtPopulation(Population):
 
     @property
     def firing_rate(self):
-        return self._firing_rate
+        pass
 
     @firing_rate.setter
     def firing_rate(self, value):
-        self.build(value)
+        pass
 
     def build(self, firing_rate):
         if firing_rate is not None:
@@ -113,11 +113,11 @@ class PopEdge(object):
 
     @property
     def delay(self):
-        return self._edge['delay']
+        pass
 
     @property
     def weight(self):
-        return self._edge['syn_weight']
+        pass
 
 
 class PopConnection(object):
@@ -138,7 +138,7 @@ class PopConnection(object):
 
     @property
     def dipde_obj(self):
-        return self._dipde_conn
+        pass
 
 
 class PopNetwork(SimNetwork):
@@ -164,19 +164,19 @@ class PopNetwork(SimNetwork):
 
     @property
     def target_simulator(self):
-        return 'DiPDE'
+        pass
 
     @property
     def populations(self):
-        return self._all_populations
+        pass
 
     @property
     def connections(self):
-        return self._all_connections
+        pass
 
     @property
     def internal_populations(self):
-        return self._dipde_pops.values()
+        pass
 
     def _register_adaptors(self):
         super(PopNetwork, self)._register_adaptors()
@@ -367,18 +367,7 @@ class PopNetwork(SimNetwork):
                 pedge.build()
 
     def __get_params(self, node_params):
-        if node_params.with_dynamics_params:
-            return node_params['dynamics_params']
-
-        params_file = node_params[self._params_column]
-        if params_file in self._params_cache:
-            return self._params_cache[params_file]
-        else:
-            params_dir = self.get_component('models_dir')
-            params_path = os.path.join(params_dir, params_file)
-            params_dict = json.load(open(params_path, 'r'))
-            self._params_cache[params_file] = params_dict
-            return params_dict
+        pass
 
     def _preprocess_node_types(self, node_population):
         node_type_ids = np.unique(node_population.type_ids)
@@ -415,26 +404,13 @@ class PopNetwork(SimNetwork):
                     self.io.log_exception('Could not find node dynamics_params file {}.'.format(params_path))
 
     def _add_edge(self, source_pop, target_pop, edge):
-        src_id = source_pop.node_id
-        trg_id = target_pop.node_id
-        edge_type_id = edge['edge_type_id']
-        edge_key = (src_id, source_pop.network, trg_id, target_pop.network, edge_type_id)
-
-        if edge_key in self._edges:
-            return
-        else:
-            # TODO: implement dynamics params
-            dynamics_params = self._get_edge_params(edge)
-            pop_edge = PopEdge(source_pop, target_pop, edge, dynamics_params)
-            self._edges[edge_key] = pop_edge
-            self._source_edges[source_pop.network].append(pop_edge)
-            self._target_edges[target_pop.network].append(pop_edge)
+        pass
 
     def get_edges(self, source_network):
         return self._source_edges[source_network]
 
     def edges_table(self, target_network, source_network):
-        return self._edges_table[(target_network, source_network)]
+        pass
 
     def get_populations(self, network):
         return super(PopNetwork, self).get_nodes(network)
@@ -443,9 +419,4 @@ class PopNetwork(SimNetwork):
         return self._nodeid2pop_map[node_set][gid]
 
     def rebuild(self):
-        for _, ns in self._nodeid2pop_map.items():
-            for _, pop in ns.items():
-                pop.build()
-
-        for pc in self._all_connections:
-            pc.build()
+        pass

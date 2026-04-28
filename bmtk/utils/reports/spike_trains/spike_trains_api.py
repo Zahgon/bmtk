@@ -51,7 +51,6 @@ class SpikeTrainsAPI(object):
 
     def import_spikes(self, obj, **kwargs):
         """Import spikes from another spike-trains or other object. Highly dependent on stragey"""
-        warnings.warn('method import_spikes has not been implemented for this type of strategy.')
         pass
 
     def flush(self):
@@ -84,7 +83,7 @@ class SpikeTrainsAPI(object):
         raise NotImplementedError()
 
     def sort_order(self, population=None):
-        return SortOrder.unknown
+        pass
 
     def node_ids(self, population=None):
         """ Returns a list of (node-ids, population_name).
@@ -190,42 +189,7 @@ class SpikeTrainsAPI(object):
         :param time_window:
         :return: True if the two spike-trains have the same node-ids/timestamps (given the conditions).
         """
-        if populations is None:
-            # Both must contain the same populations
-            populations = self.populations
-            if set(other.populations) != set(populations):
-                return False
-        else:
-            # Comparing only a subset of the node populations, make sure both files contains them (or both files don't
-            # contain the populations
-            populations = [populations] if np.isscalar(populations) else populations
-            for p in populations:
-                if (p in self.populations) != (p in other.populations):
-                    return False
-
-        for p in populations:
-            if time_window is None:
-                # check that each SpikeTrains contain the same number and ids of nodes so we don't have to iterate
-                # through each spike. This won't always work if the user limits the time-window.
-                self_nodes = sorted([n for n in self.node_ids(population=p)])
-                other_nodes = sorted([n for n in other.node_ids(population=p)])
-                if not np.all(self_nodes == other_nodes):
-                    return False
-            else:
-                # If the time-window being checked is restricted
-                self_nodes = set([n for n in self.node_ids(p)]) & set([n for n in other.node_ids(p)])
-
-            for node_id in self_nodes:
-                # Make sure it's sorted as get_times doesn't guarentee order
-                self_ts = np.sort(self.get_times(node_id=node_id, population=p, time_window=time_window))
-                other_ts = np.sort(other.get_times(node_id=node_id, population=p, time_window=time_window))
-                if len(self_ts) != len(other_ts):
-                    return False
-
-                if not np.allclose(self_ts, other_ts, equal_nan=True, atol=err):
-                    return False
-
-        return True
+        pass
 
     def is_subset(self, other, err=0.00001, strict=False):
         """Checks to see if this given set of spike-trains is a subset of another, which means that every
@@ -241,43 +205,7 @@ class SpikeTrainsAPI(object):
         :param strict: bool, if True makes sure that self is a strict subset of other. default False
         :return:
         """
-        is_equals = set(self.populations) == set(other.populations)
-        for pop in self.populations:
-            self_n_spikes = self.n_spikes(population=pop)
-            other_n_spikes = other.n_spikes(population=pop)
-            is_equals &= other_n_spikes == self_n_spikes
-
-            if self_n_spikes == 0:
-                # Sometimes a spikes-file will have a nodes population with no actual spikes, in which case we want
-                # to ignore
-                continue
-
-            if pop not in other.populations:
-                # check that population exists in other
-                return False
-
-            if self_n_spikes > other_n_spikes:
-                return False
-
-            s_node_ids = set(self.node_ids(population=pop))
-            if s_node_ids > set(other.node_ids(population=pop)):
-                return False
-
-            for node_id in s_node_ids:
-                other_ts_sorted = np.sort(other.get_times(node_id=node_id, population=pop))
-                self_ts = self.get_times(node_id=node_id, population=pop)
-                indxs = np.searchsorted(other_ts_sorted, self_ts, side='left')
-
-                if np.any(indxs < 0):
-                    return False
-
-                if not np.allclose(self_ts, other_ts_sorted[indxs], atol=err):
-                    return False
-
-        if strict and is_equals:
-            return False
-
-        return True
+        pass
 
     def __len__(self):
         total_spikes = 0
@@ -286,22 +214,22 @@ class SpikeTrainsAPI(object):
         return total_spikes
 
     def __eq__(self, other):
-        return self.is_equal(other=other)
+        pass
 
     def __lt__(self, other):
-        return self.is_subset(other, strict=True)
+        pass
 
     def __le__(self, other):
-        return self.is_subset(other)
+        pass
 
     def __gt__(self, other):
-        return other < self
+        pass
 
     def __ge__(self, other):
-        return other <= self
+        pass
 
     def __ne__(self, other):
-        return not self == other  # Consider implementing directly to take advantange of short-circuit evaluation
+        pass
 
 
 class SpikeTrainsReadOnlyAPI(SpikeTrainsAPI):
@@ -316,7 +244,6 @@ class SpikeTrainsReadOnlyAPI(SpikeTrainsAPI):
         pass
 
     def import_spikes(self, obj, **kwargs):
-        warnings.warn(SpikeTrainsReadOnlyAPI.warning_msg)
         pass
 
     def flush(self):

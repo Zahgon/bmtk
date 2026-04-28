@@ -35,7 +35,7 @@ class SimReport(object):
 
     @property
     def node_set(self):
-        return self.params.get('cells', 'all')
+        pass
 
     def _set_defaults(self):
         for var_name, default_val in self._get_defaults():
@@ -196,7 +196,7 @@ class ClampReport(SimReport):
 
     @property
     def node_set(self):
-        return 'all'
+        pass
 
     def _set_defaults(self):        
         for var_name, default_val in self._get_defaults():

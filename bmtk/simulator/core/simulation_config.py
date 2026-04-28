@@ -42,25 +42,15 @@ class SimulationConfig(SonataConfig):
 
     @property
     def io(self):
-        if self._io is None:
-            self._io = io
-        return self._io
+        pass
 
     @io.setter
     def io(self, io):
-        self._io = io
+        pass
 
     @property
     def validator(self):
-        if self._validator is None:
-            from .simulation_config_validator import SimulationConfigValidator
-
-            json_schema = os.path.join(os.path.dirname(__file__), 'sonata_schemas', 'config_schema.json')
-            with open(json_schema, 'r') as f:
-                config_schema = json.load(f)
-                self._validator = SimulationConfigValidator(schema=config_schema)
-
-        return self._validator
+        pass
 
     def validate(self):
         try:

@@ -45,4 +45,4 @@ class Config(SimulationConfig):
 
     @property
     def io(self):
-        return io
+        pass

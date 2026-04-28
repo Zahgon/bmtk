@@ -29,19 +29,11 @@ class ProjectCacheBase:
 
     @classmethod
     def from_s3_cache(cls, cache_dir, bucket_name_override=None):
-        fetch_api = cls.cloud_api_class().from_s3_cache(
-            cache_dir,
-            bucket_name=(
-                bucket_name_override if bucket_name_override is not None
-                else cls.BUCKET_NAME),
-            project_name=cls.PROJECT_NAME,
-            ui_class_name=cls.__name__)
-
-        return cls(fetch_api=fetch_api)
+        pass
 
     @classmethod
     def cloud_api_class(cls):
-        return VisualBehaviorNeuropixelsProjectCloudApi
+        pass
 
 
 
@@ -56,11 +48,7 @@ class ProjectCloudApiBase:
 
     @classmethod
     def from_s3_cache(cls, cache_dir, bucket_name, project_name, ui_class_name):
-        cache = S3CloudCache(cache_dir,
-                             bucket_name,
-                             project_name,
-                             ui_class_name=ui_class_name)
-        return cls(cache)
+        pass
 
 
     def load_manifest(self, manifest_name=None):
@@ -236,31 +224,7 @@ class VisualBehaviorNeuropixelsProjectCloudApi(ProjectCloudApiBase):
 
 
     def get_ecephys_session(self, ecephys_session_id):
-        session_meta = return_one_dataframe_row_only(
-            input_table=self._ecephys_session_table,
-            index_value=ecephys_session_id,
-            table_name="ecephys_session_table",
-        )
-        probes_meta = self._probe_table[
-            (self._probe_table["ecephys_session_id"] == ecephys_session_id)
-            & (self._probe_table["has_lfp_data"])
-        ]
-        session_file_id = str(int(session_meta[self.cache.file_id_column]))
-        session_data_path = self._get_data_path(file_id=session_file_id)
-
-        def make_lazy_load_filepath_function(file_id):
-            """Due to late binding closure. See:
-            https://docs.python-guide.org/writing/gotchas/
-            #late-binding-closures"""
-
-            def f():
-                return self._get_data_path(file_id=file_id)
-
-            return f
-
-        # Backwards compatibility check for VBN data that doesn't contain
-        # the LFP dataset.
-        has_probe_file = self.cache.file_id_column in probes_meta.columns
+        pass
 
         # if not probes_meta.empty and has_probe_file:
         #     probe_meta = {
@@ -316,7 +280,7 @@ class VisualBehaviorNeuropixelsProjectCache(ProjectCacheBase):
 
     @classmethod
     def cloud_api_class(cls):
-        return VisualBehaviorNeuropixelsProjectCloudApi
+        pass
 
 
     def get_ecephys_session(self, ecephys_session_id):
@@ -336,7 +300,7 @@ class VisualBehaviorNeuropixelsProjectCache(ProjectCacheBase):
         instance
 
         """
-        return self.fetch_api.get_ecephys_session(ecephys_session_id)
+        pass
 
 
 
@@ -422,21 +386,4 @@ def return_one_dataframe_row_only(
     row : pandas.Series
         Row corresponding to the input index.
     """
-    try:
-        row = input_table.loc[index_value]
-    except KeyError:
-        raise RuntimeError(
-            f"The {table_name} should have "
-            "1 and only 1 entry for a given "
-            f"{input_table.index.name}. No indexed rows found for "
-            f"id={index_value}"
-        )
-    if not isinstance(row, pd.Series):
-        raise RuntimeError(
-            f"The {table_name} should have "
-            "1 and only 1 entry for a given "
-            f"{input_table.index.name}. For "
-            f"{index_value} "
-            f" there are {len(row)} entries."
-        )
-    return row
+    pass

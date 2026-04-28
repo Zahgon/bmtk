@@ -28,8 +28,7 @@ class EdgeSet(object):
         self.__itr = 0
 
     def __iter__(self):
-        self.__itr = 0
-        return self
+        pass
 
     def next(self):
         if self.__itr >= self._n_edges:
@@ -52,39 +51,34 @@ class Edge(object):
 
     @property
     def source_node_id(self):
-        return self._src_node_id
+        pass
 
     @property
     def target_node_id(self):
-        return self._trg_node_id
+        pass
 
     @property
     def source_population(self):
-        return self._source_population
+        pass
 
     @property
     def target_population(self):
-        return self._target_population
+        pass
 
     @property
     def group_id(self):
-        return self._group_id
+        pass
 
     @property
     def edge_type_id(self):
-        return self._edge_type_props['edge_type_id']
+        pass
 
     @property
     def dynamics_params(self):
         raise NotImplementedError
 
     def __getitem__(self, prop_key):
-        if prop_key in self._group_props:
-            return self._group_props[prop_key]
-        elif prop_key in self._edge_type_props:
-            return self._edge_type_props[prop_key]
-        else:
-            raise KeyError('Property {} not found in edge.'.format(prop_key))
+        pass
 
     def __contains__(self, prop_key):
-        return prop_key in self._group_props or prop_key in self._edge_type_props
+        pass

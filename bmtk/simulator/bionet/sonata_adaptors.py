@@ -30,34 +30,32 @@ from bmtk.simulator.bionet import nrn
 class BioNode(SonataBaseNode):
     @property
     def position(self):
-        return self._prop_adaptor.position(self._node)
+        pass
 
     @property
     def morphology_file(self):
-        if 'morphology' not in self._node:
-            return None
-        return self._node['morphology']
+        pass
 
     @property
     def rotation_angle_xaxis(self):
-        return self._prop_adaptor.rotation_angle_xaxis(self._node)
+        pass
 
     @property
     def rotation_angle_yaxis(self):
         # TODO: Combine rotation alnges into a single property
-        return self._prop_adaptor.rotation_angle_yaxis(self._node)
+        pass
 
     @property
     def rotation_angle_zaxis(self):
-        return self._prop_adaptor.rotation_angle_zaxis(self._node)
+        pass
 
     @property
     def rotations(self):
-        return self._prop_adaptor.rotations(self._node)
+        pass
 
     @property
     def rotations_quaternion(self):
-        return self._prop_adaptor.rotations(self._node)
+        pass
 
     def load_cell(self):
         model_template = self.model_template
@@ -126,47 +124,47 @@ class BioNodeAdaptor(NodeAdaptor):
 
 
 def rotations(self, node):
-    return node['rotations']
+    pass
 
 def value_none(self, node):
-    return None
+    pass
 
 def positions_default(self, node):
-    return np.array([0.0, 0.0, 0.0])
+    pass
 
 
 def positions(self, node):
-    return node['positions']
+    pass
 
 
 def position(self, node):
-    return node['position']
+    pass
 
 
 def rotation_angle_default(self, node):
-    return 0.0
+    pass
 
 
 def rotation_angle_x(self, node):
-    return node['rotation_angle_xaxis']
+    pass
 
 
 def rotation_angle_y(self, node):
-    return node['rotation_angle_yaxis']
+    pass
 
 
 def rotation_angle_z(self, node):
-    return node['rotation_angle_zaxis']
+    pass
 
 
 def position_xyz(self, node):
-    return np.array([node['x'], node['y'], node['z']])
+    pass
 
 def position_xy(self, node):
-    return np.array([node['x'], node['y'], 0.0])
+    pass
 
 def position_x(self, node):
-    return np.array([node['x'], 0.0, 0.0])
+    pass
 
 class BioEdge(SonataBaseEdge):
     def load_synapses(self, section_x, section_id):
@@ -175,11 +173,11 @@ class BioEdge(SonataBaseEdge):
 
     @property
     def afferent_section_id(self):
-        return self._prop_adaptor.aff_sec_id(self._edge)
+        pass
 
     @property
     def afferent_section_pos(self):
-        return self._prop_adaptor.aff_sec_pos(self._edge)
+        pass
 
 
 
@@ -209,20 +207,20 @@ class BioEdgeAdaptor(EdgeAdaptor):
 
 
 def ret_none_function(self, edge):
-    return None
+    pass
 
 
 def aff_sec_id(self, edge):
-    return edge['afferent_section_id']
+    pass
 
 
 def aff_sec_id_old(self, edge):
-    return edge['sec_id']
+    pass
 
 
 def aff_sec_pos(self, edge):
-    return edge['afferent_section_pos']
+    pass
 
 
 def aff_sec_pos_old(self, edge):
-    return edge['sec_x']
+    pass

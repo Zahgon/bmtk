@@ -9,36 +9,11 @@ from bmtk.utils.reports.spike_trains.spike_trains import SpikeTrains
 
 
 def set_spikes_nest2(node_id, nest_obj, spike_trains):
-    if isinstance(spike_trains, SpikeTrains):
-        st = spike_trains.get_times(node_id)
-    elif isinstance(spike_trains, (list, np.ndarray, pd.Series)):
-        st = spike_trains
-
-    if st is None or len(st) == 0:
-        return
-
-    st = np.array(st)
-    if np.any(st <= 0.0):
-        # NRN will fail if VecStim contains negative spike-time, throw an exception and log info for user
-        io.log_exception('spike train {} contains negative/zero time, unable to run virtual cell in NEST'.format(st))
-    st.sort()
-    nest.SetStatus([nest_obj], {'spike_times': st})
+    pass
 
 
 def set_spikes_nest3(node_id, nest_obj, spike_trains):
-    if isinstance(spike_trains, SpikeTrains):
-        st = spike_trains.get_times(node_id)
-    elif isinstance(spike_trains, (list, np.ndarray, pd.Series)):
-        st = spike_trains
-    
-    if st is None or len(st) == 0:
-        return
-
-    st = np.array(st)
-    if np.any(st <= 0.0):
-        io.log_exception('spike train {} contains negative/zero time, unable to run virtual cell in NEST'.format(st))
-    st.sort()
-    nest.SetStatus(nest_obj, {'spike_times': st})
+    pass
 
 
 if nest_version[0] >= 3:

@@ -77,7 +77,7 @@ class SpikeTrainWriter(object):
             self.add_spike(t, gid)
 
     def add_spikes_file(self, file_name, sort_order=None):
-        self._all_tmp_files.append(self.TmpFileMetadata(file_name, sort_order))
+        pass
 
     def _sort_files(self, sort_order, sort_column, file_write_fnc):
         self._tmp_spikes_handles = []
@@ -153,11 +153,11 @@ class SpikeTrainWriter(object):
             csv_writer = csv.writer(csv_handle, delimiter=' ')
 
             def file_write_fnc_identity(time, gid, indx):
-                csv_writer.writerow([time, gid])
+                pass
 
             def file_write_fnc_transform(time, gid, indx):
                 # For the case when NEURON/NEST ids don't match with the user's gid table
-                csv_writer.writerow([time, gid_map[gid]])
+                pass
 
             file_write_fnc = file_write_fnc_identity if gid_map is None else file_write_fnc_transform
             self._to_file(csv_file, sort_order, file_write_fnc)
@@ -169,38 +169,7 @@ class SpikeTrainWriter(object):
         raise NotImplementedError
 
     def to_hdf5(self, hdf5_file, sort_order=None, gid_map=None):
-        if self._mpi_rank == 0:
-            with h5py.File(hdf5_file, 'w') as h5:
-                add_hdf5_magic(h5)
-                add_hdf5_version(h5)
-
-                self._count_spikes(recount=True)
-                spikes_grp = h5.create_group('/spikes')
-                spikes_grp.attrs['sorting'] = 'none' if sort_order is None else sort_order
-                time_ds = spikes_grp.create_dataset('timestamps', shape=(self._spike_count,), maxshape=(None,), dtype=np.float64)
-                gid_ds = spikes_grp.create_dataset('gids', shape=(self._spike_count,), maxshape=(None,), dtype=np.uint64)
-
-                def resize_data():
-                    # There have been (unreproducable) mpi conditons where _count_spikes() is not correct, even with
-                    # proper barriers and file flushing. Add a quick fix in case when converting csv to hdf5.
-                    self._count_spikes(recount=True)
-                    time_ds.resize((self._spike_count, ))
-                    gid_ds.resize((self._spike_count, ))
-
-                def file_write_fnc_identity(time, gid, indx):
-                    if indx >= self._spike_count:
-                        resize_data()
-                    time_ds[indx] = time
-                    gid_ds[indx] = gid
-
-                def file_write_fnc_transform(time, gid, indx):
-                    if indx >= self._spike_count:
-                        resize_data()
-                    time_ds[indx] = time
-                    gid_ds[indx] = gid_map[gid]
-
-                file_write_fnc = file_write_fnc_identity if gid_map is None else file_write_fnc_transform
-                self._to_file(hdf5_file, sort_order, file_write_fnc)
+        pass
 
         # TODO: Need to make sure a barrier is used here (before close is called)
 
@@ -208,7 +177,7 @@ class SpikeTrainWriter(object):
         self._tmp_file_handle.flush()
 
     def close_tmp_file(self):
-        self._tmp_file_handle.close()
+        pass
 
     def close(self):
         if self._mpi_rank == 0:
@@ -225,25 +194,7 @@ class PoissonSpikesGenerator(object):
         self._tstop = tstop
 
     def to_hdf5(self, file_name, sort_order='gid'):
-        if sort_order == 'gid':
-            gid_list = []
-            times_list = []
-            if sort_order == 'gid':
-                for gid in self._gids:
-                    c_time = self._tstart
-                    while c_time < self._tstop:
-                        interval = -np.log(1.0 - np.random.uniform()) / self._firing_rate
-                        c_time += interval
-                        gid_list.append(gid)
-                        times_list.append(c_time)
-
-            with h5py.File(file_name, 'w') as h5:
-                h5.create_dataset('/spikes/gids', data=gid_list, dtype=np.uint)
-                h5.create_dataset('/spikes/timestamps', data=times_list, dtype=float)
-                h5['/spikes'].attrs['sorting'] = 'by_gid'
-
-        else:
-            raise NotImplementedError
+        pass
 
 
 class SpikesInput(object):
@@ -271,7 +222,7 @@ class SpikesInputNWBv1(SpikesInput):
         self._trial_grp = self._h5_handle['processing'][self.trial]['spike_train']
 
     def get_spikes(self, gid):
-        return self._trial_grp[str(gid)]['data']
+        pass
 
 
 class SONATAIndexer(object):
@@ -295,10 +246,7 @@ class DictIndexedGIDs(SONATAIndexer):
         self._gid_indicies[c_gid] = slice(indx_beg, indx+1)  # saves the last entry
 
     def get_spikes(self, gid):
-        if gid in self._gid_indicies:
-            return self._parent.timestamps[self._gid_indicies[gid]]
-        else:
-            return []
+        pass
 
 
 class DFIndexedGIDs(SONATAIndexer):
@@ -315,12 +263,7 @@ class DFIndexedGIDs(SONATAIndexer):
         self._gid_indicies = index_df  # index_df.to_dict(orient='index')
 
     def get_spikes(self, gid):
-        if gid in self._gid_indicies.index:
-            indx_beg = self._gid_indicies.loc[gid]['indx_beg']
-            indx_end = self._gid_indicies.loc[gid]['indx_end']
-            return self._parent.timestamps[indx_beg:indx_end]
-        else:
-            return []
+        pass
 
 
 class HDF5IndexedGIDs(SONATAIndexer):
@@ -364,10 +307,10 @@ class SpikesInputH5(SpikesInput):
 
     @property
     def timestamps(self):
-        return self._timestamps_ds
+        pass
 
     def get_spikes(self, gid):
-        return self._gid_index.get_spikes(gid)
+        pass
 
 
 class SpikesInputCSV(SpikesInput):
@@ -375,5 +318,4 @@ class SpikesInputCSV(SpikesInput):
         self._spikes_df = pd.read_csv(params['input_file'], index_col='gid', sep=' ')
 
     def get_spikes(self, gid):
-        spike_times_str = self._spikes_df.iloc[gid]['spike-times']
-        return np.array(spike_times_str.split(','), dtype=float)
+        pass

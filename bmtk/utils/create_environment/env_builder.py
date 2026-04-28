@@ -70,12 +70,11 @@ class EnvBuilder(object):
 
     @property
     def base_dir(self):
-        return self._base_dir
+        pass
 
     @property
     def scripts_root(self):
-        local_path = os.path.dirname(os.path.realpath(__file__))
-        return os.path.join(local_path, '..', 'scripts')
+        pass
 
     @property
     def examples_dir(self):
@@ -83,15 +82,15 @@ class EnvBuilder(object):
 
     @property
     def components_dir(self):
-        return self._components_dir
+        pass
 
     @property
     def output_dir(self):
-        return self._output_dir
+        pass
 
     @property
     def network_dir(self):
-        return self._network_dir
+        pass
 
     def _get_base_dir(self, base_dir):
         """Create base-dir, or if it exists make sure"""
@@ -708,15 +707,15 @@ class EnvBuilder(object):
 class BioNetEnvBuilder(EnvBuilder):
     @property
     def examples_dir(self):
-        return os.path.join(self.scripts_root, 'bionet')
+        pass
 
     @property
     def target_simulator(self):
-        return 'NEURON'
+        pass
 
     @property
     def bmtk_simulator(self):
-        return 'bionet'
+        pass
 
     def _add_run_params(self, tstart=0.0, tstop=1000.0, dt=0.001, dL=20.0, spikes_threshold=-15.0, nsteps_block=5000,
                         v_init=-80.0, celsius=34.0, **kwargs):
@@ -749,15 +748,15 @@ class BioNetEnvBuilder(EnvBuilder):
 class PointNetEnvBuilder(EnvBuilder):
     @property
     def examples_dir(self):
-        return os.path.join(self.scripts_root, 'pointnet')
+        pass
 
     @property
     def target_simulator(self):
-        return 'NEST'
+        pass
 
     @property
     def bmtk_simulator(self):
-        return 'pointnet'
+        pass
 
     def _add_output_section(self):
         super(PointNetEnvBuilder, self)._add_output_section()
@@ -767,15 +766,15 @@ class PointNetEnvBuilder(EnvBuilder):
 class FilterNetEnvBuilder(EnvBuilder):
     @property
     def examples_dir(self):
-        return os.path.join(self.scripts_root, 'filternet')
+        pass
 
     @property
     def target_simulator(self):
-        return 'LGNModel'
+        pass
 
     @property
     def bmtk_simulator(self):
-        return 'filternet'
+        pass
     
     def _add_run_params(self, tstart=0.0, tstop=1000.0, dt=None, **kwargs):
         self._simulation_config['run'] = {
@@ -798,15 +797,15 @@ class FilterNetEnvBuilder(EnvBuilder):
 class PopNetEnvBuilder(EnvBuilder):
     @property
     def examples_dir(self):
-        return os.path.join(self.scripts_root, 'popnet')
+        pass
 
     @property
     def target_simulator(self):
-        return 'DiPDE'
+        pass
 
     @property
     def bmtk_simulator(self):
-        return 'popnet'
+        pass
 
     def _add_output_section(self):
         super(PopNetEnvBuilder, self)._add_output_section()

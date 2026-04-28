@@ -19,41 +19,19 @@ except Exception as e:
 
 
 def create_multimeter_nest2(tstart, tstop, variable_name, label):
-    return nest.Create(
-        'multimeter',
-        params={
-            'start': tstart,
-            'stop': tstop,
-            'to_file': True,
-            'to_memory': False,
-            'withtime': True,
-            'record_from': variable_name,
-            'label': label
-        }
-    )
+    pass
 
 
 def create_multimeter_nest3(tstart, tstop, variable_name, label):
-    return nest.Create(
-        'multimeter',
-        params={
-            'start': tstart,
-            'stop': tstop,
-            'record_to': 'ascii',
-            'record_from': variable_name,
-            'label': label
-        }
-    )
+    pass
 
 
 def read_dat_nest2(dat_file, variable_name):
-    return pd.read_csv(dat_file, index_col=False, names=['nest_id', 'time']+variable_name, sep='\t')
+    pass
 
 
 def read_dat_nest3(dat_file, variable_name):
-    report_df = pd.read_csv(dat_file, index_col=False, sep='\t', comment='#')
-    report_df = report_df.rename(columns={'sender': 'nest_id', 'time_ms': 'time'})
-    return report_df
+    pass
 
 
 

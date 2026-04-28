@@ -15,7 +15,7 @@ class SonataBaseNode(object):
 
     @property
     def population_name(self):
-        return self._node.population_name
+        pass
 
     @property
     def gid(self):
@@ -27,29 +27,29 @@ class SonataBaseNode(object):
 
     @property
     def model_type(self):
-        return self._prop_adaptor.model_type(self._node)
+        pass
 
     @property
     def model_template(self):
-        return self._prop_adaptor.model_template(self._node)
+        pass
 
     @property
     def model_processing(self):
-        return self._prop_adaptor.model_processing(self._node)
+        pass
 
     @property
     def network(self):
-        return self._prop_adaptor.network
+        pass
 
     @property
     def population(self):
-        return self._prop_adaptor.network
+        pass
 
     def __getitem__(self, prop_key):
-        return self._node[prop_key]
+        pass
 
     def __contains__(self, item):
-        return item in self._node
+        pass
 
 
 class NodeAdaptor(object):
@@ -66,7 +66,7 @@ class NodeAdaptor(object):
 
     @property
     def batch_process(self):
-        return False
+        pass
 
     @batch_process.setter
     def batch_process(self, flag):
@@ -76,28 +76,14 @@ class NodeAdaptor(object):
         return node.node_id
 
     def model_type(self, node):
-        return node[self.COL_MODEL_TYPE]
+        pass
 
     def model_template(self, node):
         # TODO: If model-template comes from the types table we should split it in _preprocess_types
-        model_template_str = node[self.COL_MODEL_TEMPLATE]
-        if model_template_str is None:
-            return None
-        elif model_template_str in self._model_template_cache:
-            return self._model_template_cache[model_template_str]
-        else:
-            template_parts = model_template_str.split(':')
-            directive, template = template_parts[0], template_parts[1]
-            self._model_template_cache[model_template_str] = (directive, template)
-            return directive, template
+        pass
 
     def model_processing(self, node):
-        model_processing_str = node[self.COL_MODEL_PROCESSING]
-        if model_processing_str is None:
-            return []
-        else:
-            # TODO: Split in the node_types_table when possible
-            return model_processing_str.split(',')
+        pass
 
     @staticmethod
     def preprocess_node_types(network, node_population):
@@ -200,17 +186,17 @@ class NodeAdaptor(object):
 
 
 def none_function(self, node):
-    return None
+    pass
 
 
 def empty_list(self, node):
-    return []
+    pass
 
 
 def types_dynamics_params(self, node):
-    return node['dynamics_params']
+    pass
 
 
 def group_dynamics_params(self, node):
-    return node.dynamics_params
+    pass
 

@@ -72,168 +72,31 @@ class SWCReader(object):
 
     @property
     def sections(self):
-        if self._sections is None:
-            self._sections = []
-            for sec in self.hobj.all:
-                self._sections.append(sec)
-
-        return self._sections
+        pass
 
     @property
     def n_sections(self):
-        if self._n_sections is None:
-            self._n_sections = len(self.sections)
-
-        return self._n_sections
+        pass
 
     @property
     def seg_props(self):
-        if self._seg_props is None:
-            seg_type = []
-            seg_area = []
-            seg_x = []
-            seg_dist = []
-            seg_length = []
-            seg_sec_id = []
-
-            h.distance(sec=self.hobj.soma[0])  # measure distance relative to the soma
-
-            # for sec in self.hobj.all:
-            for sec_id, sec in enumerate(self.sections):
-                fullsecname = sec.name()
-                sec_type = fullsecname.split(".")[1][:4]  # get sec name type without the cell name
-                sec_type_swc = self.sec_type_swc[sec_type]  # convert to swc code
-
-                for seg in sec:
-                    seg_area.append(h.area(seg.x))
-                    seg_x.append(seg.x)
-                    seg_length.append(sec.L / sec.nseg)
-                    seg_type.append(sec_type_swc)  # record section type in a list
-                    # seg_dist.append(h.distance(seg.x))  # distance to the center of the segment
-                    seg_dist.append(h.distance(seg))
-                    seg_sec_id.append(sec_id)
-
-            length_arr = np.array(seg_length)
-            dist_arr = np.array(seg_dist)
-            dist0_arr = dist_arr - length_arr/2.0
-            dist1_arr = dist_arr + length_arr/2.0
-            self._seg_props = SegmentProps(
-                type=np.array(seg_type),
-                area=np.array(seg_area),
-                x=np.array(seg_x),
-                dist=dist_arr,
-                length=length_arr,
-                dist0=dist0_arr,
-                dist1=dist1_arr,
-                sec_id=np.array(seg_sec_id)
-            )
-
-        return self._seg_props
+        pass
 
     @property
     def seg_coords(self):
-        if self._seg_coords is None:
-            ix = 0  # segment index
-
-            p0 = np.zeros((3, self.nseg))  # hold the coordinates of segment starting points
-            p1 = np.zeros((3, self.nseg))  # hold the coordinates of segment end points
-            p05 = np.zeros((3, self.nseg))
-
-            # for sec in self.hobj.all:
-            for sec in self.sections:
-                n3d = int(h.n3d(sec=sec))  # get number of n3d points in each section
-                p3d = np.zeros((3, n3d))  # to hold locations of 3D morphology for the current section
-                l3d = np.zeros(n3d)  # to hold locations of 3D morphology for the current section
-                diam3d = np.zeros(n3d)  # to diameters
-
-                for i in range(n3d):
-                    p3d[0, i] = h.x3d(i, sec=sec)  # - p3dsoma[0]
-                    p3d[1, i] = h.y3d(i, sec=sec)  # - p3dsoma[1]  # shift coordinates such to place soma at the origin.
-                    p3d[2, i] = h.z3d(i, sec=sec)  # - p3dsoma[2]
-                    diam3d[i] = h.diam3d(i, sec=sec)
-                    l3d[i] = h.arc3d(i, sec=sec)
-
-                l3d /= sec.L  # normalize
-                nseg = sec.nseg
-
-                l0 = np.zeros(nseg)  # keep range of segment starting point
-                l1 = np.zeros(nseg)  # keep range of segment ending point
-                l05 = np.zeros(nseg)
-
-                for iseg, seg in enumerate(sec):
-                    l0[iseg] = seg.x - 0.5 * 1 / nseg  # x (normalized distance along the section) for the beginning of the segment
-                    l1[iseg] = seg.x + 0.5 * 1 / nseg  # x for the end of the segment
-                    l05[iseg] = seg.x
-
-                p0[0, ix:ix + nseg] = np.interp(l0, l3d, p3d[0, :])
-                p0[1, ix:ix + nseg] = np.interp(l0, l3d, p3d[1, :])
-                p0[2, ix:ix + nseg] = np.interp(l0, l3d, p3d[2, :])
-
-                p1[0, ix:ix + nseg] = np.interp(l1, l3d, p3d[0, :])
-                p1[1, ix:ix + nseg] = np.interp(l1, l3d, p3d[1, :])
-                p1[2, ix:ix + nseg] = np.interp(l1, l3d, p3d[2, :])
-
-                p05[0, ix:ix + nseg] = np.interp(l05, l3d, p3d[0, :])
-                p05[1, ix:ix + nseg] = np.interp(l05, l3d, p3d[1, :])
-                p05[2, ix:ix + nseg] = np.interp(l05, l3d, p3d[2, :])
-
-                ix += nseg
-
-            self._seg_coords = SegmentCoords(p0=p0, p1=p1, p05=p05)
-
-        return self._seg_coords
+        pass
 
     @property
     def nseg(self):
-        if self._nseg is None:
-            nseg = 0
-            for sec in self.hobj.all:
-                nseg += sec.nseg  # get the total # of segments in the cell
-            self._nseg = nseg
-
-        return self._nseg
+        pass
 
     @property
     def soma_position(self):
-        if self._soma_pos is None:
-            n3dsoma = 0
-            r3dsoma = np.zeros(3)
-            for sec in self.hobj.soma:
-                n3d = int(h.n3d(sec=sec))  # get number of n3d points in each section
-                # r3d = np.zeros((3, n3d))  # to hold locations of 3D morphology for the current section
-                n3dsoma += n3d
-
-                for i in range(n3d):
-                    r3dsoma[0] += h.x3d(i, sec=sec)
-                    r3dsoma[1] += h.y3d(i, sec=sec)
-                    r3dsoma[2] += h.z3d(i, sec=sec)
-
-            r3dsoma /= n3dsoma
-            self._soma_pos = r3dsoma
-
-        return self._soma_pos
+        pass
 
     @property
     def swc_map(self):
-        if self._swc_map is None:
-            swc_df = pd.read_csv(self.swc_path, sep=' ', names=['id', 'type', 'x', 'y', 'z', 'r', 'pid'], comment='#')
-            swc_df = swc_df[['id', 'type']]
-
-            name_indices = []
-            for ln in range(len(swc_df)):
-                # in read_swc.hoc all non-bifurcating section of rows are assigned a global section-id. But for each
-                # type (soma, dend, etc), there is also a nameindex id which is unique within the type, used to assign
-                # sections to their name. So lines with sec_id=10 may have nameindex=3 (Biophys1[0].dend[3])
-                sec_id = int(self.hobj.nl.point2sec[ln])
-                # swc_id = int(self.hobj.nl.pt2id(ln))
-                # swc_type = int(self.hobj.nl.type[ln])
-                name_index = int(self.hobj.nl.sections.object(sec_id).nameindex)
-                name_indices.append(name_index)
-
-            swc_df['nameindex'] = name_indices
-            self._swc_map = swc_df
-
-        return self._swc_map
+        pass
 
     """
     @soma_position.setter
@@ -251,7 +114,7 @@ class SWCReader(object):
     """
 
     def get_section(self, section_idx):
-        return self.sections[section_idx]
+        pass
 
     def fix_axon(self):
         """Removes and refixes axon"""
@@ -402,10 +265,7 @@ class SWCReader(object):
             return new_swc_reader
 
     def get_coords(self, sec_id, sec_x):
-        segs_indices = np.argwhere(self.seg_props.sec_id == sec_id).flatten()
-        dev = abs(sec_x - self.seg_props.x[segs_indices])     # Find segment closest to x position
-        idx = np.argmin(dev)
-        return self.seg_coords.p05[:, segs_indices][:, idx]
+        pass
 
     def get_swc_id(self, sec_id, sec_x):
         # use sec type and nameindex to find all rows in the swc that correspond to sec_id
@@ -444,48 +304,4 @@ swc_cache = {}
 
 
 def get_swc(cell, morphology_dir=None, use_cache=False, dL=None):
-    cell_pop = cell.get('population', 'default')
-    cell_node_id = cell['node_id']
-    if use_cache and cell_pop in swc_cache and cell_node_id in swc_cache[cell_pop]:
-        return swc_cache[cell_pop][cell_node_id]
-
-    swc_path = cell['morphology']
-    if morphology_dir:
-        swc_path = os.path.join(morphology_dir, swc_path)
-
-    if not os.path.exists(swc_path) and not swc_path.endswith('.swc'):
-        swc_path += '.swc'
-
-    if not os.path.exists(swc_path):
-        raise ValueError('File {} does not exists.'.format(swc_path))
-
-    swc = SWCReader(swc_path)
-    if dL:
-        swc.set_segment_dl(dL)
-
-    if cell.get('model_processing', 'NULL') == 'aibs_perisomatic':
-        swc.fix_axon()
-
-    if any([cn in cell for cn in ['x', 'y', 'z']]):
-        soma_coords = [cell.get('x', 0.0), cell.get('y', 0.0), cell.get('z', 0.0)]
-    else:
-        soma_coords = None
-
-    if any([cn in cell for cn in ['rotation_angle_xaxis', 'rotation_angle_yaxis', 'rotation_angle_zaxis']]):
-        rotation_angles = [
-            cell.get('rotation_angle_xaxis', 0.0),
-            cell.get('rotation_angle_yaxis', 0.0),
-            cell.get('rotation_angle_zaxis', 0.0)
-        ]
-    else:
-        rotation_angles = None
-
-    swc = swc.move_and_rotate(soma_coords=soma_coords, rotation_angles=rotation_angles)
-
-    if use_cache:
-        if cell_pop not in swc_cache:
-            swc_cache[cell_pop] = {}
-
-        swc_cache[cell_pop][cell_node_id] = swc
-
-    return swc
+    pass

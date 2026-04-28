@@ -68,7 +68,7 @@ class SimInput(object):
 
     @property
     def node_set(self):
-        return self.params.get('node_set', None)
+        pass
 
     def _get_defaults(self):
         return []

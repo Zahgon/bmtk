@@ -39,30 +39,11 @@ from .gids import GidPool
 
 
 def set_spikes_nest2(node_id, nest_obj, spike_trains, t_offset=0.):
-    st = spike_trains.get_times(node_id=node_id)
-    if st is None or len(st) == 0:
-        return
-
-    st = np.array(st)
-    if np.any(st <= 0.0):
-        # NRN will fail if VecStim contains negative spike-time, throw an exception and log info for user
-        io.log_exception('spike train {} contains negative/zero time, unable to run virtual cell in NEST'.format(st))
-    st.sort()
-    st += t_offset
-    nest.SetStatus([nest_obj], {'spike_times': st})
+    pass
 
 
 def set_spikes_nest3(node_id, nest_obj, spike_trains, t_offset=0.):
-    st = spike_trains.get_times(node_id=node_id)
-    if st is None or len(st) == 0:
-        return
-
-    st = np.array(st)
-    if np.any(st <= 0.0):
-        io.log_exception('spike train {} contains negative/zero time, unable to run virtual cell in NEST'.format(st))
-    st.sort()
-    st += t_offset
-    nest.SetStatus(nest_obj, {'spike_times': st})
+    pass
 
 
 if nest_version[0] >= 3:
@@ -97,35 +78,22 @@ class PointNetwork(SimNetwork):
 
     @property
     def py_function_caches(self):
-        return pyfunction_cache
+        pass
 
     @property
     def gid_map(self):
-        return self._gid_map
+        pass
 
     @property
     def gid_pool(self):
-        return self._gid_map
+        pass
 
     def get_nodes_df(self, population):
         nodes_adaptor = self.get_node_population(population)
         return nodes_adaptor.nodes_df()
 
     def __get_params(self, node_params):
-        if node_params.with_dynamics_params:
-            # TODO: use property, not name
-            return node_params['dynamics_params']
-
-        params_file = node_params[self._params_column]
-        # params_file = self._MT.params_column(node_params) #node_params['dynamics_params']
-        if params_file in self._params_cache:
-            return self._params_cache[params_file]
-        else:
-            params_dir = self.get_component('models_dir')
-            params_path = os.path.join(params_dir, params_file)
-            params_dict = json.load(open(params_path, 'r'))
-            self._params_cache[params_file] = params_dict
-            return params_dict
+        pass
 
     def _register_adaptors(self):
         super(PointNetwork, self)._register_adaptors()
@@ -142,10 +110,10 @@ class PointNetwork(SimNetwork):
             self._nest_modules.append(module_path)
 
     def set_default_weight_function(self, fnc):
-        self.add_weight_function(fnc, 'default_weight_fnc', overwrite=True)
+        pass
 
     def get_weight_function(self, name):
-        return self.__weight_functions[name]
+        pass
 
     def get_node_id(self, population, node_id):
         pop = self.get_node_population(population)
@@ -275,84 +243,4 @@ class PointNetwork(SimNetwork):
     ]
 
     def inspect(self, format='json', output_path=None, filter=None):
-        from pprint import pprint
-        
-        filter = filter or {'model_type': 'point_neuron'}
-        node_set = self.get_node_set(filter)
-        # print(self._node_sets)
-        # exit()
-        # for n in list(node_set.fetch_nodes()):
-        #     print(n.node_id, n.population_name, n.node_type_id)
-        # print(node_set.population_names())
-        # exit()
-        nodes = list(node_set.fetch_nodes())
-        nest_ids = list(node_set.gids())
-        # populations = node_set.population_names()
-        # populations = populations*len(node_ids) if len(populations) < len(node_ids) else populations
-
-        attrs_table = {
-            'population': [],
-            'node_id': [],
-            'nest_id': [],
-            # 'model_type': [],
-            'model_template': [],
-            'node_type_id': [],
-            'attr_name': [],
-            'attr_val': [],
-            'type': []
-        }
-
-        nest_attrs = nest.GetStatus(nest.NodeCollection(nest_ids))
-        for nest_id, cell_attr, node in zip(nest_ids, nest_attrs, nodes):
-            model_template = cell_attr['model']
-            for key, val in cell_attr.items():
-                if key in self.skip_attrs:
-                    continue
-                else:
-                    attrs_table['population'].append(node.population_name)
-                    attrs_table['node_id'].append(node.node_id)
-                    attrs_table['node_type_id'].append(node.node_type_id)
-                    attrs_table['nest_id'].append(nest_id)
-                    attrs_table['model_template'].append(model_template)
-                    attrs_table['attr_name'].append(key)
-                    attrs_table['attr_val'].append(val)
-                    if key in cell_attr.get('recordables', {}):
-                        attrs_table['type'].append('recordable')
-                    else:
-                        attrs_table['type'].append('attribute')
-
-        attrs_table_df = pd.DataFrame(attrs_table)
-        attrs_table_df['model_type'] = 'point_neuron'
-
-        if format == 'csv':
-            if output_path:
-                Path(output_path).parent.mkdir(parents=True, exist_ok=True)
-                attrs_table_df.to_csv(output_path, index=False)
-            else:
-                csv_str = attrs_table_df.to_csv(index=False)
-                print(csv_str)
-        else:
-            attrs_dict = {}
-            for pop, pop_df in attrs_table_df.groupby('population'):
-                attrs_dict[pop] = {}
-                for node_id, node_df in pop_df.groupby('node_id'):
-                    attrs_dict[pop][node_id] = {
-                        'model_type': node_df['model_type'].iloc[0],
-                        'nest_id': int(node_df['nest_id'].iloc[0]),
-                        'node_type_id': int(node_df['node_type_id'].iloc[0]),
-                        'model_template': node_df['model_template'].iloc[0],
-                    }
-                    attrs_dict[pop][node_id]['attributes'] = []
-                    for _, row in node_df.iterrows():
-                        attrs_dict[pop][node_id]['attributes'].append({
-                            'name': row['attr_name'],
-                            'value': row['attr_val'],
-                            'type': row['type']
-                        })
-
-            if output_path:
-                Path(output_path).parent.mkdir(parents=True, exist_ok=True)
-                with open(output_path, 'w') as f:
-                    json.dump(attrs_dict, f, indent=2)
-            else:
-                pprint(attrs_dict)
+        pass

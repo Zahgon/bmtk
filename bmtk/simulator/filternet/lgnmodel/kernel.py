@@ -172,36 +172,10 @@ class Kernel2D(object):
                    instance.kernel.copy())
 
     def __mul__(self, constant):
-        new_copy = Kernel2D.copy(self)
-        new_copy.kernel *= constant
-        return new_copy
+        pass
     
     def __add__(self, other):
-        if len(other) == 0:
-            return self
-
-        try:
-            np.testing.assert_almost_equal(self.row_range, other.row_range)
-            np.testing.assert_almost_equal(self.col_range, other.col_range)
-        except:
-            raise Exception('Kernels must exist on same grid to be added')
-        
-        row_range = self.row_range.copy()
-        col_range = self.col_range.copy()
-        
-        kernel_dict = {}
-        for key, ker in zip(zip(self.row_inds, self.col_inds), self.kernel):
-            kernel_dict[key] = kernel_dict.setdefault(key, 0) + ker 
-        for key, ker in zip(zip(other.row_inds, other.col_inds), other.kernel):
-            kernel_dict[key] = kernel_dict.setdefault(key, 0) + ker 
-        
-        key_list, kernel_list = zip(*kernel_dict.items())
-        row_inds_list, col_inds_list = zip(*key_list)
-        row_inds = np.array(row_inds_list)
-        col_inds = np.array(col_inds_list)
-        kernel = np.array(kernel_list)
-        
-        return Kernel2D(row_range, col_range, row_inds, col_inds, kernel)
+        pass
     
     def apply_threshold(self, threshold):
 
@@ -305,52 +279,11 @@ class Kernel3D(object):
         self.kernel = self.kernel[inds_to_keep]
         
     def __add__(self, other):
-        if len(other) == 0:
-            return self
-
-        try:
-            if not (len(self.row_range) == 0 or len(other.row_range) == 0): 
-                np.testing.assert_almost_equal(self.row_range, other.row_range)
-            if not (len(self.col_range) == 0 or len(other.col_range) == 0):
-                np.testing.assert_almost_equal(self.col_range, other.col_range)
-            if not (len(self.t_range) == 0 or len(other.t_range) == 0):
-                np.testing.assert_almost_equal(self.t_range, other.t_range)
-        except:
-            raise Exception('Kernels must exist on same grid to be added')
-        
-        if len(self.row_range) == 0:
-            row_range = other.row_range.copy()
-        else:
-            row_range = self.row_range.copy()
-        if len(self.col_range) == 0:
-            col_range = other.col_range.copy()
-        else:
-            col_range = self.col_range.copy()
-        if len(self.t_range) == 0:
-            t_range = other.t_range.copy()
-        else:
-            t_range = self.t_range.copy()
-        
-        kernel_dict = {}
-        for key, ker in zip(zip(self.row_inds, self.col_inds, self.t_inds), self.kernel):
-            kernel_dict[key] = kernel_dict.setdefault(key, 0) + ker 
-        for key, ker in zip(zip(other.row_inds, other.col_inds, other.t_inds), other.kernel):
-            kernel_dict[key] = kernel_dict.setdefault(key, 0) + ker 
-        
-        key_list, kernel_list = zip(*kernel_dict.items())
-        row_inds_list, col_inds_list, t_inds_list = zip(*key_list)
-        row_inds = np.array(row_inds_list)
-        col_inds = np.array(col_inds_list)
-        t_inds = np.array(t_inds_list)
-        kernel = np.array(kernel_list)
-        
-        return Kernel3D(row_range, col_range, t_range, row_inds, col_inds, t_inds, kernel)
+        pass
     
     def __mul__(self, constant):
         
-        new_copy = Kernel3D.copy(self)
-        new_copy.kernel *= constant
-        return new_copy
+        pass
     
     def t_slice(self, t):
         
@@ -447,24 +380,4 @@ class Kernel3D(object):
 
 
 def merge_spatial_temporal(spatial_kernel, temporal_kernel, threshold=0):
-        t_range = temporal_kernel.t_range
-
-        spatiotemporal_kernel = np.ones((len(temporal_kernel), len(spatial_kernel)))
-        spatiotemporal_kernel *= spatial_kernel.kernel[None, :]
-        spatiotemporal_kernel *= temporal_kernel.kernel[:, None]
-        spatiotemporal_kernel = spatiotemporal_kernel.reshape((np.prod(spatiotemporal_kernel.shape)))
-         
-        spatial_coord_array = np.empty((len(spatial_kernel), 2))
-        spatial_coord_array[:, 0] = spatial_kernel.col_inds
-        spatial_coord_array[:, 1] = spatial_kernel.row_inds
-         
-        spatiiotemporal_coord_array = np.zeros((len(spatial_kernel)*len(temporal_kernel), 3))
-        spatiiotemporal_coord_array[:, 0:2] = np.kron(np.ones((len(temporal_kernel), 1)), spatial_coord_array)
-        spatiiotemporal_coord_array[:, 2] = np.kron(temporal_kernel.t_inds, np.ones(len(spatial_kernel)))
-        
-        col_inds, row_inds, t_inds = map(lambda x: x.astype(np.int), spatiiotemporal_coord_array.T)
-        kernel = Kernel3D(spatial_kernel.row_range, spatial_kernel.col_range, t_range, row_inds, col_inds, t_inds,
-                          spatiotemporal_kernel)
-        kernel.apply_threshold(threshold)
-        
-        return kernel
+        pass

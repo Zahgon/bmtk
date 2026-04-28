@@ -38,19 +38,19 @@ class Node(dict):
 
     @property
     def node_type_id(self):
-        return self._node_type_properties['node_type_id']
+        pass
 
     @property
     def params(self):
-        return self._node_params
+        pass
 
     @property
     def node_type_properties(self):
-        return self._node_type_properties
+        pass
 
     @property
     def params_hash(self):
-        return self._params_hash
+        pass
 
     def get(self, key, default=None):
         if key in self._node_params:
@@ -61,18 +61,13 @@ class Node(dict):
             return default
 
     def __contains__(self, item):
-        return item in self._node_type_properties or item in self._node_params
+        pass
 
     def __getitem__(self, item):
-        if item in self._node_params:
-            return self._node_params[item]
-        else:
-            return self._node_type_properties[item]
+        pass
 
     def __hash__(self):
-        return hash(self.node_id)
+        pass
 
     def __repr__(self):
-        tmp_dict = dict(self._node_type_properties)
-        tmp_dict.update(self._node_params)
-        return tmp_dict.__repr__()
+        pass

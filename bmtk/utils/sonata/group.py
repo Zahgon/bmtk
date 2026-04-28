@@ -66,31 +66,31 @@ class Group(object):
 
     @property
     def group_id(self):
-        return self._group_id
+        pass
 
     @property
     def has_dynamics_params(self):
-        return False
+        pass
 
     @property
     def columns(self):
-        return self._group_columns
+        pass
 
     @property
     def group_columns(self):
-        return self._group_columns
+        pass
 
     @property
     def all_columns(self):
-        return self._all_columns
+        pass
 
     @property
     def has_gids(self):
-        return self._parent.has_gids
+        pass
 
     @property
     def parent(self):
-        return self._parent
+        pass
 
     def get_dataset(self, column_name):
         return self._group_table[column_name]
@@ -136,18 +136,14 @@ class Group(object):
         return self._nrows
 
     def __getitem__(self, group_index):
-        group_props = {}
-        for cname, h5_obj in self._group_table.items():
-            group_props[cname] = h5_obj[group_index]
-        return group_props
+        pass
 
     def __contains__(self, prop_name):
         """Search that a column name exists in this group"""
-        return prop_name in self._group_column_names
+        pass
 
     def __repr__(self):
-        rep = f'<SONATA population subgroup: {self.parent.name}/{self.group_id}>'
-        return rep
+        pass
 
 
 class NodeGroup(Group):
@@ -164,8 +160,7 @@ class NodeGroup(Group):
 
     @property
     def node_type_ids(self):
-        self.build_indicies()
-        return self._parent.inode_type_ids(self._parent_indicies)
+        pass
 
     @property
     def gids(self):
@@ -259,66 +254,10 @@ class NodeGroup(Group):
         :param filter_props: keys and their values to filter nodes on.
         :return: A generator that produces all valid nodes within the group with matching key==value pairs.
         """
-        # TODO: Integrate this with NodeSet.
-        self.build_indicies()
-        node_types_table = self._parent.node_types_table
-        node_type_filter = set(node_types_table.node_type_ids)  # list of valid node_type_ids
-        type_filter = False
-        group_prop_filter = {}  # list of 'prop_name'==prov_val for group datasets
-        group_filter = False
-        node_id_filter = []
-
-        # Build key==value lists
-        for filter_key, filter_val in filter_props.items():
-            # TODO: Check if node_type_id is an input
-            if filter_key in self._group_columns:
-                # keep of list of group_popertiess to filter
-                group_prop_filter[filter_key] = filter_val
-                group_filter = True
-
-            elif filter_key in node_types_table.columns:
-                # for node_types we just keep a list of all node_type_ids with matching key==value pairs
-                node_type_filter &= set(node_types_table.find(filter_key, filter_val))
-                type_filter = True
-
-            elif filter_key in ['node_id', 'node_ids']:
-                node_id_filter += filter_val
-
-            else:
-                # TODO: should we raise an exception?
-                # TODO: User logger
-                print('Could not find property {} in either group or types table. Ignoring.'.format(filter_key))
-
-        # iterate through all nodes, skipping ones that don't have matching key==value pairs
-        for indx in self._parent_indicies:
-            # TODO: Don't build the node until you filter out node_type_id
-            node = self._parent.get_row(indx)
-            if type_filter and node.node_type_id not in node_type_filter:
-                # confirm node_type_id is a correct one
-                continue
-
-            if node_id_filter and node.node_id not in node_id_filter:
-                continue
-
-            if group_filter:
-                # Filter by group property values
-                # TODO: Allow group properties to handle lists
-                src_failed = True
-                for k, v in group_prop_filter.items():
-                    if node[k] != v:
-                        break
-                else:
-                    src_failed = False
-
-                if src_failed:
-                    continue
-
-            yield node
+        pass
 
     def __iter__(self):
-        self.build_indicies()
-        # Pass a list of indicies into the NodeSet, the NodeSet will take care of the iteration
-        return NodeSet(self._parent_indicies, self._parent).__iter__()
+        pass
 
 
 class EdgeGroup(Group):
@@ -376,28 +315,19 @@ class EdgeGroup(Group):
         return results_df.merge(edge_types_df, how='left', left_on='edge_type_id', right_index=True)
 
     def _get_parent_ds(self, parent_ds):
-        self.build_indicies()
-        ds_vals = np.zeros(self._indicies_count, dtype=parent_ds.dtype)
-        c_indx = 0
-        for indx_range in self._parent_indicies:
-            indx_beg, indx_end = indx_range[0], indx_range[1]
-            n_indx = c_indx + (indx_end - indx_beg)
-            ds_vals[c_indx:n_indx] = parent_ds[indx_beg:indx_end]
-            c_indx = n_indx
-
-        return ds_vals
+        pass
 
     @property
     def src_node_ids(self):
-        return self._get_parent_ds(self.parent._source_node_id_ds)
+        pass
 
     @property
     def trg_node_ids(self):
-        return self._get_parent_ds(self.parent._target_node_id_ds)
+        pass
 
     @property
     def edge_type_ids(self):
-        return self._get_parent_ds(self.parent._type_id_ds)
+        pass
 
     def get_values(self, property_name, all_rows=False):
         # TODO: Need to take into account if property_name is in the edge-types
@@ -423,21 +353,7 @@ class EdgeGroup(Group):
         raise NotImplementedError
 
     def __iter__(self):
-        self.build_indicies()
-        # TODO: Implement using an EdgeSet
-        if len(self._parent_indicies) == 0:
-            self.__itr_max_range = 0
-            self.__itr_range = []
-            self.__itr_index = 0
-        else:
-            # Stop at the largest range end (I'm not sure if the indicies are ordered, if we can make it ordered then
-            # in the future just use self_parent_indicies[-1][1]
-            self.__itr_range_max = len(self._parent_indicies)
-            self.__itr_range_idx = 0
-            self.__itr_range = self._parent_indicies[0]
-            self.__itr_index = self.__itr_range[0]
-
-        return self
+        pass
 
     def next(self):
         return self.__next__()

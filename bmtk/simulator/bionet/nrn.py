@@ -43,8 +43,7 @@ def quit_execution(): # quit the execution with a message
 
 
 def clear_gids():
-    pc.gid_clear()
-    pc.barrier()
+    pass
 
 
 def load_neuron_modules(mechanisms_dir, templates_dir, default_templates=True, use_old_import3d=False):
@@ -111,5 +110,4 @@ def load_templates(templates):
 
 
 def reset():
-    pc.gid_clear()
-    pc.barrier()
+    pass

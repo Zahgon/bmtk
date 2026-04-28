@@ -63,25 +63,25 @@ class CurrentWriterv01(object):
         self._is_initialized = False
 
     def set_units(self, val):
-        self._units = val
+        pass
 
     def units(self):
         return self._units
 
     def set_tstart(self, val):
-        self._tstart = val
+        pass
 
     def tstart(self):
         return self._tstart
 
     def set_tstop(self, val):
-        self._tstop = val
+        pass
 
     def tstop(self):
         return self._tstop
 
     def set_dt(self, val):
-        self._dt = val
+        pass
 
     def dt(self):
         return self._dt

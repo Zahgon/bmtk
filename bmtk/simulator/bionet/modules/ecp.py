@@ -150,10 +150,7 @@ class EcpMod(SimulatorMod):
         sim.h.cvode.use_fast_imem(1)  # make i_membrane_ a range variable
 
         def set_pointers():
-            for gid, cell in sim.net.get_local_cells().items():
-            #for gid, cell in sim.net.local_cells.items():
-                # for gid, cell in sim.net.cells.items():
-                cell.set_im_ptr()
+            pass
         self._fih1 = sim.h.FInitializeHandler(0, set_pointers)
 
     def _save_block(self, interval):

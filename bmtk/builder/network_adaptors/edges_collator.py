@@ -74,7 +74,7 @@ class EdgesCollatorSingular(object):
 
     @property
     def group_ids(self):
-        return list(self._prop_data.keys())
+        pass
 
     def get_group_metadata(self, group_id):
         grp_md = self._model_groups_md[group_id]
@@ -367,7 +367,7 @@ class EdgesCollatorMPI(object):
 
     @property
     def group_ids(self):
-        return list(self._group_ids)
+        pass
 
     def sort(self, sort_by, sort_group_properties=True):
         logger.warning('Unable to sort edges.')
@@ -451,17 +451,9 @@ class EdgesCollatorMPI(object):
 
     def __del__(self):
         # clean up .h5 file that is saved to disk
-        tmp_h5_path = EdgesCollatorMPI.get_tmp_table_path(mpi_rank) # '.edge_types_table.processed.{}.h5'.format(mpi_rank)
-        try:
-            if os.path.exists(tmp_h5_path):
-                os.remove(tmp_h5_path)
-        except (FileNotFoundError, IOError, Exception) as e:
-            logger.warning('Unable to delete temp edges file {}.'.format(tmp_h5_path))
+        pass
 
             
 class EdgesCollator(object):
     def __new__(cls, *args, **kwargs):
-        if mpi_size > 1:
-            return EdgesCollatorMPI(*args, **kwargs)
-        else:
-            return EdgesCollatorSingular(*args, **kwargs)
+        pass

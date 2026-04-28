@@ -14,7 +14,7 @@ class ScalarTransferFunction(object):
         self.closure = lambdify(self.symbol, symp.parse_expr(self.transfer_function_string), modules=modules)
 
     def __call__(self, s):
-        return self.closure(s)
+        pass
     
     def to_dict(self):
         return {'class': (__name__, self.__class__.__name__), 'function': self.transfer_function_string}
@@ -49,10 +49,7 @@ class MultiTransferFunction(object):
         self.closure = lambdify(self.symbol_tuple,symp.parse_expr(self.transfer_function_string), modules=modules)
 
     def __call__(self, *s):
-        if isinstance(s[0], (float,)):
-            return self.closure(*s)
-        else:
-            return np.array(list(map(lambda x: self.closure(*x), zip(*s))))
+        pass
     
     def to_dict(self):
         return {'class': (__name__, self.__class__.__name__), 'function': self.transfer_function_string}

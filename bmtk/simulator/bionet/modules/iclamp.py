@@ -105,13 +105,7 @@ class NWBReaderNRN(iclamp.NWBReader):
 class IClampMod(iclamp.IClampMod):
     @property
     def input2reader_map(self):
-        return {
-            'current_clamp': AmpsReaderNRN,
-            'csv': CSVAmpReaderNRN,
-            'file': CSVAmpReaderNRN,
-            'nwb': NWBReaderNRN,
-            'allen': NWBReaderNRN
-        }
+        pass
 
     def __init__(self, input_type, **mod_args):
         super().__init__(input_type, **mod_args)

@@ -39,11 +39,11 @@ class ConnectionStruct(object):
 
     @property
     def is_virtual(self):
-        return self._is_virtual
+        pass
 
     @property
     def source_node(self):
-        return self._src_node
+        pass
 
     @property
     def syn_weight(self):
@@ -103,21 +103,14 @@ class PointProcessCell(Cell):
         return nsyns
 
     def connections(self):
-        return self._connections
+        pass
 
     def get_connection_info(self):
         # TODO: There should be a more effecient and robust way to return synapse information.
-        return [[self.gid, self._src_gids[i], self.network_name, self._src_nets[i], 'NaN', 'NaN',
-                 self.netcons[i].weight[0], self.netcons[i].delay, self._edge_type_id[i], 1]
-                for i in range(len(self._src_gids))]
+        pass
 
     def print_synapses(self):
-        rstr = ''
-        for i in six.moves.range(len(self._src_gids)):
-            rstr += '{}> <-- {} ({}, {})\n'.format(i, self._src_gids[i], self.netcons[i].weight[0],
-                                                   self.netcons[i].delay)
-
-        return rstr
+        pass
 
 
 class PointProcessCellSpontSyns(PointProcessCell):

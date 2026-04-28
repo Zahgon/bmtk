@@ -87,7 +87,7 @@ class Api(object):
         working_directory : string
              the absolute path string of the working directory.
         '''
-        self.default_working_directory = working_directory
+        pass
 
     def read_data(self, parsed_json):
         '''Return the message data from the parsed query.
@@ -102,7 +102,7 @@ class Api(object):
         See `API Response Formats - Response Envelope <http://help.brain-map.org/display/api/API+Response+Formats#APIResponseFormats-ResponseEnvelope>`_
         for additional documentation.
         '''
-        return parsed_json['msg']
+        pass
 
     def json_msg_query(self, url, dataframe=False):
         ''' Common case where the url is fully constructed
@@ -120,15 +120,7 @@ class Api(object):
         dict or DataFrame
             returned data; type depends on dataframe option
         '''
-
-        data = self.do_query(lambda *a, **k: url,
-                             self.read_data)
-
-        if dataframe is True:
-            warnings.warn("dataframe argument is deprecated", DeprecationWarning)
-            data = pd.DataFrame(data)
-
-        return data
+        pass
 
     def do_query(self, url_builder_fn, json_traversal_fn, *args, **kwargs):
         '''Bundle an query url construction function
@@ -157,13 +149,7 @@ class Api(object):
         `A simple Api subclass example
         <data_api_client.html#creating-new-api-query-classes>`_.
         '''
-        api_url = url_builder_fn(*args, **kwargs)
-
-        post = kwargs.get('post', False)
-
-        json_parsed_data = self.retrieve_parsed_json_over_http(api_url, post)
-
-        return json_traversal_fn(json_parsed_data)
+        pass
 
     def do_rma_query(self, rma_builder_fn, json_traversal_fn, *args, **kwargs):
         '''Bundle an RMA query url construction function
@@ -194,7 +180,7 @@ class Api(object):
         `A simple Api subclass example
         <data_api_client.html#creating-new-api-query-classes>`_.
         '''
-        return self.do_query(rma_builder_fn, json_traversal_fn, *args, **kwargs)
+        pass
 
     def load_api_schema(self):
         '''Download the RMA schema from the current RMA endpoint
@@ -213,11 +199,7 @@ class Api(object):
         and `Class List <http://api.brain-map.org/class_hierarchy>`_.
 
         '''
-        schema_url = self.rma_endpoint + '/enumerate.json'
-        json_parsed_schema_data = self.retrieve_parsed_json_over_http(
-            schema_url)
-
-        return json_parsed_schema_data
+        pass
 
     def construct_well_known_file_download_url(self, well_known_file_id):
         '''Join data api endpoint and id.
@@ -236,7 +218,7 @@ class Api(object):
         --------
         retrieve_file_over_http: Can be used to retrieve the file from the url.
         '''
-        return self.well_known_file_endpoint + '/' + str(well_known_file_id)
+        pass
 
     def cleanup_truncated_file(self, file_path):
         '''Helper for removing files.
@@ -245,10 +227,7 @@ class Api(object):
         ----------
         file_path : string
             Absolute path including the file name to remove.'''
-        try:
-            os.remove(file_path)
-        except OSError as e:
-            warnings(f'{e}')
+        pass
 
     def retrieve_file_over_http(self, url, file_path, zipped=False):
         '''Get a file from the data api and save it.
@@ -272,19 +251,7 @@ class Api(object):
         ----------
         .. [1] Allen Brain Atlas Data Portal: `Downloading a WellKnownFile <http://help.brain-map.org/display/api/Downloading+a+WellKnownFile>`_.
         '''
-
-        # self._file_download_log.info("Downloading URL: %s", url)
-
-        try:
-            if zipped:
-                stream_zip_directory_over_http(url, os.path.dirname(file_path))
-            else:
-                stream_file_over_http(url, file_path)
-
-        except Exception as e:
-            # self._file_download_log.error("Couldn't retrieve file %s from %s" % (file_path, url))
-            # self.cleanup_truncated_file(file_path)
-            raise e
+        pass
 
 
     def retrieve_parsed_json_over_http(self, url, post=False):
@@ -302,17 +269,7 @@ class Api(object):
         dict
             Result document as parsed by the JSON library.
         '''
-        # self._log.info("Downloading URL: %s", url)
-        
-        if post is False:
-            url = requests.utils.quote(url, ';/?:@&=+$,')
-            response = urllib.request.urlopen(url)
-            json_string = response.read().decode("utf-8")
-            data = json.loads(json_string)
-        else:
-            data = json_utilities.read_url_post(url)
-
-        return data
+        pass
 
     def retrieve_xml_over_http(self, url):
         '''Get the document and put it in a Python data structure
@@ -327,11 +284,7 @@ class Api(object):
         string
             Unparsed xml string.
         '''
-        self._log.info("Downloading URL: %s", url)
-                
-        response = requests.get(url)
-
-        return response.content
+        pass
 
 
 def stream_zip_directory_over_http(url, directory, members=None, timeout=(9.05, 31.1)):
@@ -350,15 +303,7 @@ def stream_zip_directory_over_http(url, directory, members=None, timeout=(9.05, 
         and read timeouts.
 
     '''
-
-    buf = io.BytesIO()
-
-    with closing( requests.get(url, stream=True, timeout=timeout) ) as request:
-        stream.stream_response_to_file( request, buf )
-
-    zipper = zipfile.ZipFile(buf)
-    zipper.extractall(path=directory, members=members)
-    zipper.close()
+    pass
 
 
 def stream_file_over_http(url, file_path, timeout=(9.05, 31.1)):
@@ -375,14 +320,7 @@ def stream_file_over_http(url, file_path, timeout=(9.05, 31.1)):
         and read timeouts.
 
     '''
-    Path(file_path).parent.mkdir(parents=True, exist_ok=True)
-    with closing(requests.get(url, stream=True, timeout=timeout)) as response:
-
-        response.raise_for_status()
-        with open(file_path, 'wb') as fil:
-            for chunk in response.iter_content(chunk_size=8192):  # Adjust chunk_size as needed
-                if chunk:  # Filter out keep-alive new chunks
-                    fil.write(chunk)
+    pass
             # stream.stream_response_to_file(response, path=fil)
 
 
@@ -433,17 +371,7 @@ class RmaApi(Api):
         string
             complete RMA url
         '''
-        if not type(stage_clauses) is list:
-            stage_clauses = [stage_clauses]
-
-        url = ''.join([
-            self.rma_endpoint,
-            '/query.',
-            fmt,
-            '?q=',
-            ','.join(stage_clauses)])
-
-        return url
+        pass
 
     def model_stage(self,
                     model,
@@ -485,38 +413,7 @@ class RmaApi(Api):
         Using the &debug=true option with an RMA URL will include debugging information in the
         response, including the normalized query.
         '''
-        clauses = [RmaApi.MODEL + model]
-
-        filters = kwargs.get('filters', None)
-
-        if filters is not None:
-            clauses.append(self.filters(filters))
-
-        criteria = kwargs.get('criteria', None)
-
-        if criteria is not None:
-            clauses.append(',')
-            clauses.append(RmaApi.CRITERIA)
-            clauses.append(',')
-            clauses.extend(criteria)
-
-        include = kwargs.get('include', None)
-
-        if include is not None:
-            clauses.append(',')
-            clauses.append(RmaApi.INCLUDE)
-            clauses.append(',')
-            clauses.extend(include)
-
-        options_clause = self.options_clause(**kwargs)
-
-        if options_clause != '':
-            clauses.append(',')
-            clauses.append(options_clause)
-
-        stage = ''.join(clauses)
-
-        return stage
+        pass
 
     def pipe_stage(self,
                    pipe_name,
@@ -529,13 +426,7 @@ class RmaApi(Api):
         and
         `Connected Services and Pipes <http://help.brain-map.org/display/api/Connected+Services+and+Pipes>`_
         '''
-        clauses = [RmaApi.PIPE + pipe_name]
-
-        clauses.append(self.tuple_filters(parameters))
-
-        stage = ''.join(clauses)
-
-        return stage
+        pass
 
     def service_stage(self,
                       service_name,
@@ -555,14 +446,7 @@ class RmaApi(Api):
         and
         `Connected Services and Pipes <http://help.brain-map.org/display/api/Connected+Services+and+Pipes>`_
         '''
-        clauses = [RmaApi.SERVICE + service_name]
-
-        if parameters is not None:
-            clauses.append(self.tuple_filters(parameters))
-
-        stage = ''.join(clauses)
-
-        return stage
+        pass
 
     def model_query(self, *args, **kwargs):
         '''Construct and execute a model stage of an RMA query string.
@@ -604,9 +488,7 @@ class RmaApi(Api):
         Using the &debug=true option with an RMA URL will include debugging information in the
         response, including the normalized query.
         '''
-        return self.json_msg_query(
-            self.build_query_url(
-                self.model_stage(*args, **kwargs)))
+        pass
 
     def service_query(self, *args, **kwargs):
         '''Construct and Execute a single-stage RMA query
@@ -625,9 +507,7 @@ class RmaApi(Api):
         and
         `Connected Services and Pipes <http://help.brain-map.org/display/api/Connected+Services+and+Pipes>`_
         '''
-        return self.json_msg_query(
-            self.build_query_url(
-                self.service_stage(*args, **kwargs)))
+        pass
 
     def options_clause(self, **kwargs):
         '''build rma:: options clause.
@@ -643,79 +523,7 @@ class RmaApi(Api):
         num_rows : int or string, optional
         start_row : int or string, optional
         '''
-        clause = ''
-        options_params = []
-
-        only = kwargs.get(RmaApi.ONLY, None)
-
-        if only is not None:
-            options_params.append(
-                self.only_except_tabular_clause(RmaApi.ONLY,
-                                                only))
-
-        # handle alternate 'except' spelling to avoid reserved word conflict
-        excpt = kwargs.get(RmaApi.EXCEPT, None)
-        excpt2 = kwargs.get(RmaApi.EXCPT, None)
-        
-        if excpt is not None and excpt2 is not None:
-            warnings.warn('excpt and except options should not be used together',
-                          Warning)
-        elif excpt2 is not None:
-            excpt = excpt2 
-
-        if excpt is not None:
-            options_params.append(
-                self.only_except_tabular_clause(RmaApi.EXCEPT,
-                                                excpt))
-
-        tabular = kwargs.get(RmaApi.TABULAR, None)
-
-        if tabular is not None:
-            options_params.append(
-                self.only_except_tabular_clause(RmaApi.TABULAR,
-                                                tabular))
-
-        num_rows = kwargs.get(RmaApi.NUM_ROWS, None)
-
-        if num_rows is not None:
-            if num_rows == RmaApi.ALL:
-                options_params.append("[%s$eq'all']" % (RmaApi.NUM_ROWS))
-            else:
-                options_params.append('[%s$eq%d]' % (RmaApi.NUM_ROWS,
-                                                     num_rows))
-
-        start_row = kwargs.get(RmaApi.START_ROW, None)
-
-        if start_row is not None:
-            options_params.append('[%s$eq%d]' % (RmaApi.START_ROW,
-                                                 start_row))
-
-        order = kwargs.get(RmaApi.ORDER, None)
-
-        if order is not None:
-            options_params.append(self.order_clause(order))
-
-        debug = kwargs.get(RmaApi.DEBUG, None)
-
-        if debug is not None:
-            options_params.append(self.debug_clause(debug))
-
-        cnt = kwargs.get(RmaApi.COUNT, None)
-
-        if cnt is not None:
-            if cnt is True or cnt == 'true':
-                options_params.append('[%s$eq%s]' % (RmaApi.COUNT,
-                                                     RmaApi.TRUE))
-            elif cnt is False or cnt == 'false':
-                options_params.append('[%s$eq%s]' % (RmaApi.COUNT,
-                                                     RmaApi.FALSE))
-            else:
-                pass
-
-        if len(options_params) > 0:
-            clause = RmaApi.OPTIONS + ''.join(options_params)
-
-        return clause
+        pass
 
     def only_except_tabular_clause(self, filter_type, attribute_list):
         '''Construct a clause to filter which attributes are returned
@@ -745,13 +553,7 @@ class RmaApi(Api):
         clause.
         The tabular filter is required for .csv format RMA requests.
         '''
-        clause = ''
-
-        if attribute_list is not None:
-            clause = '[%s$eq%s]' % (filter_type,
-                                    ','.join(attribute_list))
-
-        return clause
+        pass
 
     def order_clause(self, order_list=None):
         '''Construct a debug clause for use in an rma::options clause.
@@ -771,12 +573,7 @@ class RmaApi(Api):
         Optionally adding '+asc' (default) or '+desc' after an attribute
         will change the sort order.
         '''
-        clause = ''
-
-        if order_list is not None:
-            clause = '[order$eq%s]' % (','.join(order_list))
-
-        return clause
+        pass
 
     def debug_clause(self, debug_value=None):
         '''Construct a debug clause for use in an rma::options clause.
@@ -798,18 +595,7 @@ class RmaApi(Api):
         'preview' will request debugging information without the query being run.
 
         '''
-        clause = ''
-
-        if debug_value is None:
-            clause = ''
-        if debug_value is True or debug_value == 'true':
-            clause = '[debug$eqtrue]'
-        elif debug_value is False or debug_value == 'false':
-            clause = '[debug$eqfalse]'
-        elif debug_value == 'preview':
-            clause = "[debug$eq'preview']"
-
-        return clause
+        pass
 
     # TODO: deprecate for something that can preserve order
     def filters(self, filters):
@@ -825,12 +611,7 @@ class RmaApi(Api):
         string
             filter clause for an RMA query string.
         '''
-        filters_builder = []
-
-        for (key, value) in filters.items():
-            filters_builder.append(self.filter(key, value))
-
-        return ''.join(filters_builder)
+        pass
 
     # TODO: this needs to be more rigorous.
     def tuple_filters(self, filters):
@@ -841,37 +622,7 @@ class RmaApi(Api):
 
         See `RMA Path Syntax - Square Brackets for Filters <http://help.brain-map.org/display/api/RMA+Path+Syntax#RMAPathSyntax-SquareBracketsforFilters>`_ for additional documentation.
         '''
-        filters_builder = []
-
-        for filt in sorted(filters):
-            if filt[-1] is None:
-                continue
-            if len(filt) == 2:
-                val = filt[1]
-                if type(val) is list:
-                    val_array = []
-                    for v in val:
-                        if type(v) is str:
-                            val_array.append(v)
-                        else:
-                            val_array.append(str(v))
-                    val = ','.join(val_array)
-                    filters_builder.append("[%s$eq%s]" % (filt[0], val))
-                elif type(val) is int:
-                    filters_builder.append("[%s$eq%d]" % (filt[0], val))
-                elif type(val) is bool:
-                    if val:
-                        filters_builder.append("[%s$eqtrue]" % (filt[0]))
-                    else:
-                        filters_builder.append("[%s$eqfalse]" % (filt[0]))
-                elif type(val) is str:
-                    filters_builder.append("[%s$eq%s]" % (filt[0], filt[1]))
-            elif len(filt) == 3:
-                filters_builder.append("[%s%s%s]" % (filt[0],
-                                                     filt[1],
-                                                     str(filt[2])))
-
-        return ''.join(filters_builder)
+        pass
 
     def quote_string(self, the_string):
         '''Wrap a clause in single quotes.
@@ -886,7 +637,7 @@ class RmaApi(Api):
         string
             input wrapped in single quotes
         '''
-        return ''.join(["'", the_string, "'"])
+        pass
 
     def filter(self, key, value):
         '''serialize a single RMA query filter clause.
@@ -903,11 +654,7 @@ class RmaApi(Api):
         string
             a single filter clause for an RMA query string.
         '''
-        return "".join(['[',
-                        key,
-                        RmaApi.EQ,
-                        str(value),
-                        ']'])
+        pass
 
     def build_schema_query(self, clazz=None, fmt='json'):
         '''Build the URL that will fetch the data schema.
@@ -929,25 +676,11 @@ class RmaApi(Api):
         If a class is specified, only the schema information for that class
         will be requested, otherwise the url requests the entire schema.
         '''
-        if clazz is not None:
-            class_clause = '/' + clazz
-        else:
-            class_clause = ''
-
-        url = ''.join([self.rma_endpoint,
-                       class_clause,
-                       '.',
-                       fmt])
-
-        return url
+        pass
 
     def get_schema(self, clazz=None):
         '''Retrieve schema information.'''
-        schema_data = self.do_query(self.build_schema_query,
-                                    self.read_data,
-                                    clazz)
-
-        return schema_data
+        pass
 
 
 
@@ -962,87 +695,7 @@ class RmaTemplate(RmaApi):
         self.templates = query_manifest
 
     def to_filter_rhs(self, rhs):
-        if type(rhs) == list:
-            return ','.join(str(r) for r in rhs)
-
-        return rhs
+        pass
 
     def template_query(self, template_name, entry_name, **kwargs):
-        cb = self.templates[template_name]
-        templates = [e for e in cb if e['name'] == entry_name]
-
-        if len(templates) > 0:
-            template = templates[0]
-        else:
-            raise Exception('Entry %s not found.' % (entry_name))
-
-        query_args = {'model': template['model']}
-
-        if 'criteria' in template:
-            criteria_template = Template(template['criteria'])
-
-            if 'criteria_params' in template:
-                criteria_params = {key: self.to_filter_rhs(kwargs.get(key))
-                                   for key in template['criteria_params']
-                                   if key in kwargs and kwargs.get(key) is not None}
-            else:
-                criteria_params = {}
-
-            criteria_str = str(criteria_template.render(**criteria_params))
-            if criteria_str:
-                query_args['criteria'] = criteria_str
-
-        if 'include' in template:
-            include_template = Template(template['include'])
-
-            if 'include_params' in template:
-                include_params = {key: self.to_filter_rhs(kwargs.get(key))
-                                  for key in template['include_params']
-                                  if key in kwargs and kwargs.get(key) is not None}
-            else:
-                include_params = {}
-
-            include_str = str(include_template.render(**include_params))
-            if include_str:
-                query_args['include'] = include_str
-
-        if 'only' in kwargs:
-            if kwargs.get('only') is not None:
-                query_args['only'] = [self.quote_string(
-                    ','.join(kwargs.get('only')))]
-        elif 'only' in template:
-            query_args['only'] = [
-                self.quote_string(','.join(template['only']))]
-
-        if 'except' in kwargs:
-            if kwargs.get('except') is not None:
-                query_args['except'] = [self.quote_string(
-                    ','.join(kwargs.get('except')))]
-        elif 'except' in template:
-            query_args['except'] = template['except']
-
-        if 'start_row' in kwargs:
-            query_args['start_row'] = kwargs.get('start_row')
-        elif 'start_row' in template:
-            query_args['start_row'] = template['start_row']
-
-        if 'num_rows' in kwargs:
-            query_args['num_rows'] = kwargs.get('num_rows')
-        elif 'num_rows' in template:
-            query_args['num_rows'] = template['num_rows']
-
-        if 'count' in kwargs:
-            query_args['count'] = kwargs.get('count')
-        elif 'count' in template:
-            query_args['count'] = template['count']
-
-        if 'order' in kwargs:
-            query_args['order'] = kwargs.get('order')
-        elif 'order' in template:
-            query_args['order'] = template['order']
-
-        query_args.update(kwargs)
-
-        data = self.model_query(**query_args)
-
-        return data
+        pass

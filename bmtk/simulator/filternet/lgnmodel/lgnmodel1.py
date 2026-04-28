@@ -3,34 +3,7 @@ import matplotlib.pyplot as plt
 
 def line_plot(evaluate_result, ax=None, show=True, save_file_name=None, xlabel=None, plotstyle=None):
 
-        if ax is None:
-            _, ax = plt.subplots(1,1)
-
-        if not plotstyle is None:
-            for ((t_range, y_vals), curr_plotstyle) in zip(evaluate_result, plotstyle):   
-                ax.plot(t_range, y_vals, curr_plotstyle)
-        else:
-            for t_range, y_vals in evaluate_result:   
-                ax.plot(t_range, y_vals)
-
-        if xlabel is None:
-            ax.set_xlabel('Time (Seconds)')
-        else:
-            ax.set_xlabel(xlabel)
-            
-        if xlabel is None:
-            ax.set_xlabel('Firing Rate (Hz)')
-        else:
-            ax.set_xlabel(xlabel)
-         
-        if not save_file_name is None:
-            plt.savefig(save_file_name, transparent=True)
-            
-
-            
-             
-        if show == True:
-            plt.show() 
+        pass
 
 def heat_plot(evaluate_result, ax=None, show=True, save_file_name=None, colorbar=True, **kwargs):
     

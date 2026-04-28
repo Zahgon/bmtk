@@ -54,20 +54,10 @@ class IDGenerator(object):
         return gid
 
     def get_ids(self, size):
-        return [self.next() for _ in range(size)]
+        pass
 
     def __contains__(self, gid):
-        return gid in self.__taken
+        pass
 
     def __call__(self, *args, **kwargs):
-        if len(args) == 0 and len(kwargs) == 0:
-            return self.next()
-
-        if len(args) == 1:
-            return self.get_ids(size=args[0])
-
-        elif 'N' in kwargs:
-            return self.get_ids(size=kwargs['N'])
-
-        else:
-            raise ValueError('Uknown input to id_generator(): {}'.format(kwargs))
+        pass

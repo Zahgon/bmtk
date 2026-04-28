@@ -39,82 +39,55 @@ class PopNetwork(SimNetwork):
 
     @property 
     def network_finalized(self):
-        return self._conn_finalized
+        pass
 
     @property
     def target_simulator(self):
-        return 'SSN'
+        pass
 
     @property
     def n_neu_recurrent(self):
-        return self._nnodes_recurrent
+        pass
 
     @property
     def n_neu_total(self):
-        return self._nnodes_recurrent + self._nnodes_external
+        pass
 
     @property
     def connectivity_mat(self):
-        if self._connectivity_mat is None or not self._conn_finalized:
-            self._conn_finalized = True
-            self._connectivity_mat = np.zeros((self._nnodes_recurrent, self.n_neu_total), dtype=float)
-            for r, c, syn_w in self._conn_mat:
-                self._connectivity_mat[r, c] = syn_w
-
-        return self._connectivity_mat
+        pass
     
     @connectivity_mat.setter
     def connectivity_mat(self, value):
-        self._connectivity_mat = value
-        self._conn_finalized = True
+        pass
 
     @property
     def scales(self):
-        if self._scales is None or not self._conn_finalized:
-            self._scales = np.zeros(self._nnodes_recurrent)
-            for n in self._ssn_recurrent_nodes:
-                self._scales[n.gid] = np.mean(n.scaling_coef)
-        
-        return self._scales
+        pass
     
     @scales.setter
     def scales(self, value):
-        self._scales = value
+        pass
 
     @property
     def initial_states(self):
-        if self._initial_states is None or not self._conn_finalized:
-            self._initial_states = np.zeros(self._nnodes_recurrent)
-            for n in self._ssn_recurrent_nodes:
-                self._initial_states[n.gid] = np.mean(n.initial_value)
-        
-        return self._initial_states
+        pass
 
     @property
     def exponents(self):
-        if self._exponents is None or not self._conn_finalized:
-            self._exponents = np.zeros(self._nnodes_recurrent)
-            for n in self._ssn_recurrent_nodes:
-                self._exponents[n.gid] = np.mean(n.exponent)
-        
-        return self._exponents
+        pass
     
     @exponents.setter
     def exponents(self, value):
-        self._exponents = value
+        pass
 
     @property
     def decay_constants(self):
-        if self._decay_constants is None or self._conn_finalized:
-            self._decay_constants = np.zeros(self._nnodes_recurrent)
-            for n in self._ssn_recurrent_nodes:
-                self._decay_constants[n.gid] = np.mean(n.decay_const)
-        
-        return self._decay_constants
+        pass
     
     @decay_constants.setter
     def decay_constants(self, value):
-        self._decay_constants = value
+        pass
 
     def build_nodes(self):
         for node_pop in self.node_populations:

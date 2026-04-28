@@ -28,30 +28,18 @@ class IOUtils(object):
 
     @property
     def log_to_console(self):
-        return self._log_to_console
+        pass
 
     @log_to_console.setter
     def log_to_console(self, flag):
-        assert(isinstance(flag, bool))
-        self._log_to_console = flag
+        pass
 
     @property
     def logger(self):
-        if self._logger is None:
-            # Create the logger the first time it is accessed
-            self._logger = logging.getLogger(self.__class__.__name__)
-            self._logger.setLevel(self._log_level)
-            self._set_console_logging()
-
-        return self._logger
+        pass
 
     def _set_console_logging(self):
-        if not self._log_to_console:
-            return
-
-        console_handler = logging.StreamHandler(sys.stdout)
-        console_handler.setFormatter(self._log_format)
-        self._logger.addHandler(console_handler)
+        pass
 
     def set_log_format(self, format_str):
         self._log_format = logging.Formatter(format_str)

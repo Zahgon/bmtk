@@ -11,10 +11,7 @@ from .utils import json_handler
 class ManifestVersionError(Exception): 
     @property
     def outdated(self):
-        try:
-            return self.found_version < self.version 
-        except TypeError:
-            return
+        pass
 
     def __init__(self, message, version, found_version):
         super(ManifestVersionError, self).__init__(message)
@@ -306,14 +303,7 @@ class Manifest(object):
             most rootward directory created
 
         '''
-
-        dirname = os.path.dirname(file_name)
-
-        # do nothing if there are no parent directories
-        if not dirname:
-            return
-
-        return Manifest.safe_mkdir(dirname)
+        pass
 
 
     def get_path(self, path_key, *args):
@@ -331,12 +321,5 @@ class Manifest(object):
         string
             Path with parent structure and substitutions applied.
         '''
-        path_spec = self.path_info[path_key]['spec']
-
-        if args is not None and len(args) != 0:
-            path = path_spec % args
-        else:
-            path = path_spec
-
-        return path
+        pass
 

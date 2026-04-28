@@ -91,7 +91,7 @@ class ConnectionMap(object):
 
         @property
         def names(self):
-            return self._names
+            pass
 
         @property
         def rule(self):
@@ -99,10 +99,10 @@ class ConnectionMap(object):
 
         @property
         def dtypes(self):
-            return self._dtypes
+            pass
 
         def get_prop_dtype(self, prop_name):
-            return self._dtypes[prop_name]
+            pass
 
     def __init__(self, sources=None, targets=None, connector=None, connector_params=None, iterator='one_to_one',
                  edge_type_properties=None):
@@ -118,58 +118,54 @@ class ConnectionMap(object):
 
     @property
     def params(self):
-        return self._params
+        pass
 
     @property
     def source_nodes(self):
-        return self._source_nodes
+        pass
 
     @property
     def source_network_name(self):
-        return self._source_nodes.network_name
+        pass
 
     @property
     def target_nodes(self):
-        return self._target_nodes
+        pass
 
     @property
     def target_network_name(self):
-        return self._target_nodes.network_name
+        pass
 
     @property
     def connector(self):
-        return self._connector
+        pass
 
     @property
     def connector_params(self):
-        return self._connector_params
+        pass
 
     @property
     def iterator(self):
-        return self._iterator
+        pass
 
     @property
     def edge_type_properties(self):
-        return self._edge_type_properties or {}
+        pass
 
     @property
     def edge_type_id(self):
         # TODO: properly implement edge_type
-        return self._edge_type_properties['edge_type_id']
+        pass
 
     @property
     def property_names(self):
-        if len(self._param_keys) == 0:
-            return ['nsyns']
-        else:
-            return self._param_keys
+        pass
 
     def properties_keys(self):
-        ordered_keys = sorted(self.property_names)
-        return str(ordered_keys)
+        pass
 
     def max_connections(self):
-        return len(self._source_nodes) * len(self._target_nodes)
+        pass
 
     def add_properties(self, names, rule=None, rule_params=None, values=None, dtypes=None):
         """Add a synaptic property for an individual edge.
@@ -239,6 +235,4 @@ class ListIterator(object):
         self._idx = 0
 
     def __call__(self, *args, **kwds):
-        val = self.my_list[self._idx]
-        self._idx += 1
-        return val
+        pass

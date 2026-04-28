@@ -25,10 +25,10 @@ class LNUnit(object):
             return LNUnitCursor(self, movie, threshold=threshold)
     
     def show_temporal_filter(self, *args, **kwargs):
-        self.linear_filter.show_temporal_filter(*args, **kwargs)
+        pass
         
     def show_spatial_filter(self, *args, **kwargs):
-        self.linear_filter.show_spatial_filter(*args, **kwargs)
+        pass
     
     def to_dict(self):
         return {
@@ -51,41 +51,11 @@ class MultiLNUnit(object):
         return k
         
     def show_temporal_filter(self, *args, **kwargs):
-        import matplotlib.pyplot as plt
-        ax = kwargs.pop('ax', None)
-        show = kwargs.pop('show', None)
-        save_file_name = kwargs.pop('save_file_name', None) 
-
-        if ax is None:
-            _, ax = plt.subplots(1, 1)
-        
-        kwargs.update({'ax': ax, 'show': False, 'save_file_name': None})
-        for unit in self.lnunit_list:
-            if unit.linear_filter.amplitude < 0:
-                color = 'b'
-            else:
-                color = 'r'
-            unit.linear_filter.show_temporal_filter(color=color, **kwargs)
-
-        if save_file_name is not None:
-            plt.savefig(save_file_name, transparent=True)
-         
-        if show:
-            plt.show()
-         
-        return ax
+        pass
     
     def show_spatial_filter(self, *args, **kwargs):
         
-        ax = kwargs.pop('ax', None)
-        show = kwargs.pop('show', True)
-        save_file_name = kwargs.pop('save_file_name', None) 
-        colorbar = kwargs.pop('colorbar', True) 
-        
-        k = Kernel2D(args[0], args[1], [], [], [])
-        for lnunit in self.lnunit_list:
-            k = k + lnunit.linear_filter.spatial_filter.get_kernel(*args, **kwargs)
-        k.imshow(ax=ax, show=show, save_file_name=save_file_name, colorbar=colorbar)
+        pass
         
     def get_cursor(self, *args, **kwargs):
         

@@ -94,10 +94,10 @@ class CompartmentReaderABC(object):
         raise NotImplementedError()
 
     def validate_file(self, path, **attrs):
-        return False
+        pass
 
     def __getitem__(self, population):
-        return self.get_population(population)
+        pass
 
 
 class CompartmentWriterABC(object):

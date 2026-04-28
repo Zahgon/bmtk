@@ -42,17 +42,8 @@ class ArgumentParser(argparse.ArgumentParser):
     
     """
     def parse_known_args(self, args=None, namespace=None):
-        if args is None:
-            args = copy.copy(sys.argv)
-        args = ArgumentParser.parse_nrniv_arg(args)[1:]
-
-        return super().parse_known_args(args, namespace)
+        pass
 
     @staticmethod
     def parse_nrniv_arg(sys_argv):
-        if sys_argv[0].endswith('nrniv') or sys_argv[0].endswith('nrniv.exe'):
-            for i, cmd_opt in enumerate(sys_argv):
-                if cmd_opt == '-python':
-                    return sys_argv[i+1:]
-        else:
-            return sys_argv
+        pass

@@ -49,38 +49,8 @@ def generate_inhomogenous_poisson(t_range, y_range, seed=None):
 
 
 def generate_poisson_rescaling(t, y, seed=None):
-    y = np.array(y)
-    t = np.array(t)
-    assert not np.any(y < 0)
-    f = sinterp.interp1d(t, y, fill_value=0, bounds_error=False)
-    return generate_poisson_rescaling_function(lambda y, t: f(t), t[0], t[-1], seed=seed)
+    pass
     
 
 def generate_poisson_rescaling_function(f, t_min, t_max, seed=None):
-    def integrator(t0, t1):
-        return spi.odeint(f, 0, [t0, t1])[1][0]
-    
-    if not seed == None:
-        np.random.seed(seed)
-    
-    spike_train = []
-    while t_min < t_max:
-        e0 = np.random.exponential()
-
-        def root_function(t):
-            return e0 - integrator(t_min, t)
-        
-        try:
-            with warnings.catch_warnings(record=True) as w:
-                result = sopt.root(root_function, .1)
-            assert result.success
-        except AssertionError:
-            if not e0 < integrator(t_min, t_max):
-                assert Exception
-            else:
-                break
-
-        t_min = result.x[0]
-        spike_train.append(t_min)
-
-    return np.array(spike_train)
+    pass

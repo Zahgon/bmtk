@@ -49,31 +49,31 @@ class PointNodeBatched(object):
 
     @property
     def nest_ids(self):
-        return self._nest_ids
+        pass
 
     @property
     def nest_model(self):
-        return self._nt_table[self._nt_id]['model_template'].split(':')[1]
+        pass
 
     @property
     def model_name(self):
-        return self.model_template.split(':')[1]
+        pass
     
     @property
     def model_schema(self):
-        return self.model_template.split(':')[0]
+        pass
     
     @property
     def model_template(self):
-        return self._nt_table[self._nt_id]['model_template'] # .split(':')
+        pass
 
     @property
     def nest_params(self):
-        return self._nt_table[self._nt_id]['dynamics_params']
+        pass
 
     @property
     def model_type(self):
-        return self._nt_table[self._nt_id]['model_type']
+        pass
 
     def build(self):
         model_name = self.nest_model
@@ -91,19 +91,7 @@ class PointNodeBatched(object):
         self._nest_ids = self._nest_objs.tolist() if nest_version[0] >= 3 else self._nest_objs
 
     def __getitem__(self, key):
-        if key in self._node_group or key in self._nt_table.columns:
-            # Since it's possible that this batch only contains a subset of the dataset for this
-            # group, we must filter-out and sort by the passed in indices.
-            grp_vals = self._node_group.get_values(key)
-            return grp_vals[self._grp_indices]
-        elif key in ['node_id', 'node_ids']:
-            return self.node_ids
-        elif key in ['node_type_id', 'node_type_ids']:
-            return np.full(self._n_nodes, self._nt_id, dtype=None)
-        else:
-            msg = f'Could not find property {key} in either nodes or node-types table for {self._node_group}'
-            io.log_error(msg)
-            raise KeyError(msg)
+        pass
 
 
 class PointNode(SonataBaseNode):
@@ -126,15 +114,15 @@ class PointNode(SonataBaseNode):
 
     @property
     def nest_ids(self):
-        return self._nest_ids
+        pass
 
     @property
     def nest_model(self):
-        return self._prop_adaptor.model_template(self._node)[1]
+        pass
 
     @property
     def nest_params(self):
-        return self.dynamics_params
+        pass
 
     def build(self):
         nest_model = self.nest_model
@@ -160,11 +148,11 @@ class PointNodeAdaptor(NodeAdaptor):
 
     @property
     def batch_process(self):
-        return self._can_batch
+        pass
 
     @batch_process.setter
     def batch_process(self, flag):
-        self._can_batch = flag
+        pass
 
     def get_node(self, sonata_node):
         return PointNode(sonata_node, self)
@@ -232,24 +220,15 @@ class PointNodeAdaptor(NodeAdaptor):
 class PointEdge(SonataBaseEdge):
     @property
     def source_node_ids(self):
-        return [self._edge.source_node_id]
+        pass
 
     @property
     def target_node_ids(self):
-        return [self._edge.target_node_id]
+        pass
 
     @property
     def nest_params(self):
-        if self.model_template in py_modules.synapse_models:
-            src_node = self._prop_adaptor._network.get_node_id(self.source_population, self.source_node_id)
-            trg_node = self._prop_adaptor._network.get_node_id(self.target_population, self.target_node_id)
-            syn_model_fnc = py_modules.synapse_model(self.model_template)
-        else:
-            src_node = None
-            trg_node = None
-            syn_model_fnc = py_modules.synapse_models('default')
-
-        return syn_model_fnc(self, src_node, trg_node)
+        pass
 
 
 class PointEdgeBatched(object):
@@ -260,15 +239,15 @@ class PointEdgeBatched(object):
 
     @property
     def source_node_ids(self):
-        return self._src_nids
+        pass
 
     @property
     def target_node_ids(self):
-        return self._trg_nids
+        pass
 
     @property
     def nest_params(self):
-        return self._nest_params
+        pass
 
 
 class PointEdgeAdaptor(EdgeAdaptor):
@@ -278,17 +257,15 @@ class PointEdgeAdaptor(EdgeAdaptor):
 
     @property
     def batch_process(self):
-        return self._can_batch
+        pass
 
     @batch_process.setter
     def batch_process(self, flag):
-        self._can_batch = flag
+        pass
 
     def synaptic_params(self, edge):
         # TODO: THIS NEEDS to be replaced with call to synapse_models
-        params_dict = {'weight': self.syn_weight(edge, None, None), 'delay': edge.delay}
-        params_dict.update(edge.dynamics_params)
-        return params_dict
+        pass
 
     def get_edge(self, sonata_node):
         return PointEdge(sonata_node, self)
@@ -412,4 +389,4 @@ class PointEdgeAdaptor(EdgeAdaptor):
 
 
 def point_syn_weight(self, edge, src_node, trg_node):
-    return edge['syn_weight']*edge.nsyns
+    pass

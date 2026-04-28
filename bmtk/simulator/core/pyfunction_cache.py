@@ -87,7 +87,7 @@ class _PyFunctions(object):
     @property
     def synaptic_weights(self):
         """return list of the names of all available synaptic weight functions"""
-        return self.__syn_weights.keys()
+        pass
 
     def synaptic_weight(self, name):
         """return the synaptic weight function"""
@@ -110,7 +110,7 @@ class _PyFunctions(object):
 
     @property
     def cell_models(self):
-        return self.__cell_models.keys()
+        pass
 
     def cell_model(self, directive, model_type='*'):
         # Check to see if function exists with corresponding "directive" and "model_type". If not see if there is a
@@ -140,7 +140,7 @@ class _PyFunctions(object):
 
     @property
     def synapse_models(self):
-        return self.__synapse_models.keys()
+        pass
 
     def synapse_model(self, name):
         return self.__synapse_models[name]
@@ -150,7 +150,7 @@ class _PyFunctions(object):
 
     @property
     def cell_processors(self):
-        return self.__cell_processors.keys()
+        pass
 
     def cell_processor(self, name):
         return self.__cell_processors[name]
@@ -161,7 +161,7 @@ class _PyFunctions(object):
    
     @property
     def spikes_generators(self):
-        return self.__spikes_generators.keys()
+        pass
     
     def spikes_generator(self, name):
         return self.__spikes_generators[name]
@@ -171,11 +171,7 @@ class _PyFunctions(object):
             self.__spikes_generators[name] = func
 
     def __repr__(self):
-        rstr = '{}: {}\n'.format('cell_models', self.cell_models)
-        rstr += '{}: {}\n'.format('synapse_models', self.synapse_models)
-        rstr += '{}: {}\n'.format('synaptic_weights', self.synaptic_weights)
-        rstr += '{}: {}'.format('cell_processors', self.cell_processors)
-        return rstr
+        pass
 
 
 py_modules = _PyFunctions()
@@ -205,19 +201,14 @@ def synaptic_weight(*wargs, **wkwargs):
 
         @wraps(func)
         def func_wrapper(*args, **kwargs):
-            return func(*args, **kwargs)
+            pass
         return func_wrapper
     else:
         # for the case with decorator arguments
         assert(all(k in ['name'] for k in wkwargs.keys()))
         def decorator(func):
             # store the function in py_modules but under the name given in the decorator arguments
-            py_modules.add_synaptic_weight(wkwargs['name'], func)
-
-            @wraps(func)
-            def func_wrapper(*args, **kwargs):
-                return func(*args, **kwargs)
-            return func_wrapper
+            pass
         return decorator
 
 
@@ -234,7 +225,7 @@ def cell_model(*wargs, **wkwargs):
 
         @wraps(func)
         def func_wrapper(*args, **kwargs):
-            return func(*args, **kwargs)
+            pass
         return func_wrapper
     else:
         # look for directive/name argument inside decorator arguments, otherwise default
@@ -254,12 +245,7 @@ def cell_model(*wargs, **wkwargs):
 
         def decorator(func):
             # store the function in py_modules but under the name given in the decorator arguments
-            py_modules.add_cell_model(directive=directive, model_type=model_type, func=func, overwrite=overwrite)
-
-            @wraps(func)
-            def func_wrapper(*args, **kwargs):
-                return func(*args, **kwargs)
-            return func_wrapper
+            pass
         return decorator
 
 
@@ -272,7 +258,7 @@ def synapse_model(*wargs, **wkwargs):
 
         @wraps(func)
         def func_wrapper(*args, **kwargs):
-            return func(*args, **kwargs)
+            pass
         return func_wrapper
     else:
         # for the case with decorator arguments
@@ -280,38 +266,12 @@ def synapse_model(*wargs, **wkwargs):
 
         def decorator(func):
             # store the function in py_modules but under the name given in the decorator arguments
-            py_modules.add_synapse_model(wkwargs['name'], func)
-
-            @wraps(func)
-            def func_wrapper(*args, **kwargs):
-                return func(*args, **kwargs)
-            return func_wrapper
+            pass
         return decorator
     
 
 def model_processing(*wargs, **wkwargs):
-    if len(wargs) == 1 and callable(wargs[0]):
-        # for the case without decorator arguments, grab the function object in wargs and create a decorator
-        func = wargs[0]
-        py_modules.add_cell_processor(func.__name__, func)  # add function assigned to its original name
-
-        @wraps(func)
-        def func_wrapper(*args, **kwargs):
-            return func(*args, **kwargs)
-        return func_wrapper
-    else:
-        # for the case with decorator arguments
-        assert(all(k in ['name'] for k in wkwargs.keys()))
-
-        def decorator(func):
-            # store the function in py_modules but under the name given in the decorator arguments
-            py_modules.add_cell_processor(wkwargs['name'], func)
-
-            @wraps(func)
-            def func_wrapper(*args, **kwargs):
-                return func(*args, **kwargs)
-            return func_wrapper
-        return decorator
+    pass
 
 
 def spikes_generator(*wargs, **wkwargs):
@@ -322,7 +282,7 @@ def spikes_generator(*wargs, **wkwargs):
 
         @wraps(func)
         def func_wrapper(*args, **kwargs):
-            return func(*args, **kwargs)
+            pass
         return func_wrapper
     else:
         # for the case with decorator arguments
@@ -330,12 +290,7 @@ def spikes_generator(*wargs, **wkwargs):
 
         def decorator(func):
             # store the function in py_modules but under the name given in the decorator arguments
-            py_modules.add_spikes_generator(wkwargs['name'], func)
-
-            @wraps(func)
-            def func_wrapper(*args, **kwargs):
-                return func(*args, **kwargs)
-            return func_wrapper
+            pass
         return decorator
 
 
@@ -370,27 +325,4 @@ def add_spikes_generator(func, name=None, overwrite=True):
 
 def load_py_modules(cell_models=None, syn_models=None, syn_weights=None, cell_processors=None):
     # py_modules.clear()
-    warnings.warn('Do not call this method directly', DeprecationWarning)
-    if cell_models is not None:
-        assert(isinstance(cell_models, types.ModuleType))
-        for f in [cell_models.__dict__.get(f) for f in dir(cell_models)]:
-            if isinstance(f, types.FunctionType):
-                py_modules.add_cell_model(f.__name__, f)
-
-    if syn_models is not None:
-        assert(isinstance(syn_models, types.ModuleType))
-        for f in [syn_models.__dict__.get(f) for f in dir(syn_models)]:
-            if isinstance(f, types.FunctionType):
-                py_modules.add_synapse_model(f.__name__, f)
-
-    if syn_weights is not None:
-        assert(isinstance(syn_weights, types.ModuleType))
-        for f in [syn_weights.__dict__.get(f) for f in dir(syn_weights)]:
-            if isinstance(f, types.FunctionType):
-                py_modules.add_synaptic_weight(f.__name__, f)
-
-    if cell_processors is not None:
-        assert(isinstance(cell_processors, types.ModuleType))
-        for f in [cell_processors.__dict__.get(f) for f in dir(cell_processors)]:
-            if isinstance(f, types.FunctionType):
-                py_modules.add_cell_processor(f.__name__, f)
+    pass

@@ -87,13 +87,7 @@ class Cache:
 
 
     def get_cache_path(self, file_name, manifest_key, *args):
-        if self.cache:
-            if file_name:
-                return file_name
-            elif self.manifest:
-                return self.manifest.get_path(manifest_key, *args)
-
-        return None
+        pass
 
 def get_default_manifest_file(cache_name):
     return os.environ.get(

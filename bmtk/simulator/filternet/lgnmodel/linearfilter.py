@@ -42,10 +42,10 @@ class SpatioTemporalFilter(object):
         return k.t_slice(t)
     
     def show_temporal_filter(self, *args, **kwargs):
-        self.temporal_filter.imshow(*args, **kwargs)
+        pass
             
     def show_spatial_filter(self, *args, **kwargs):
-        self.spatial_filter.imshow(*args, **kwargs)
+        pass
     
     def to_dict(self):
         return {'class': (__name__, self.__class__.__name__),
@@ -85,10 +85,10 @@ class SpectroTemporalFilter(object):
         return k.t_slice(t)
 
     def show_temporal_filter(self, *args, **kwargs):
-        self.temporal_filter.imshow(*args, **kwargs)
+        pass
 
     def show_spatial_filter(self, *args, **kwargs):
-        self.spatial_filter.imshow(*args, **kwargs)
+        pass
 
     def to_dict(self):
         return {'class': (__name__, self.__class__.__name__),

@@ -48,59 +48,23 @@ class NodePool(object):
         return sum(1 for _ in self)
 
     def __iter__(self):
-        return (n for n in self.__network.nodes_iter() if self.__query_object_properties(n, self.__properties))
+        pass
 
     @property
     def network(self):
-        return self.__network
+        pass
 
     @property
     def network_name(self):
-        return self.__network.name
+        pass
 
     @property
     def filter_str(self):
-        if self.__filter_str is None:
-            if len(self.__properties) == 0:
-                self.__filter_str = '*'
-            else:
-                self.__filter_str = ''
-                for k, v in self.__properties.items():
-                    conditional = "{}=='{}'".format(k, v)
-                    self.__filter_str += conditional + '&'
-                if self.__filter_str.endswith('&'):
-                    self.__filter_str = self.__filter_str[0:-1]
-
-        return self.__filter_str
+        pass
 
     @classmethod
     def from_filter(cls, network, filter_str):
-        assert(isinstance(filter_str, string_types))
-        if len(filter_str) == 0 or filter_str == '*':
-            return cls(network, position=None)
-
-        properties = {}
-        for condtional in filter_str.split('&'):
-            var, val = condtional.split('==')
-            properties[var] = literal_eval(val)
-        return cls(network, position=None, **properties)
+        pass
 
     def __query_object_properties(self, obj, props):
-        if props is None:
-            return True
-
-        for k, v in props.items():
-            ov = obj.get(k, None)
-            if ov is None:
-                return False
-
-            if hasattr(v, '__call__'):
-                if not v(ov):
-                    return False
-            elif isinstance(v, list):
-                if ov not in v:
-                    return False
-            elif ov != v:
-                return False
-
-        return True
+        pass
